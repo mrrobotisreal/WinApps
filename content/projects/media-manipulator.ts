@@ -292,12 +292,12 @@ export const mediaManipulator = Project.parse({
     },
   ],
   media: {
-    // Mitch's 90 s launch film (uploaded 2026-10-27; replaced the 25 s v2); the poster is its end card.
+    // Mitch's 150 s launch film (uploaded 2026-11-08; replaced the 90 s film, adds Aperture and the Medi-driven Darkroom); the poster is its end card.
     film: {
       kind: "video",
-      src: `${R2}/media-manipulator/MM_Launch_90.mp4`,
-      poster: "/media-manipulator/launch-90-poster.webp",
-      alt: "Media Manipulator launch film: a photo converted to sepia, a background removed, GPS and 120 metadata tags stripped, a face blurred, an SVG animated in Motion and a clip edited in Darkroom, ending on the aperture logo and media-manipulator.com",
+      src: `${R2}/media-manipulator/MM_Launch_150.mp4`,
+      poster: "/media-manipulator/launch-150-poster.webp",
+      alt: "Media Manipulator launch film: a photo converted to sepia, a background removed, GPS and 120 metadata tags stripped, a face blurred, a photo edited in Aperture where Medi turns it black and white except the red, an SVG animated in Motion, and a Darkroom edit with a cross dissolve, a black-and-white freeze frame, an intro Medi made and a two-second dip to black, ending on the aperture logo and media-manipulator.com",
       width: 1920,
       height: 1080,
     },
