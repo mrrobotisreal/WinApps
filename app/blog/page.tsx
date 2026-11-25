@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Layout from "@/components/layout";
-import { AnalyticsPageView, linkClass, PageHeader, TrackedLink } from "@/components/site";
+import { AnalyticsPageView, linkClass, PageHeader, TrackedLink, TrackedNavLink } from "@/components/site";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { blog } from "@/content/blog";
+import { blog, isInternal } from "@/content/blog";
+import type { BlogPost } from "@/content/schema";
 import { site } from "@/content/site";
 import { formatYearMonth } from "@/lib/prose";
 import { generateMetadata as createMetadata } from "@/lib/metadata";
@@ -14,6 +15,22 @@ export const metadata = createMetadata({
   description: pages.blog.description,
   path: "blog",
 });
+
+/** Internal posts open their page here (tracked as navigation); external ones open a new tab. */
+function PostLink({ post, className, children }: { post: BlogPost; className: string; children: React.ReactNode }) {
+  if (isInternal(post)) {
+    return (
+      <TrackedNavLink href={post.href} source="blog_index" className={className}>
+        {children}
+      </TrackedNavLink>
+    );
+  }
+  return (
+    <TrackedLink href={post.href} trackLabel={post.title} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+    </TrackedLink>
+  );
+}
 
 export default function BlogPage() {
   return (
@@ -27,9 +44,9 @@ export default function BlogPage() {
               <Card className="h-full">
                 <CardHeader>
                   <CardTitle>
-                    <TrackedLink href={post.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} hover:underline`}>
+                    <PostLink post={post} className={`${linkClass} hover:underline`}>
                       {post.title}
-                    </TrackedLink>
+                    </PostLink>
                   </CardTitle>
                   <p className="text-sm text-muted-foreground">
                     {post.publisher} · {formatYearMonth(post.date)}
@@ -47,9 +64,9 @@ export default function BlogPage() {
                     />
                   )}
                   <p className="text-muted-foreground">{post.summary}</p>
-                  <TrackedLink href={post.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} font-semibold hover:underline`}>
-                    {labels.readPost} →
-                  </TrackedLink>
+                  <PostLink post={post} className={`${linkClass} font-semibold hover:underline`}>
+                    {isInternal(post) ? labels.readArticle : labels.readPost} →
+                  </PostLink>
                 </CardContent>
               </Card>
             </li>

@@ -1,7 +1,7 @@
 /**
  * schema.org JSON-LD builders, pure so they can be tested and reused by exporters.
  */
-import type { Experience, Profile, Project } from "@/content/schema";
+import type { Experience, InternalBlogPost, Profile, Project } from "@/content/schema";
 import { site } from "@/content/site";
 
 const abs = (path: string) => (path === "/" ? site.baseUrl : `${site.baseUrl}${path}`);
@@ -63,4 +63,23 @@ export function experienceBreadcrumb(entry: Experience, sectionTitle: string, ho
     { name: sectionTitle, path: "/portfolio" },
     { name: entry.company, path: `/portfolio/${entry.slug}` },
   ]);
+}
+
+/** schema.org BlogPosting for an in-repo post; `sameAs` points at the original if it was published elsewhere first. */
+export function blogPostingLd(post: InternalBlogPost, author: Profile) {
+  const url = abs(post.href);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.seo.description,
+    datePublished: post.publishedOn,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    image: post.cover.src.startsWith("http") ? post.cover.src : abs(post.cover.src),
+    inLanguage: "en",
+    author: { "@type": "Person", name: author.name, url: site.baseUrl },
+    publisher: { "@type": "Person", name: author.name, url: site.baseUrl },
+    ...(post.original ? { sameAs: [post.original.href] } : {}),
+  };
 }

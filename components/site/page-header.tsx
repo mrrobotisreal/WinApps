@@ -10,8 +10,8 @@ interface Crumb {
   href?: string;
 }
 
-/** Breadcrumb trail (Home first) and the page's h1, with an optional intro. */
-export function PageHeader({ title, crumbs = [], intro }: { title: string; crumbs?: Crumb[]; intro?: string }) {
+/** Breadcrumb trail (Home first) and the page's h1, with an optional intro. Without a title, only the trail (the page renders its own h1). */
+export function PageHeader({ title, crumbs = [], intro }: { title?: string; crumbs?: Crumb[]; intro?: string }) {
   const trail: Crumb[] = [{ label: site.copy.labels.home, href: "/" }, ...crumbs];
   return (
     <header className="space-y-6">
@@ -33,10 +33,12 @@ export function PageHeader({ title, crumbs = [], intro }: { title: string; crumb
           ))}
         </ol>
       </nav>
-      <div className="text-center space-y-4">
-        <GradientHeading text={title} />
-        {intro && <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{intro}</p>}
-      </div>
+      {title && (
+        <div className="text-center space-y-4">
+          <GradientHeading text={title} />
+          {intro && <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{intro}</p>}
+        </div>
+      )}
     </header>
   );
 }

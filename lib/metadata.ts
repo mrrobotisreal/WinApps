@@ -16,10 +16,12 @@ interface MetadataOptions {
   absoluteTitle?: boolean;
   /** The route has an opengraph-image file; don't set images here or they would override it. */
   generatedImage?: boolean;
+  /** Blog posts: Open Graph type "article" with its publish date and author. */
+  article?: { publishedTime: string; authors: string[] };
 }
 
 /** Per-page metadata with a self-referencing canonical URL and matching Open Graph tags. */
-export function generateMetadata({ title, description, path = "", image, absoluteTitle, generatedImage }: MetadataOptions): Metadata {
+export function generateMetadata({ title, description, path = "", image, absoluteTitle, generatedImage, article }: MetadataOptions): Metadata {
   const url = generateCanonicalUrl(path);
   const shareImage = generatedImage ? undefined : (image ?? defaultOgImage);
   return {
@@ -31,8 +33,8 @@ export function generateMetadata({ title, description, path = "", image, absolut
       description,
       url,
       siteName: site.siteName,
-      type: "website",
       locale: "en_US",
+      ...(article ? { type: "article", publishedTime: article.publishedTime, authors: article.authors } : { type: "website" }),
       ...(shareImage ? { images: [shareImage] } : {}),
     },
     twitter: { card: "summary_large_image", title, description, ...(shareImage ? { images: [shareImage.url] } : {}) },
