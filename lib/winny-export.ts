@@ -69,7 +69,7 @@ function doc({ title, route, category, notes, keywords, links, snapshot }: DocIn
 
 const projectNotes = (p: Project) => [
   `Status: ${p.status}; ${p.role}; ${formatDateRange(p.start, p.end, present)}.`,
-  p.slug === "sumrak" ? "Сумрак is private and will never be in an app store; there is no public repo or download." : "",
+  p.slug === "sumrak" ? "Сумрак is private today: there is no public repo or download yet. A Google Play release is coming, with the App Store after that; there is no release date." : "",
   p.slug === "creatv" ? "CreaTV is public with creators onboarding; auth is moving from Supabase to Firebase." : "",
   "Never state dollar figures or revenue numbers.",
 ].filter(Boolean);

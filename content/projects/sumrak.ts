@@ -94,7 +94,7 @@ export const sumrak = Project.parse({
   tagline: "An offline-first Russian-learning app built for one student: me.",
   summary: [
     "Сумрак (Sumrak) is a private Android app (iOS port in progress) that takes me from A1 toward C1 Russian through graded horror fiction, spaced repetition, blind spoken role-plays, and ТРКИ exam prep. Every part of it is mine: the content pipeline, the on-device speech stack, the sync service, and the twenty-five architecture decisions behind them.",
-    "It will never be in a store. It exists so I can speak Russian with my fiancée Alina, who is Ukrainian, and her family.",
+    "It started as an app for an audience of one, so I can speak Russian with my fiancée Alina, who is Ukrainian, and her family. It is coming to Google Play next, and to the App Store after that.",
   ],
   sections: [
     {

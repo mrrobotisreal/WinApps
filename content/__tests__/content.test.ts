@@ -143,6 +143,11 @@ describe("sumrak case study", () => {
     }
   });
 
+  it("says a Google Play release is coming (App Store later), never that it will stay out of stores", () => {
+    expect(sumrak.summary.join(" ")).toContain("It is coming to Google Play next, and to the App Store after that.");
+    expect(strings(sumrak).filter(([, s]) => /never be in (a|an app) store/i.test(s))).toEqual([]);
+  });
+
   it("mentions the iOS port exactly once outside the summary", () => {
     const hits = strings(sumrak.sections).filter(([, s]) => /iOS port/.test(s));
     expect(hits).toHaveLength(1);

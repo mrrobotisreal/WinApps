@@ -43,6 +43,12 @@ describe("winny export", () => {
     expect(sumrak).toContain("`Darkroom`".replace("Darkroom", "Sumrak"));
   });
 
+  it("tells Winny a Google Play release of Сумрак is coming, with no date", () => {
+    const sumrak = docs["projects/sumrak/page.md"];
+    expect(sumrak).toContain("A Google Play release is coming, with the App Store after that; there is no release date.");
+    expect(all).not.toMatch(/never be in (a|an app) store/i);
+  });
+
   it("says Mirror ended and never calls it current", () => {
     expect(factsMarkdown()).toContain("ended in May 2026");
     expect(docs["portfolio/mirror/page.md"]).toContain("This role has ended (May 2026)");
