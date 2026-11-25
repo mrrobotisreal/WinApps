@@ -55,6 +55,15 @@ describe("winny export", () => {
     expect(all).not.toMatch(/Mirror[^.\n]*\bcurrent(ly)? (role|job|employer)/i);
   });
 
+  it("gives an in-repo post an outline, not its full text (the Go scope gate indexes every word)", () => {
+    const post = docs["blog/introducing-sumrak/page.md"];
+    expect(post).toContain("- Page (full text): https://www.winapps.io/blog/introducing-sumrak");
+    expect(post).toContain("- Check in at Отель «Сумрак»");
+    expect(post).toContain("- Three months of building");
+    expect(post).not.toMatch(/favorite|weather|pizza/i);
+    expect(post.length).toBeLessThan(5000);
+  });
+
   it("obeys the content rules", () => {
     expect(all).not.toContain("[VERIFY");
     expect(all).not.toMatch(/\$\s?\d/);

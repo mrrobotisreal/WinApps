@@ -8,9 +8,10 @@ import { blog, internalPosts } from "@/content/blog";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
-import type { Experience, Project } from "@/content/schema";
+import type { Experience, InternalBlogPost, Project } from "@/content/schema";
 import { site } from "@/content/site";
-import { blogPostToMarkdown, experienceToMarkdown, profileToMarkdown, projectToMarkdown } from "./markdown-export";
+import { loadArticle } from "./article-source";
+import { experienceToMarkdown, profileToMarkdown, projectToMarkdown } from "./markdown-export";
 import { formatDateRange, formatLongDate, formatYearMonth } from "./prose";
 
 const present = site.copy.labels.present;
@@ -63,6 +64,35 @@ function doc({ title, route, category, notes, keywords, links, snapshot }: DocIn
     "## Page Content Snapshot",
     "",
     snapshot.trim(),
+    "",
+  ].join("\n");
+}
+
+/**
+ * An in-repo post as Winny sees it: its summary and section outline, not the full
+ * text. The Go loader indexes every word of a doc for the scope gate, so a long
+ * narrative would let off-topic questions ("what's your favorite pizza?") through;
+ * the full text stays on the page and in its /blog/<slug>.md twin.
+ */
+function blogPostOutline(post: InternalBlogPost): string {
+  const article = loadArticle(post.slug);
+  const headings = article.segments
+    .flatMap((seg) => (seg.kind === "markdown" ? seg.text.split("\n") : []))
+    .map((line) => line.match(/^#{2,3}\s+(.+)$/)?.[1]?.trim())
+    .filter((h): h is string => Boolean(h));
+  return [
+    `# ${article.title || post.title}`,
+    "",
+    `> ${post.summary}`,
+    "",
+    `- Author: ${profile.name}`,
+    `- Published: ${formatLongDate(post.publishedOn)}`,
+    ...(post.original ? [`- ${post.original.label}: ${post.original.href}`] : []),
+    `- Page (full text): ${abs(post.href)}`,
+    `- Markdown: ${abs(`/blog/${post.slug}.md`)}`,
+    "",
+    "Sections:",
+    ...headings.map((h) => `- ${h}`),
     "",
   ].join("\n");
 }
@@ -280,12 +310,12 @@ export function buildWinnyDocs(previous: (file: string) => string | undefined): 
         route: b.href,
         category: "blog",
         notes: [
-          `Article by Mitch, first published on ${b.publisher} on ${formatLongDate(b.publishedOn)}${b.original ? ` (${b.original.href})` : ""}; the full text is on this page.`,
+          `Article by Mitch, first published on ${b.publisher} on ${formatLongDate(b.publishedOn)}${b.original ? ` (${b.original.href})` : ""}; the full text is on that page; this doc is its outline.`,
           ...(b.project ? [`It is the long-form story of the ${b.project} project: ${abs(`/projects/${b.project}`)}.`] : []),
         ],
         keywords: ["blog", "article", b.slug, ...(b.project ? ALIASES[b.project] ?? [] : [])],
         links: [abs(b.href), ...(b.original ? [b.original.href] : []), ...(b.project ? [abs(`/projects/${b.project}`)] : [])],
-        snapshot: blogPostToMarkdown(b),
+        snapshot: blogPostOutline(b),
       })
     );
   }
