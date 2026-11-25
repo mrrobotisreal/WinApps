@@ -148,6 +148,26 @@ describe("sumrak case study", () => {
     expect(strings(sumrak).filter(([, s]) => /never be in (a|an app) store/i.test(s))).toEqual([]);
   });
 
+  it("agrees with the published article's numbers (X, 2026-11-22) and the content manifest", () => {
+    expect(sumrak.numbers).toEqual([
+      { label: "Content packs", value: "154" },
+      { label: "Annotated sentences", value: "65,171" },
+      { label: "Hotel lessons", value: "171" },
+      { label: "Full mock exams", value: "10" },
+      { label: "On-device voices", value: "4" },
+      { label: "Architecture decision records", value: "26" },
+      { label: "TypeScript, excluding tests", value: "~119k lines" },
+      { label: "Built in", value: "3 months" },
+    ]);
+    const all = strings(sumrak).map(([, s]) => s).join("\n");
+    expect(all).toContain("Three months, 484 commits to the app and 956 to the content, 26 architecture decision records");
+    expect(all).toContain("2,906 automated tests");
+    expect(all).toContain("171 lessons and 6,595 exercises");
+    expect(all).toContain("154 packs (1.8 GB) across A1–C1: 91 story packs, 30 Hotel floors, 18 exam packs, 10 speaking-scenario packs");
+    expect(all).toContain("twenty-six architecture decisions");
+    expect(all).not.toMatch(/two months|2 months|twenty-five|\b(122|463)\b|26,867|190k/i);
+  });
+
   it("mentions the iOS port exactly once outside the summary", () => {
     const hits = strings(sumrak.sections).filter(([, s]) => /iOS port/.test(s));
     expect(hits).toHaveLength(1);

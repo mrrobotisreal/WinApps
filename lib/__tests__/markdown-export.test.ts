@@ -22,7 +22,7 @@ describe("markdown export", () => {
     const md = projectToMarkdown(sumrak);
     expect(md.startsWith("# Сумрак (Sumrak)\n")).toBe(true);
     expect(md).toContain("## What it is");
-    expect(md).toContain("| Content packs | 122 |");
+    expect(md).toContain("| Content packs | 154 |");
     expect(md).toMatch(/- image: .+ — https:\/\//);
   });
 

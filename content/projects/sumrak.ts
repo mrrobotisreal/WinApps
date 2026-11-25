@@ -93,7 +93,7 @@ export const sumrak = Project.parse({
   end: null,
   tagline: "An offline-first Russian-learning app built for one student: me.",
   summary: [
-    "Сумрак (Sumrak) is a private Android app (iOS port in progress) that takes me from A1 toward C1 Russian through graded horror fiction, spaced repetition, blind spoken role-plays, and ТРКИ exam prep. Every part of it is mine: the content pipeline, the on-device speech stack, the sync service, and the twenty-five architecture decisions behind them.",
+    "Сумрак (Sumrak) is a private Android app (iOS port in progress) that takes me from A1 toward C1 Russian through graded horror fiction, spaced repetition, blind spoken role-plays, and ТРКИ exam prep. Every part of it is mine: the content pipeline, the on-device speech stack, the sync service, and the twenty-six architecture decisions behind them.",
     "It started as an app for an audience of one, so I can speak Russian with my fiancée Alina, who is Ukrainian, and her family. It is coming to Google Play next, and to the App Store after that.",
   ],
   sections: [
@@ -102,7 +102,7 @@ export const sumrak = Project.parse({
       heading: "What it is",
       paragraphs: [
         "Сумрак (Sumrak) is a Russian-learning app I built for exactly one user. It runs offline on my phone, keeps all data local, and syncs between my two devices through a small service on my home server. The content is graded fiction in the style of internet horror stories, because I will read a creepypasta every night and I will not read a textbook.",
-        "The app owns the whole loop: read a story with narration and word-level highlighting, tap any word or phrase into a word bank, review the bank with spaced repetition and nine game modes, speak through blind role-plays judged on-device, write in a journal that gets AI feedback, and work through the official ТРКИ exam ladder. A progress engine decides what needs work next.",
+        "The app owns the whole loop: read a story with narration and word-level highlighting, tap any word or phrase into a word bank, review the bank with spaced repetition and games, speak through blind role-plays judged on-device, write in a journal that gets AI feedback, and work through the official ТРКИ exam ladder. A progress engine decides what needs work next.",
       ],
       media: [s.today, s.reader, s.bank],
     },
@@ -114,9 +114,9 @@ export const sumrak = Project.parse({
         "User data never holds a foreign key into content. Items reference packs by stable string ids, so a pack can be re-imported or removed without touching a single review record.",
       ],
       bullets: [
-        "122 packs across A1–C1: 75 story packs, 17 exam packs, 15 course floors, 10 speaking scenarios",
-        "504 story entries, 26,867 annotated sentences, 4,461 Opus audio files",
-        "25 series, each with its own bible",
+        "154 packs (1.8 GB) across A1–C1: 91 story packs, 30 Hotel floors, 18 exam packs, 10 speaking-scenario packs",
+        "640 story entries, 65,171 annotated sentences, 4,895 Opus audio files, about 61 hours of narration",
+        "28 series, each with its own bible",
       ],
       media: [s.library, s.series, s.chapter, s.pack],
     },
@@ -166,7 +166,7 @@ export const sumrak = Project.parse({
       id: "review",
       heading: "Spaced repetition and games",
       paragraphs: [
-        "Scheduling is FSRS, one card per item and direction, with an offline optimiser that refits the parameters from my own review log. The daily session mixes nine modes by weight: flashcards, multiple choice, cloze (only from sentences I have already read, so nothing is spoiled), sentence builder, listening quiz, pronunciation, a 60-second match sprint, a numbers drill and a typing trainer. Leeches get their own inbox.",
+        "Scheduling is FSRS, one card per item and direction, with an offline optimiser that refits the parameters from my own review log. The games include flashcards, multiple choice, cloze (only from sentences I have already read, so nothing is spoiled), sentence builder, listening quiz, pronunciation, a 60-second match sprint, a numbers drill and a typing trainer. The daily session mixes the first five by weight. Leeches get their own inbox.",
       ],
       media: [v.review, s.games, s.gamesMore, s.fsrs],
     },
@@ -182,7 +182,7 @@ export const sumrak = Project.parse({
       id: "scenarios",
       heading: "Blind spoken role-plays",
       paragraphs: [
-        "Scenarios are conversations with no text on screen. A turn state machine with endpointing presets listens, an offline judge scores the answer against authored expectations and slots, and a near-miss gets one time-boxed rescue call to a fast online model that can upgrade the verdict but can never block the turn. Spoken meta-commands («что значит…», «как сказать…», «повтори») work mid-scene. The cast is drawn from PNG layers with mouth shapes driven by loudness tracks computed in the pipeline. Every attempt is transcoded to Opus and archived as an encrypted media bundle.",
+        "Scenarios are conversations with no text on screen: seven situations so far, three of them also at A2. A turn state machine with endpointing presets listens, an offline judge scores the answer against authored expectations and slots, and a near-miss gets one time-boxed rescue call to a fast online model that can upgrade the verdict but can never block the turn. Spoken meta-commands («что значит…», «как сказать…», «повтори») work mid-scene. The cast is drawn from PNG layers with mouth shapes driven by loudness tracks computed in the pipeline. Every attempt is transcoded to Opus and archived as an encrypted media bundle.",
       ],
       media: [s.scenariosHub, s.scenariosMore, s.assistPrompt],
     },
@@ -190,7 +190,7 @@ export const sumrak = Project.parse({
       id: "exam",
       heading: "ТРКИ exam prep and the Hotel",
       paragraphs: [
-        "Exam packs model the official structure: subtests, parts, items, with the texts in the same pack. Mock exams are timed, resumable, scored by the SPbU rule, and graded in layers: offline first, then an AI rubric, then self-assessment. The study path is a hotel: one floor per course pack, a lift between floors, hard gates at 80% to pass and 90% to skip, and an unseen mock exam behind the last door.",
+        "Exam packs model the official structure: subtests, parts, items, with the texts in the same pack. Mock exams are timed, resumable, scored by the SPbU rule, and graded in layers: offline first, then an AI rubric, then self-assessment. The study path is a hotel: two buildings so far, A1 and A2, fifteen floors each, one floor per course pack, with 171 lessons and 6,595 exercises between them. There is a lift between floors, hard gates at 80% to pass and 90% to skip, and an unseen mock exam behind the last door, one of ten full mock exams, five per level.",
       ],
       media: [s.lobby, s.torflShelves, s.torflUnits],
     },
@@ -214,18 +214,19 @@ export const sumrak = Project.parse({
       id: "process",
       heading: "How it was built",
       paragraphs: [
-        "Two months, 463 commits, 25 architecture decision records, a ubiquitous-language glossary per repo, 284 test files, and cross-language contract tests (Kotlin constants against TypeScript, trigger SQL against the registry, the sync allowlist against the app). Content work runs through its own ticket system. An iOS port is in progress, and the same codebase has been forked into a Ukrainian app and an English-for-Russian-speakers app.",
+        "Three months, 484 commits to the app and 956 to the content, 26 architecture decision records, a ubiquitous-language glossary per repo, 2,906 automated tests, and cross-language contract tests (Kotlin constants against TypeScript, trigger SQL against the registry, the sync allowlist against the app). Content work runs through its own ticket system. An iOS port is in progress, and the same codebase has been forked into a Ukrainian app and an English-for-Russian-speakers app.",
       ],
     },
   ],
   numbers: [
-    { label: "Content packs", value: "122" },
-    { label: "Annotated sentences", value: "26,867" },
-    { label: "Game modes", value: "9" },
+    { label: "Content packs", value: "154" },
+    { label: "Annotated sentences", value: "65,171" },
+    { label: "Hotel lessons", value: "171" },
+    { label: "Full mock exams", value: "10" },
     { label: "On-device voices", value: "4" },
-    { label: "Architecture decision records", value: "25" },
-    { label: "TypeScript", value: "~190k lines" },
-    { label: "Shipped in", value: "2 months" },
+    { label: "Architecture decision records", value: "26" },
+    { label: "TypeScript, excluding tests", value: "~119k lines" },
+    { label: "Built in", value: "3 months" },
   ],
   tech: [
     "Expo",

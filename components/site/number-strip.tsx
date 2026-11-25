@@ -1,6 +1,6 @@
 import type { Project } from "@/content/schema";
 
-/** The "Content packs · 122" row of headline figures. */
+/** The "Content packs · 154" row of headline figures. */
 export function NumberStrip({ numbers }: { numbers: Project["numbers"] }) {
   if (numbers.length === 0) return null;
   return (
