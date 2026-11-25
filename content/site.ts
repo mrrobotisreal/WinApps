@@ -81,7 +81,7 @@ export const site = SiteConfig.parse({
         title: "About Mitchell Wintrow",
         intro: "Senior software engineer across mobile, web and backend systems.",
         description:
-          "Mitchell Wintrow is a senior software engineer at People Inc. who builds Media Manipulator, Сумрак and CreaTV outside work.",
+          "Mitchell Wintrow is a senior software engineer at People Inc. who builds Media Manipulator and Сумрак outside work.",
       },
       contact: {
         title: "Contact",
@@ -97,7 +97,7 @@ export const site = SiteConfig.parse({
         title: "Work history",
         intro: "Where I've worked and what I built there.",
         description:
-          "Mitchell Wintrow's work history, from People Inc., Amazon Web Services and VMware to founding-engineer roles at early-stage companies.",
+          "Mitchell Wintrow's work history, from People Inc., Amazon Web Services and VMware to contract and part-time roles at early-stage companies.",
       },
       projects: {
         title: "Projects",
@@ -109,7 +109,7 @@ export const site = SiteConfig.parse({
         title: "Mitch Wintrow — Senior Software Engineer",
         intro: "",
         description:
-          "Mitchell Wintrow builds mobile ad tech at People Inc. and ships Media Manipulator, Сумрак and CreaTV. Projects, work history, writing and contact.",
+          "Mitchell Wintrow builds mobile ad tech at People Inc. and ships Media Manipulator and Сумрак. Projects, work history, writing and contact.",
       },
     },
     labels: {
@@ -138,7 +138,6 @@ export const site = SiteConfig.parse({
         "part-time": "Part-time",
         contract: "Contract",
         apprenticeship: "Apprenticeship",
-        "co-founder": "Co-founder",
       },
       education: "Education",
       languages: "Languages",

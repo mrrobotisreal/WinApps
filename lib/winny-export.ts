@@ -22,12 +22,12 @@ const ALIASES: Record<string, string[]> = {
   sumrak: ["Sumrak", "Сумрак", "Russian learning", "language learning", "ТРКИ", "TORFL", "FSRS", "creepypasta", "Alina", "ElevenLabs", "voice clone", "Mr. Wintrow", "Obsidian"],
   "media-manipulator": ["Darkroom", "Content Studio", "video editor", "media converter", "AI restoration", "document scan"],
   creatv: ["CreaTV Studio", "creator platform", "video platform", "streaming", "creatv.io"],
-  "people-inc": ["People app", "prebid", "prebidding", "Nimbus", "Liftoff", "Vungle", "GAM", "GMA", "ad revenue", "mute bug"],
-  mirror: ["AI interviews", "trymirror", "founding engineer"],
-  "double-raven-2025": ["ODIN", "OSINT", "detectives", "missing persons", "Neo4j"],
+  "people-inc": ["People app", "prebid", "prebidding", "Nimbus", "Liftoff", "Vungle", "GAM", "GMA", "ad revenue", "mute bug", "ads configuration", "feature flags", "app-ads", "ads-lite", "AI Cost Explorer", "setup scripts"],
+  mirror: ["AI interviews", "trymirror", "frontend", "LinkedIn OAuth", "GetStream"],
+  "double-raven-2025": ["ODIN", "OSINT", "detectives", "missing persons", "Neo4j", "sole engineer", "part-time"],
   "double-raven-2020": ["ODIN", "OSINT", "detectives", "geomapping", "identity resolution"],
   "amazon-connect": ["AWS", "Customer Profiles", "Customer Segments", "contact record template"],
-  vmware: ["Spring Boot", "Kubernetes", "TDD"],
+  vmware: ["Spring Boot", "Kubernetes", "TDD", "apprenticeship"],
 };
 
 interface DocInput {
@@ -100,7 +100,7 @@ function blogPostOutline(post: InternalBlogPost): string {
 const projectNotes = (p: Project) => [
   `Status: ${p.status}; ${p.role}; ${formatDateRange(p.start, p.end, present)}.`,
   p.slug === "sumrak" ? "Сумрак is private today: there is no public repo or download yet. A Google Play release is coming, with the App Store after that; there is no release date." : "",
-  p.slug === "creatv" ? "CreaTV is public with creators onboarding; auth is moving from Supabase to Firebase." : "",
+  p.slug === "creatv" ? "CreaTV is on hold (paused) while Mitch focuses on Media Manipulator. Never describe it as his current focus." : "",
   "Never state dollar figures or revenue numbers.",
 ].filter(Boolean);
 
@@ -165,8 +165,11 @@ export function factsMarkdown(): string {
     ...current.map((e) => `- Current role: ${e.title} at ${e.company} since ${formatYearMonth(e.start)}. ${e.summary}`),
     ...ended.map((e) => `- Past role (ended ${formatYearMonth(e.end!)}): ${e.title} at ${e.company}, ${formatDateRange(e.start, e.end, present)}.`),
     ...flagship.map((p) => `- Project: ${p.displayName ?? p.name} (${p.status}): ${p.tagline}`),
-    `- Languages he is learning: ${profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ")}.`,
-    "- Mirror Inc.: the contract ended in May 2026. Mirror is a past role only.",
+    `- Languages he is learning: ${profile.languages.map((l) => `${l.name} (${l.level.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())})`).join(", ")}.`,
+    "- Mirror Inc.: the contract ended in Aug 2025. Mirror is a past role only.",
+    `- Education: ${profile.education.map((e) => `${e.school}, ${e.credential}`).join("; ")}. Mitch does not hold a college degree; never say or imply that he does.`,
+    "- Double Raven Solutions: Mitch is the founding engineer and sole engineer, part-time alongside People Inc. He is not a co-founder; the founder runs the business side.",
+    "- Main product focus: Media Manipulator, alongside Сумрак. CreaTV is on hold.",
     "- Mitch's ElevenLabs voices (public, anyone can use them): \"Mr. Wintrow\" for narration https://elevenlabs.io/app/voice-lab/share/437b6c647ef328e2535d05d610a2cc1f1813a37ba51d58b502d655f8e1ed97f7/HQ4Xi3gPf8Q6bJUlao6z and \"Obsidian\" for characters https://elevenlabs.io/app/voice-lab/share/98f56dc987320f0d940cd99d45980b44a5b07a67a621c0f0cc4f091d2087b97a/QjEdRoRdZC2i3ncmFpNy",
     "- Never give dollar figures or percentages for People Inc revenue impact; describe it qualitatively.",
     "",
@@ -192,7 +195,7 @@ export function buildWinnyDocs(previous: (file: string) => string | undefined): 
       category: "home",
       notes: [
         "Home page: hero, the Media Manipulator feature with its launch film, flagship projects, work history, more projects, writing, skills.",
-        "What Mitch is building now: Media Manipulator. Flagships: Сумрак and CreaTV.",
+        "What Mitch is building now: Media Manipulator. Flagships: Сумрак, and CreaTV (on hold).",
       ],
       keywords: [profile.name, profile.shortName, "WinApps", "home", ...withPages.map((p) => p.name)],
       links: [abs("/projects/media-manipulator"), abs("/projects"), abs("/portfolio"), abs("/contact")],
@@ -206,7 +209,7 @@ export function buildWinnyDocs(previous: (file: string) => string | undefined): 
       route: "/about",
       category: "about",
       notes: ["Biography, education, languages and life outside work."],
-      keywords: ["about", "bio", "education", "WGU", "Hack Reactor", ...profile.languages.map((l) => l.name)],
+      keywords: ["about", "bio", "education", "Hack Reactor", ...profile.languages.map((l) => l.name)],
       links: [abs("/contact"), abs("/portfolio")],
       snapshot: profileToMarkdown(),
     })
@@ -275,7 +278,7 @@ export function buildWinnyDocs(previous: (file: string) => string | undefined): 
       route: "/projects",
       category: "projects",
       notes: [
-        "Hero: Сумрак. Flagships: Media Manipulator, CreaTV. Archived projects have no page of their own.",
+        "Hero: Media Manipulator. Flagships: Сумрак, and CreaTV (on hold). Archived projects have no page of their own.",
         "Only the projects listed here exist; if asked about any other project, say it is not on the site.",
       ],
       keywords: ["projects", "apps", ...projects.map((p) => p.name)],

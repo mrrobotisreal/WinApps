@@ -5,21 +5,21 @@ export const creatv = Project.parse({
   slug: "creatv",
   name: "CreaTV",
   tier: "flagship",
-  status: "active",
+  status: "paused",
   role: "Founder, lead engineer",
   start: "2025-11",
   end: null,
   tagline: "A creator-first video platform, built as twenty-plus services.",
   summary: [
-    "CreaTV is the video platform I wanted to exist: creator-first monetization, serious attention to playback performance and observability, and a media pipeline that scales. I founded it and lead the engineering, from upload and transcoding through streaming, search, recommendations, payments and the mobile app.",
-    "Media Manipulator's Darkroom editor is embedded directly in CreaTV Studio, so creators can edit in the browser before they publish.",
+    "CreaTV is the video platform I wanted to exist: creator-first monetization, serious attention to playback performance and observability, and a media pipeline that scales. I founded it and led the engineering, from upload and transcoding through streaming, search, recommendations, payments and the mobile app.",
+    "Media Manipulator's Darkroom editor is embedded directly in CreaTV Studio, so creators can edit in the browser before they publish. CreaTV is on hold for now while I focus on Media Manipulator.",
   ],
   sections: [
     {
       id: "overview",
       heading: "What it is",
       paragraphs: [
-        "CreaTV is a creator-first video platform I founded in late 2025 and lead the engineering for. The goal is simple to state and hard to build: monetization that favours the creator, playback that feels instant, and a media pipeline that does not fall over when it gets popular.",
+        "CreaTV is a creator-first video platform I founded in late 2025 and led the engineering for. The goal is simple to state and hard to build: monetization that favours the creator, playback that feels instant, and a media pipeline that does not fall over when it gets popular.",
         "It ships as a web app, an Android app and an iOS app, backed by more than twenty independent services.",
       ],
     },
@@ -29,7 +29,7 @@ export const creatv = Project.parse({
       paragraphs: [
         "The backend is split by responsibility: an API gateway in front of user, upload, transcoding, video-metadata, streaming, search, recommendation, notification, sharing, snippet, payment, ads, support and assistant services, with shared migrations and an analytics service. The services are written in Go, with Postgres for data, Redis for caching and RabbitMQ between services.",
         "Upload goes straight to object storage with presigned URLs; transcoding produces adaptive renditions; streaming serves HLS and DASH. Video segments, thumbnails, captions, storyboards and sprites live in S3 behind CloudFront, with Cloudflare Stream alongside it for playback. Search and recommendations are their own services so they can scale and fail independently of playback.",
-        "Auth runs on Supabase today and is moving to Firebase Auth.",
+        "Auth runs on Supabase, with a move to Firebase Auth planned.",
       ],
       bullets: [
         "API gateway + 20 services",
@@ -55,13 +55,15 @@ export const creatv = Project.parse({
       id: "operations",
       heading: "Operations",
       paragraphs: [
-        "The services run directly on my home server, without containers, and media storage and delivery run on AWS. On-demand EC2 workers for transcoding jobs are in progress. Prometheus and Grafana cover metrics and dashboards, and deploys are manual for now. Performance and observability were design goals from the first commit, not retrofits.",
+        "The services run directly on my home server, without containers, and media storage and delivery run on AWS. On-demand EC2 workers for transcoding jobs were the next step. Prometheus and Grafana cover metrics and dashboards, and deploys are manual for now. Performance and observability were design goals from the first commit, not retrofits.",
       ],
     },
     {
       id: "status",
       heading: "Where it is",
-      paragraphs: ["CreaTV is public, and creators are onboarding now."],
+      paragraphs: [
+        "CreaTV is on hold while I focus on Media Manipulator.",
+      ],
     },
   ],
   numbers: [

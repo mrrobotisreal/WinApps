@@ -308,12 +308,47 @@ describe("experience", () => {
     ]);
   });
 
-  it("ends Mirror in 2026-05", () => {
-    expect(experience.find((e) => e.slug === "mirror")?.end).toBe("2026-05");
+  it("dates and titles every role as Mitch corrected them (2026-11-25)", () => {
+    const roles = experience.map((e) => [e.slug, e.title, e.employment, e.start, e.end]);
+    expect(roles).toEqual([
+      ["people-inc", "Senior Software Engineer", "full-time", "2025-08", null],
+      ["mirror", "Lead Senior Frontend Engineer", "contract", "2025-05", "2025-08"],
+      ["double-raven-2025", "Founding Engineer", "part-time", "2025-01", null],
+      ["amazon-connect", "Front-End Engineer I (L4), Amazon Connect Customer Profiles", "full-time", "2022-08", "2024-11"],
+      ["vmware", "Backend Engineer Apprentice", "apprenticeship", "2022-06", "2022-08"],
+      ["double-raven-2020", "Full-stack Software Engineer", "full-time", "2020-06", "2022-01"],
+    ]);
   });
 
-  it("keeps People Inc text free of dollar figures", () => {
-    expect(strings(peopleInc).filter(([, s]) => /\$\s?\d/.test(s))).toEqual([]);
+  it("ends Mirror in 2025-08 and drops the founding-engineer claims", () => {
+    const mirror = experience.find((e) => e.slug === "mirror")!;
+    expect(mirror.end).toBe("2025-08");
+    expect(strings(mirror).filter(([, s]) => /founding|owned (the )?product architecture|2026/i.test(s))).toEqual([]);
+    for (const t of ["React Native", "Expo", "TanStack", "Stripe", "GetStream.io", "Amplitude", "Mixpanel", "AWS Lambda"]) expect(mirror.tech).toContain(t);
+    expect(mirror.links.map((l) => l.href)).toEqual(["https://www.trymirror.ai"]);
+  });
+
+  it("makes Mitch Double Raven's sole, part-time engineer on his own servers, never a co-founder", () => {
+    const dr = experience.find((e) => e.slug === "double-raven-2025")!;
+    const text = strings(dr).map(([, s]) => s).join(" ");
+    expect(text).toMatch(/sole engineer/i);
+    expect(text).toMatch(/part-time/i);
+    expect(text).toMatch(/my own hardware and servers/);
+    expect(strings(everything).filter(([, s]) => /co-?founder/i.test(s))).toEqual([]);
+  });
+
+  it("keeps People Inc text free of dollar figures and percentages", () => {
+    expect(strings(peopleInc).filter(([, s]) => /\$|%/.test(s))).toEqual([]);
+  });
+
+  it("never credits Mitch with the APS/TAM integration or the AI pull-request reviewer", () => {
+    expect(strings(peopleInc).filter(([, s]) => /\bAPS\b|\bTAM\b|Amazon Publisher|(pull[- ]request|PR|code) review(er|s)? (agent|bot|tool)|AI (pull[- ]request|PR|code) review/i.test(s))).toEqual([]);
+  });
+
+  it("describes the People Inc work Mitch confirmed", () => {
+    const text = strings(peopleInc).map(([, s]) => s).join(" ");
+    for (const needle of ["Nimbus", "Liftoff Monetize", "significantly increased ad revenue", "ads configuration system", "without a pull request", "MyRecipes", "app-ads module", "internal package registry", "ads-lite", "AI Cost Explorer", "15–20 minutes", "debugging panel", "mute", "GIF", "Rozenite", "mobile-mcp", "Redis"])
+      expect(text, needle).toContain(needle);
   });
 
   it("only names Mirror inside the Mirror entry (and its derived nav link)", () => {
@@ -341,6 +376,30 @@ describe("profile and site", () => {
 
   it("lists exactly Russian, Ukrainian and Hebrew", () => {
     expect(profile.languages.map((l) => l.name)).toEqual(["Russian", "Ukrainian", "Hebrew"]);
+  });
+
+  it("puts Russian at B1 and leaves Ukrainian and Hebrew as studying", () => {
+    expect(profile.languages).toEqual([
+      { name: "Russian", level: "B1, studying" },
+      { name: "Ukrainian", level: "Studying" },
+      { name: "Hebrew", level: "Studying" },
+    ]);
+  });
+
+  it("lists only Hack Reactor under education and never implies a degree or CEH", () => {
+    expect(profile.education.map((e) => e.school)).toEqual(["Hack Reactor"]);
+    const banned = /Western Governors|\bWGU\b|B\.S\.|Bachelor|\bdegree\b|\bCEH\b|Certified Ethical Hacker/i;
+    expect(strings(everything).filter(([, s]) => banned.test(s))).toEqual([]);
+  });
+
+  it("leads with Media Manipulator and Сумрак, with CreaTV on hold", () => {
+    const creatv = projects.find((p) => p.slug === "creatv")!;
+    expect(creatv.status).toBe("paused");
+    expect(strings(creatv).map(([, s]) => s).join(" ")).toContain("on hold while I focus on Media Manipulator");
+    expect(strings(creatv).filter(([, s]) => /creators are onboarding|is public/i.test(s))).toEqual([]);
+    expect(profile.positioning).toMatch(/Media Manipulator[\s\S]*Сумрак/);
+    expect(profile.positioning).not.toContain("CreaTV");
+    for (const page of ["home", "about"]) expect(site.copy.pages[page].description, page).not.toContain("CreaTV");
   });
 
   it("links every nav child to a known route", () => {
