@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Layout from "@/components/layout";
 import {
   AnalyticsPageView,
+  ArticleCallout,
   DateRange,
   EmbedOnClick,
   JsonLd,
@@ -16,6 +17,7 @@ import {
   TechBadges,
 } from "@/components/site";
 import { Card, CardContent } from "@/components/ui/card";
+import { internalPosts } from "@/content/blog";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { profile } from "@/content/profile";
@@ -57,6 +59,7 @@ export default async function ProjectPage({ params }: Params) {
   const inSections = new Set(project.sections.flatMap((sec) => sec.media ?? []).map((m) => m.src));
   const gallery = project.media.gallery.filter((m) => !inSections.has(m.src));
   const title = project.displayName ?? project.name;
+  const article = internalPosts.find((p) => p.project === project.slug);
 
   return (
     <Layout>
@@ -114,6 +117,7 @@ export default async function ProjectPage({ params }: Params) {
                 />
               )}
             </div>
+            {article && <ArticleCallout post={article} source={`project_${project.slug}_article`} />}
             <NumberStrip numbers={project.numbers} />
             {project.embed && <EmbedOnClick embed={project.embed} />}
             <ProseSections sections={project.sections} />

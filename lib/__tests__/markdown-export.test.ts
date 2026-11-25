@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { experience } from "@/content/experience";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { internalPosts } from "@/content/blog";
 import { projects } from "@/content/projects";
 import {
+  blogPostToMarkdown,
   experienceToMarkdown,
   fullSiteMarkdown,
   profileToMarkdown,
@@ -18,7 +22,7 @@ describe("markdown export", () => {
     const md = projectToMarkdown(sumrak);
     expect(md.startsWith("# Сумрак (Sumrak)\n")).toBe(true);
     expect(md).toContain("## What it is");
-    expect(md).toContain("| Content packs | 122 |");
+    expect(md).toContain("| Content packs | 154 |");
     expect(md).toMatch(/- image: .+ — https:\/\//);
   });
 
@@ -48,5 +52,23 @@ describe("markdown export", () => {
     expect(full).not.toMatch(/doubleraven|dr\.media-manipulator|api\.doubleraven/i);
     expect(experienceToMarkdown(people)).not.toMatch(/\$\s?\d/);
     expect(full).not.toMatch(/RSS Today|Carvana|FlashMock/);
+  });
+
+  it("exports the Сумрак article verbatim, with its media and the formula as text", () => {
+    const post = internalPosts.find((p) => p.slug === "introducing-sumrak")!;
+    const md = blogPostToMarkdown(post);
+    expect(md.startsWith("# The language app I wanted didn’t exist. So I built it & now I'm hooked. Introducing: Сумрак (Sumrak)\n")).toBe(true);
+    expect(md).toContain("- Originally published on X: https://x.com/mitchwintrow/status/2124397245722435708");
+    expect(md).toContain("readiness = (correct + 15) / (answered + 30)");
+    expect(md).toContain("| A1 | Я вижу только её глаза и её тёмные волосы. | I see only her eyes and her dark hair. |");
+    expect(md).toContain('"id": "ssa1p2-s12"');
+    expect(md).not.toContain("[[");
+    expect(md).toMatch(/- video: .+ — https:\/\/www\.winapps\.io\/sumrak\/article\/m08-bank\.mp4/);
+    // Every prose line of the published text survives (only italic markers in two blockquotes differ).
+    const source = readFileSync(join(process.cwd(), "content", "blog", "introducing-sumrak.md"), "utf8");
+    const words = (s: string) => s.replace(/[*_>]/g, "").replace(/\s+/g, " ").trim();
+    for (const line of source.split("\n").filter((l) => /^[A-ZА-Я]/.test(l))) expect(words(md)).toContain(words(line));
+    expect(full).toContain(md);
+    expect(siteIndexMarkdown()).toContain("/blog/introducing-sumrak.md");
   });
 });

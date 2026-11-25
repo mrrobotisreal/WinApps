@@ -2,13 +2,15 @@
  * Content → markdown, for /llms.txt, /llms-full.txt, the per-entry .md routes and
  * the Winny exporter (W12). Pure functions over the content modules.
  */
-import { blog } from "@/content/blog";
+import { blog, internalPosts } from "@/content/blog";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
-import type { Experience, Media, Project, Section } from "@/content/schema";
+import type { Experience, InternalBlogPost, Media, Project, Section } from "@/content/schema";
 import { site } from "@/content/site";
-import { formatDateRange, formatYearMonth } from "./prose";
+import { fractionText, parseFraction } from "./article";
+import { loadArticle } from "./article-source";
+import { formatDateRange, formatLongDate, formatYearMonth } from "./prose";
 
 const present = site.copy.labels.present;
 const abs = (path: string) => (path.startsWith("http") ? path : `${site.baseUrl}${path === "/" ? "" : path}`);
@@ -17,6 +19,7 @@ const abs = (path: string) => (path.startsWith("http") ? path : `${site.baseUrl}
 export const projectsWithPages = () => projects.filter((p) => p.tier !== "archive");
 export const projectMarkdownPath = (slug: string) => `/projects/${slug}.md`;
 export const experienceMarkdownPath = (slug: string) => `/portfolio/${slug}.md`;
+export const blogMarkdownPath = (slug: string) => `/blog/${slug}.md`;
 
 function mediaLines(items: Media[]): string[] {
   return items.map((m) => `- ${m.kind}: ${m.alt} — ${abs(m.src)}`);
@@ -64,6 +67,38 @@ export function projectToMarkdown(project: Project): string {
     ...project.media.gallery.filter((m) => m.src !== project.media.hero?.src),
   ];
   if (allMedia.length > 0) lines.push("## Media", "", ...mediaLines(allMedia), "");
+  return lines.join("\n").trimEnd() + "\n";
+}
+
+/** An in-repo post in full: its text verbatim, media inserts as image/video lines, the formula as plain text. */
+export function blogPostToMarkdown(post: InternalBlogPost): string {
+  const article = loadArticle(post.slug);
+  const lines = [
+    `# ${article.title || post.title}`,
+    "",
+    `> ${post.summary}`,
+    "",
+    `- Author: ${profile.name}`,
+    `- Published: ${formatLongDate(post.publishedOn)}`,
+    ...(post.original ? [`- ${post.original.label}: ${post.original.href}`] : []),
+    `- Page: ${abs(post.href)}`,
+    "",
+    `![${post.cover.alt}](${abs(post.cover.src)})`,
+    "",
+  ];
+  for (const seg of article.segments) {
+    if (seg.kind === "markdown") lines.push(seg.text, "");
+    else if (seg.kind === "formula") {
+      const f = parseFraction(seg.tex);
+      lines.push(f ? fractionText(f) : seg.tex, "");
+    } else {
+      const m = post.media[seg.id];
+      if (!m) continue;
+      lines.push(m.kind === "image" ? `![${m.alt}](${abs(m.src)})` : `- video: ${m.alt} — ${abs(m.src)}`);
+      if (seg.caption) lines.push(`*${seg.caption}*`);
+      lines.push("");
+    }
+  }
   return lines.join("\n").trimEnd() + "\n";
 }
 
@@ -144,16 +179,23 @@ export function siteIndexMarkdown(): string {
         `- [${e.title}, ${e.company}](${abs(experienceMarkdownPath(e.slug))}): ${formatDateRange(e.start, e.end, present)}. ${e.summary}`
     ),
     "",
+    "## Articles",
+    "",
+    ...internalPosts.map((b) => `- [${b.title}](${abs(blogMarkdownPath(b.slug))}): ${formatLongDate(b.publishedOn)}. ${b.summary}`),
+    "",
     "## Pages",
     "",
     `- [${pages.about.title}](${abs("/about")}): ${pages.about.description}`,
     `- [${pages.contact.title}](${abs("/contact")}): ${pages.contact.description}`,
     `- [${pages.projects.title}](${abs("/projects")}): ${pages.projects.description}`,
     `- [${pages.portfolio.title}](${abs("/portfolio")}): ${pages.portfolio.description}`,
+    `- [${pages.blog.title}](${abs("/blog")}): ${pages.blog.description}`,
     "",
     "## Optional",
     "",
-    ...blog.map((b) => `- [${b.title}](${b.href}): ${b.publisher}, ${formatYearMonth(b.date)}. ${b.summary}`),
+    ...blog
+      .filter((b) => b.kind === "external")
+      .map((b) => `- [${b.title}](${b.href}): ${b.publisher}, ${formatYearMonth(b.date)}. ${b.summary}`),
   ];
   return lines.join("\n").trimEnd() + "\n";
 }
@@ -173,6 +215,7 @@ export function fullSiteMarkdown(): string {
     ].join("\n") + "\n",
     ...experience.map(experienceToMarkdown),
     profileToMarkdown(),
+    ...internalPosts.map(blogPostToMarkdown),
   ];
   return parts.join("\n---\n\n");
 }

@@ -16,7 +16,7 @@ describe("winny export", () => {
   it("writes a doc for every live content route and none for dead ones", () => {
     for (const p of projects.filter((p) => p.tier !== "archive")) expect(files).toContain(`projects/${p.slug}/page.md`);
     for (const e of experience) expect(files).toContain(`portfolio/${e.slug}/page.md`);
-    for (const f of ["page.md", "about/page.md", "contact/page.md", "blog/page.md", "portfolio/page.md", "projects/page.md", "facts.md", "sitemap.md", "sitemap.txt"])
+    for (const f of ["page.md", "about/page.md", "contact/page.md", "blog/page.md", "blog/introducing-sumrak/page.md", "portfolio/page.md", "projects/page.md", "facts.md", "sitemap.md", "sitemap.txt"])
       expect(files).toContain(f);
     for (const dead of ["rss-today", "media-manipulator-pro", "flashmock", "aspire-to-expand", "about/mitchell-wintrow", "portfolio/double-raven/page.md"])
       expect(files.filter((f) => f.includes(dead))).toEqual([]);
@@ -43,10 +43,25 @@ describe("winny export", () => {
     expect(sumrak).toContain("`Darkroom`".replace("Darkroom", "Sumrak"));
   });
 
+  it("tells Winny a Google Play release of Сумрак is coming, with no date", () => {
+    const sumrak = docs["projects/sumrak/page.md"];
+    expect(sumrak).toContain("A Google Play release is coming, with the App Store after that; there is no release date.");
+    expect(all).not.toMatch(/never be in (a|an app) store/i);
+  });
+
   it("says Mirror ended and never calls it current", () => {
     expect(factsMarkdown()).toContain("ended in May 2026");
     expect(docs["portfolio/mirror/page.md"]).toContain("This role has ended (May 2026)");
     expect(all).not.toMatch(/Mirror[^.\n]*\bcurrent(ly)? (role|job|employer)/i);
+  });
+
+  it("gives an in-repo post an outline, not its full text (the Go scope gate indexes every word)", () => {
+    const post = docs["blog/introducing-sumrak/page.md"];
+    expect(post).toContain("- Page (full text): https://www.winapps.io/blog/introducing-sumrak");
+    expect(post).toContain("- Check in at Отель «Сумрак»");
+    expect(post).toContain("- Three months of building");
+    expect(post).not.toMatch(/favorite|weather|pizza/i);
+    expect(post.length).toBeLessThan(5000);
   });
 
   it("obeys the content rules", () => {

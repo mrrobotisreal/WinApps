@@ -141,15 +141,45 @@ export const Project = z.object({
 });
 export type Project = z.infer<typeof Project>;
 
-export const BlogPost = z.object({
+const blogPostFields = {
   title: z.string(),
-  href: z.string().url(),
-  publisher: z.string(),
-  date: yearMonth,
+  publisher: z.string(), // where it first appeared
+  date: yearMonth, // sort key and card date
   summary: z.string(),
-  image: Media.optional(), // card banner
+  image: Media.optional(), // 1500×300 card banner
+};
+
+/** A post hosted elsewhere (Medium, Plain English); the card links out in a new tab. */
+export const ExternalBlogPost = z.object({
+  ...blogPostFields,
+  kind: z.literal("external").default("external"),
+  href: z.string().url(),
 });
+
+/**
+ * A post that lives on this site at /blog/<slug>. The body is a Markdown file,
+ * content/blog/<slug>.md; `media` maps each `[[ ID | … | caption ]]` insert in it to a file.
+ */
+export const InternalBlogPost = z
+  .object({
+    ...blogPostFields,
+    kind: z.literal("internal"),
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    href: z.string().startsWith("/blog/"),
+    publishedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD"),
+    original: Link.optional(), // "Originally published on …"
+    project: z.string().regex(/^[a-z0-9-]+$/).optional(), // that project's page links to this post
+    seo: z.object({ title: z.string(), description: z.string().max(160) }),
+    cover: Media, // page banner and share image
+    media: z.record(z.string().regex(/^M\d+$/), Media),
+  })
+  .refine((p) => p.href === `/blog/${p.slug}`, { message: "href must be /blog/<slug>" })
+  .refine((p) => p.date === p.publishedOn.slice(0, 7), { message: "date must be the month of publishedOn" });
+
+/** A blog entry: external (link out) or internal (its own page). Entries without `kind` are external. */
+export const BlogPost = z.union([InternalBlogPost, ExternalBlogPost]);
 export type BlogPost = z.infer<typeof BlogPost>;
+export type InternalBlogPost = z.infer<typeof InternalBlogPost>;
 
 export const PromoSlot = z.object({
   id: z.enum(["home-top", "home-bottom"]),
@@ -209,6 +239,10 @@ export const SiteConfig = z.object({
       viewProject: z.string(),
       viewRole: z.string(),
       readPost: z.string(),
+      readArticle: z.string(), // internal post card link
+      allPosts: z.string(),
+      readOnX: z.string(),
+      projectArticle: z.object({ eyebrow: z.string(), body: z.string(), cta: z.string() }), // project page → its article
       liveSite: z.string(),
       source: z.string(),
       employment: z.record(z.string(), z.string()),

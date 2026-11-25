@@ -90,8 +90,8 @@ export const site = SiteConfig.parse({
       },
       blog: {
         title: "Blog",
-        intro: "Technical posts and tutorials, published on Medium.",
-        description: "Technical blog posts by Mitchell Wintrow on React, JavaScript, GitHub READMEs and serving HTTPS from EC2.",
+        intro: "Writing about what I build, plus technical posts and tutorials published on Medium.",
+        description: "Blog posts by Mitchell Wintrow: building Сумрак, his Russian-learning app, plus React, JavaScript, GitHub READMEs and HTTPS on EC2.",
       },
       portfolio: {
         title: "Work history",
@@ -123,6 +123,14 @@ export const site = SiteConfig.parse({
       viewProject: "View project",
       viewRole: "View role",
       readPost: "Read the post",
+      readArticle: "Read the article",
+      allPosts: "All posts",
+      readOnX: "view the post on X",
+      projectArticle: {
+        eyebrow: "The story behind it",
+        body: "Why I built Сумрак, and a tour of everything inside it, in my own words.",
+        cta: "Read the full article",
+      },
       liveSite: "Live site",
       source: "Source",
       employment: {

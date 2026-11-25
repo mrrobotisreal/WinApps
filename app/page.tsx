@@ -18,6 +18,7 @@ import {
   SkillGrid,
   SocialLinks,
   TrackedLink,
+  TrackedNavLink,
 } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -151,14 +152,20 @@ export default function Home() {
           <ul className="mx-auto max-w-3xl space-y-4">
             {blog.map((post) => (
               <li key={post.href} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <TrackedLink
-                  href={post.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${linkClass} font-semibold hover:underline`}
-                >
-                  {post.title}
-                </TrackedLink>
+                {post.kind === "internal" ? (
+                  <TrackedNavLink href={post.href} source="home_writing" className={`${linkClass} font-semibold hover:underline`}>
+                    {post.title}
+                  </TrackedNavLink>
+                ) : (
+                  <TrackedLink
+                    href={post.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${linkClass} font-semibold hover:underline`}
+                  >
+                    {post.title}
+                  </TrackedLink>
+                )}
                 <span className="shrink-0 text-sm text-muted-foreground">
                   {post.publisher} · {formatYearMonth(post.date)}
                 </span>

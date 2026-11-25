@@ -13,6 +13,7 @@ describe("sitemap", () => {
     expect(paths).toContain("/projects/media-manipulator");
     expect(paths).toContain("/projects/sumrak");
     expect(paths).toContain("/portfolio/people-inc");
+    expect(paths).toContain("/blog/introducing-sumrak");
     expect(paths).not.toContain("/projects/quantum-river");
     expect(paths.filter((p) => isExcluded(p, site.excludeFromSitemap))).toEqual([]);
   });

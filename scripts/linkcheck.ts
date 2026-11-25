@@ -1,8 +1,9 @@
 /**
  * Link checker for a running build (default http://localhost:3000).
  * Seeds from /sitemap.xml and /llms.txt, follows internal links (HTML pages and
- * markdown docs), HEADs external links, ignores mailto:/tel:. Exit code 1 on any
- * broken internal link. Usage: npm run linkcheck [-- --base http://localhost:3000]
+ * markdown docs), HEADs external links, ignores mailto:/tel:. Also fetches every
+ * local media file a page embeds (img/video src and poster, and the original behind
+ * /_next/image). Exit code 1 on any broken internal link or local media file. Usage: npm run linkcheck [-- --base http://localhost:3000]
  */
 const args = process.argv.slice(2);
 const base = (args[args.indexOf("--base") + 1] && args.includes("--base") ? args[args.indexOf("--base") + 1] : "http://localhost:3000").replace(/\/$/, "");
@@ -29,10 +30,20 @@ function extractLinks(from: string, body: string, type: string): string[] {
     .map((u) => u.replace(/[.,;:]+$/, ""));
 }
 
+/** Local media an HTML page embeds: src/poster/srcset paths, with /_next/image unwrapped to its source. */
+function extractMedia(from: string, body: string): string[] {
+  const raw = [...body.matchAll(/\s(?:src|poster)="(\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+  return raw
+    .map((src) => (src.startsWith("/_next/image?") ? new URL(src, from).searchParams.get("url") ?? "" : src))
+    .filter((src) => src.startsWith("/") && !src.startsWith("/_next/"))
+    .map((src) => new URL(src, from).toString());
+}
+
 async function main() {
   const queue = [`${base}/sitemap.xml`, `${base}/llms.txt`];
   const seen = new Set<string>(queue);
   const externals = new Map<string, string>(); // url -> first referrer
+  const media = new Map<string, string>(); // local media url -> first referrer
   const broken: string[] = [];
   let pages = 0;
 
@@ -50,6 +61,7 @@ async function main() {
       broken.push(`${res.status} ${url}`);
       continue;
     }
+    if (res.type.includes("html")) for (const m of extractMedia(url, res.text)) if (!media.has(m)) media.set(m, url);
     for (const link of extractLinks(url, res.text, res.type)) {
       if (isInternal(link)) {
         const clean = link.split("#")[0];
@@ -61,6 +73,11 @@ async function main() {
         externals.set(link, url);
       }
     }
+  }
+
+  for (const [url, from] of media) {
+    const res = await fetch(url, { method: "HEAD" }).catch(() => null);
+    if (!res || res.status >= 400) broken.push(`${res?.status ?? "ERR"} ${url}  (media, from ${from})`);
   }
 
   const externalFailures: string[] = [];
@@ -76,7 +93,7 @@ async function main() {
     })
   );
 
-  console.log(`internal URLs checked: ${pages}, broken: ${broken.length}`);
+  console.log(`internal URLs checked: ${pages}, local media checked: ${media.size}, broken: ${broken.length}`);
   for (const b of broken) console.log(`  BROKEN ${b}`);
   console.log(`external URLs checked: ${externals.size}, failing: ${externalFailures.length}`);
   for (const f of externalFailures.sort()) console.log(`  ${f}`);

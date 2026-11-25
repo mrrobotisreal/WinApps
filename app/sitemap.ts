@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { internalPosts } from "@/content/blog";
 import { experience } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -30,6 +31,7 @@ export function sitemapPaths(): string[] {
     ...staticRoutes,
     ...projects.filter((p) => p.tier !== "archive").map((p) => `/projects/${p.slug}`),
     ...experience.map((e) => `/portfolio/${e.slug}`),
+    ...internalPosts.map((b) => b.href),
   ];
   return [...new Set(paths)].filter((p) => !isExcluded(p, site.excludeFromSitemap));
 }

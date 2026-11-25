@@ -20,3 +20,7 @@ export { EmbedOnClick } from "./embed-on-click";
 export { JsonLd } from "./json-ld";
 export { TrackedLink } from "./tracked-link";
 export { AudioGroup } from "./audio-player";
+export { ArticleBody } from "./article-body";
+export { ArticleVideo } from "./article-video";
+export { TrackedNavLink } from "./tracked-nav-link";
+export { ArticleCallout } from "./article-callout";
