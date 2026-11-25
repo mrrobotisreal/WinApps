@@ -11,8 +11,9 @@ const nextConfig: NextConfig = {
     return rules;
   },
   async rewrites() {
-    // Markdown twins of each project and role page (for /llms.txt readers).
+    // Markdown twins of each project, role and in-repo blog page (for /llms.txt readers).
     return [
+      { source: "/blog/:slug.md", destination: "/md/blog/:slug" },
       { source: "/projects/:slug.md", destination: "/md/projects/:slug" },
       { source: "/portfolio/:slug.md", destination: "/md/portfolio/:slug" },
     ];

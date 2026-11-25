@@ -16,7 +16,7 @@ describe("winny export", () => {
   it("writes a doc for every live content route and none for dead ones", () => {
     for (const p of projects.filter((p) => p.tier !== "archive")) expect(files).toContain(`projects/${p.slug}/page.md`);
     for (const e of experience) expect(files).toContain(`portfolio/${e.slug}/page.md`);
-    for (const f of ["page.md", "about/page.md", "contact/page.md", "blog/page.md", "portfolio/page.md", "projects/page.md", "facts.md", "sitemap.md", "sitemap.txt"])
+    for (const f of ["page.md", "about/page.md", "contact/page.md", "blog/page.md", "blog/introducing-sumrak/page.md", "portfolio/page.md", "projects/page.md", "facts.md", "sitemap.md", "sitemap.txt"])
       expect(files).toContain(f);
     for (const dead of ["rss-today", "media-manipulator-pro", "flashmock", "aspire-to-expand", "about/mitchell-wintrow", "portfolio/double-raven/page.md"])
       expect(files.filter((f) => f.includes(dead))).toEqual([]);

@@ -4,14 +4,14 @@
  * Doc shape matches winapps-api/internal/content/loader.go: "# Title", then
  * Route / Canonical URL / Category bullets and the Winny sections.
  */
-import { blog } from "@/content/blog";
+import { blog, internalPosts } from "@/content/blog";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import type { Experience, Project } from "@/content/schema";
 import { site } from "@/content/site";
-import { experienceToMarkdown, profileToMarkdown, projectToMarkdown } from "./markdown-export";
-import { formatDateRange, formatYearMonth } from "./prose";
+import { blogPostToMarkdown, experienceToMarkdown, profileToMarkdown, projectToMarkdown } from "./markdown-export";
+import { formatDateRange, formatLongDate, formatYearMonth } from "./prose";
 
 const present = site.copy.labels.present;
 const abs = (route: string) => (route === "/" ? site.baseUrl : `${site.baseUrl}${route}`);
@@ -199,10 +199,15 @@ export function buildWinnyDocs(previous: (file: string) => string | undefined): 
       title: pages.blog.title,
       route: "/blog",
       category: "blog",
-      notes: ["Posts are hosted on Medium and JavaScript in Plain English; the site links out."],
-      keywords: ["blog", "articles", "Medium", ...blog.map((b) => b.title)],
-      links: blog.map((b) => b.href),
-      snapshot: blog.map((b) => `- ${b.title} (${b.publisher}, ${formatYearMonth(b.date)}): ${b.summary} ${b.href}`).join("\n"),
+      notes: [
+        "Newest first. In-repo posts have their own page on winapps.io; the older Medium and JavaScript in Plain English posts link out.",
+        ...internalPosts.map((b) => `In-repo post: "${b.title}" at ${abs(b.href)} (first published on ${b.publisher}, ${formatLongDate(b.publishedOn)}).`),
+      ],
+      keywords: ["blog", "articles", "writing", "Medium", ...blog.map((b) => b.title)],
+      links: blog.map((b) => (b.href.startsWith("/") ? abs(b.href) : b.href)),
+      snapshot: blog
+        .map((b) => `- ${b.title} (${b.publisher}, ${formatYearMonth(b.date)}): ${b.summary} ${b.href.startsWith("/") ? abs(b.href) : b.href}`)
+        .join("\n"),
     })
   );
   add(
@@ -264,6 +269,23 @@ export function buildWinnyDocs(previous: (file: string) => string | undefined): 
         keywords: [p.name, p.displayName ?? "", ...p.tech, ...(ALIASES[p.slug] ?? [])],
         links: p.links.map((l) => (l.href.startsWith("/") ? abs(l.href) : l.href)),
         snapshot: projectToMarkdown(p),
+      })
+    );
+  }
+  for (const b of internalPosts) {
+    add(
+      b.href,
+      doc({
+        title: b.title,
+        route: b.href,
+        category: "blog",
+        notes: [
+          `Article by Mitch, first published on ${b.publisher} on ${formatLongDate(b.publishedOn)}${b.original ? ` (${b.original.href})` : ""}; the full text is on this page.`,
+          ...(b.project ? [`It is the long-form story of the ${b.project} project: ${abs(`/projects/${b.project}`)}.`] : []),
+        ],
+        keywords: ["blog", "article", b.slug, ...(b.project ? ALIASES[b.project] ?? [] : [])],
+        links: [abs(b.href), ...(b.original ? [b.original.href] : []), ...(b.project ? [abs(`/projects/${b.project}`)] : [])],
+        snapshot: blogPostToMarkdown(b),
       })
     );
   }
