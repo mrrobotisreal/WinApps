@@ -94,7 +94,7 @@ export const Experience = z.object({
   company: z.string(),
   shortName: z.string(), // nav and compact cards, e.g. "Amazon Connect"
   title: z.string(),
-  employment: z.enum(["full-time", "part-time", "contract", "apprenticeship", "co-founder"]),
+  employment: z.enum(["full-time", "part-time", "contract", "apprenticeship"]),
   start: yearMonth,
   end: yearMonth.nullable(), // null = present
   summary: z.string(), // one sentence for cards
