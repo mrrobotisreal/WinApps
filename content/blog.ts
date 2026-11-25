@@ -1,8 +1,13 @@
+import { introducingSumrak } from "./blog/introducing-sumrak";
 import { banner, R2_LEGACY } from "./cdn";
-import { BlogPost } from "./schema";
+import { BlogPost, type InternalBlogPost } from "./schema";
 
-// Posts stay on Medium for now; in-repo migration is deferred (D02).
+// Two kinds of post. Internal posts live here (text in content/blog/<slug>.md, page at
+// /blog/<slug>): the first is the Сумрак article, added 2026-11-24 at Mitch's request.
+// The four Medium / Plain English posts stay external links; moving them in-repo is
+// still deferred (D02).
 const posts = [
+  introducingSumrak,
   {
     title: 'The React Files: What "They" Don\'t Want You to Know',
     href: "https://javascript.plainenglish.io/the-react-files-what-they-dont-want-you-to-know-318fb8b11374",
@@ -41,3 +46,8 @@ const posts = [
 export const blog: BlogPost[] = posts
   .map((post) => BlogPost.parse(post))
   .sort((a, b) => b.date.localeCompare(a.date));
+
+/** Posts with a page on this site (/blog/<slug>). */
+export const internalPosts: InternalBlogPost[] = blog.filter((p): p is InternalBlogPost => p.kind === "internal");
+
+export const isInternal = (post: BlogPost): post is InternalBlogPost => post.kind === "internal";

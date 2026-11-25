@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { blog } from "@/content/blog";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { blog, internalPosts } from "@/content/blog";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { promos } from "@/content/promos";
-import { Experience, Project } from "@/content/schema";
+import { BlogPost, Experience, Project } from "@/content/schema";
+import { parseArticle } from "@/lib/article";
 import { site } from "@/content/site";
 
 /** Every string value reachable from `value`, with its JSON path. */
@@ -335,6 +338,36 @@ describe("blog and promos", () => {
   it("lists blog posts newest first", () => {
     const dates = blog.map((b) => b.date);
     expect([...dates].sort().reverse()).toEqual(dates);
+  });
+
+  it("keeps the four Medium posts external and the Сумрак article internal and first", () => {
+    expect(blog[0].kind).toBe("internal");
+    expect(blog[0].href).toBe("/blog/introducing-sumrak");
+    const external = blog.filter((b) => b.kind === "external");
+    expect(external).toHaveLength(4);
+    for (const b of external) expect(new URL(b.href).hostname).toMatch(/medium\.com|plainenglish\.io/);
+    expect(internalPosts.map((p) => p.slug)).toEqual(["introducing-sumrak"]);
+  });
+
+  it("parses old entries without a kind as external, and rejects an internal post whose href is not /blog/<slug>", () => {
+    const old = { title: "t", href: "https://medium.com/x", publisher: "Medium", date: "2025-01", summary: "s" };
+    expect(BlogPost.parse(old).kind).toBe("external");
+    const post = internalPosts[0];
+    expect(() => BlogPost.parse({ ...post, href: "/blog/other" })).toThrow();
+    expect(() => BlogPost.parse({ ...post, date: "2026-10" })).toThrow();
+  });
+
+  it("has a Markdown file for every internal post, and every media insert in it maps to a file in /public", () => {
+    for (const post of internalPosts) {
+      const file = join(process.cwd(), "content", "blog", `${post.slug}.md`);
+      expect(existsSync(file), file).toBe(true);
+      const ids = parseArticle(readFileSync(file, "utf8")).segments.flatMap((s) => (s.kind === "media" ? [s.id] : []));
+      expect(ids.length).toBeGreaterThan(0);
+      expect(ids.filter((id) => !post.media[id])).toEqual([]);
+      expect(Object.keys(post.media).filter((id) => !ids.includes(id))).toEqual([]);
+      const local = media(post).flatMap((m) => [m.src, m.poster]).filter((s): s is string => !!s && s.startsWith("/"));
+      for (const src of local) expect(existsSync(join(process.cwd(), "public", src)), src).toBe(true);
+    }
   });
 
   it("has exactly the two promo slots", () => {

@@ -32,6 +32,14 @@ export function formatYearMonth(value: string): string {
   return `${MONTHS[month - 1]} ${year}`;
 }
 
+const LONG_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "2026-11-22" → "November 22, 2026". */
+export function formatLongDate(value: string): string {
+  const [year, month, day] = value.split("-").map(Number);
+  return `${LONG_MONTHS[month - 1]} ${day}, ${year}`;
+}
+
 /** "2025-08", null → "Aug 2025 – Present"; equal start and end collapse to one date. */
 export function formatDateRange(start: string, end: string | null, presentLabel: string): string {
   if (end === start) return formatYearMonth(start);
