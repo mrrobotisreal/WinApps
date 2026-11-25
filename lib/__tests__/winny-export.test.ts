@@ -49,9 +49,11 @@ describe("winny export", () => {
     expect(all).not.toMatch(/never be in (a|an app) store/i);
   });
 
-  it("says Mirror ended and never calls it current", () => {
-    expect(factsMarkdown()).toContain("ended in May 2026");
-    expect(docs["portfolio/mirror/page.md"]).toContain("This role has ended (May 2026)");
+  it("says Mirror ended in Aug 2025 and never calls it current", () => {
+    expect(factsMarkdown()).toContain("ended in Aug 2025");
+    expect(docs["portfolio/mirror/page.md"]).toContain("This role has ended (Aug 2025)");
+    expect(docs["portfolio/mirror/page.md"]).toContain("# Lead Senior Frontend Engineer, Mirror Inc.");
+    expect(all).not.toMatch(/May 2026|2026-05|Lead Senior Software Engineer|founding engineer on an AI/i);
     expect(all).not.toMatch(/Mirror[^.\n]*\bcurrent(ly)? (role|job|employer)/i);
   });
 
@@ -62,6 +64,23 @@ describe("winny export", () => {
     expect(post).toContain("- Three months of building");
     expect(post).not.toMatch(/favorite|weather|pizza/i);
     expect(post.length).toBeLessThan(5000);
+  });
+
+  it("carries the corrected résumé facts (2026-11-25)", () => {
+    const facts = factsMarkdown();
+    expect(facts).toContain("Past role (ended Aug 2022): Backend Engineer Apprentice at VMware");
+    expect(facts).toContain("Front-End Engineer I (L4), Amazon Connect Customer Profiles at Amazon Web Services");
+    expect(facts).toContain("Current role: Founding Engineer at Double Raven Solutions LLC");
+    expect(facts).toContain("Russian (B1, studying), Ukrainian (studying), Hebrew (studying)");
+    expect(facts).toContain("Mitch does not hold a college degree");
+    expect(facts).toContain("CreaTV (paused)");
+    expect(docs["portfolio/double-raven-2025/page.md"]).toContain("(Part-time)");
+    expect(docs["portfolio/vmware/page.md"]).toContain("(Apprenticeship)");
+    expect(docs["projects/creatv/page.md"]).toContain("CreaTV is on hold (paused)");
+    expect(all).not.toMatch(/Western Governors|\bWGU\b|B\.S\.|\bCEH\b|Software Development Engineer|creators onboarding/i);
+    // The only "co-founder" is the facts rule telling Winny never to use it.
+    expect(all.match(/co-?founder/gi)).toEqual(["co-founder"]);
+    expect(docs["portfolio/people-inc/page.md"]).not.toMatch(/\$|%/);
   });
 
   it("obeys the content rules", () => {
