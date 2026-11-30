@@ -29,7 +29,12 @@ export function ProseSections({ sections }: { sections: SectionData[] }) {
           )}
           {section.media && <MediaGallery items={section.media} />}
           {section.audio && (
-            <AudioGroup clips={section.audio} languages={section.audioLanguages} label={site.copy.labels.audioLanguage} />
+            <AudioGroup
+              clips={section.audio}
+              languages={section.audioLanguages}
+              label={site.copy.labels.audioLanguage}
+              playerCopy={site.copy.labels.radioPlayer}
+            />
           )}
           {section.links && <LinkRow links={section.links} />}
         </section>

@@ -263,6 +263,14 @@ export const SiteConfig = z.object({
       sponsored: z.string(),
       forAgents: z.string(),
       audioLanguage: z.string(),
+      /** The voice demos' radio player; {{title}}, {{current}} and {{total}} are filled in. */
+      radioPlayer: z.object({
+        play: z.string(),
+        pause: z.string(),
+        seek: z.string(),
+        position: z.string(),
+        onAir: z.string(),
+      }),
       soundOn: z.string(),
       soundOff: z.string(),
     }),
