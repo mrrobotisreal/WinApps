@@ -156,6 +156,13 @@ export const site = SiteConfig.parse({
       sponsored: "Sponsored",
       forAgents: "For AI agents: /llms.txt",
       audioLanguage: "Language:",
+      radioPlayer: {
+        play: "Play {{title}}",
+        pause: "Pause {{title}}",
+        seek: "Seek {{title}}",
+        position: "{{current}} of {{total}}",
+        onAir: "On air",
+      },
       soundOn: "Sound on",
       soundOff: "Sound off",
     },

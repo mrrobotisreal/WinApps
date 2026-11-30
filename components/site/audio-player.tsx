@@ -3,11 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import type { AudioClip, AudioLanguage } from "@/content/schema";
 import { trackFeatureUsage } from "@/lib/analytics";
+import { RadioPlayer, formatClock, type RadioPlayerCopy } from "./radio-player";
 
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, "0")}`;
-
-/** One clip card. `lang` picks the rendition; changing it swaps the sources and stops playback. */
-function ClipCard({ clip, lang, langLabel }: { clip: AudioClip; lang: string; langLabel: string }) {
+/**
+ * One clip card. `lang` picks the rendition; changing it swaps the sources and stops playback.
+ * MM160: the native `<audio controls>` is now the "backlit radio" RadioPlayer, which wraps the
+ * same `<audio>` element (sources, preload="none", lang and onPlay all stay on it).
+ */
+function ClipCard({
+  clip,
+  lang,
+  langLabel,
+  playerCopy,
+}: {
+  clip: AudioClip;
+  lang: string;
+  langLabel: string;
+  playerCopy: RadioPlayerCopy;
+}) {
   const ref = useRef<HTMLAudioElement>(null);
   const reported = useRef(new Set<string>());
   const version = clip.versions.find((v) => v.lang === lang) ?? clip.versions[0];
@@ -30,19 +43,21 @@ function ClipCard({ clip, lang, langLabel }: { clip: AudioClip; lang: string; la
         <span className="block font-semibold">
           {clip.title}{" "}
           <span className="text-sm font-normal text-muted-foreground">
-            · <bdi>{langLabel}</bdi> · {fmt(version.durationSeconds)}
+            · <bdi>{langLabel}</bdi> · {formatClock(version.durationSeconds)}
           </span>
         </span>
         <span className="block text-sm text-muted-foreground">{clip.description}</span>
       </figcaption>
-      <audio
-        ref={ref}
-        controls
+      <RadioPlayer
+        audioRef={ref}
         preload="none"
         lang={version.lang}
-        aria-label={`${clip.title} (${langLabel})`}
+        label={`${clip.title} (${langLabel})`}
+        copy={playerCopy}
+        durationHint={version.durationSeconds}
         className="mt-auto w-full"
         onPlay={(e) => {
+          // One clip at a time across the page.
           document.querySelectorAll("audio").forEach((a) => a !== e.currentTarget && a.pause());
           const key = `${clip.title}:${version.lang}`;
           if (!reported.current.has(key)) {
@@ -50,17 +65,28 @@ function ClipCard({ clip, lang, langLabel }: { clip: AudioClip; lang: string; la
             reported.current.add(key);
           }
         }}
+        onEnded={() => trackFeatureUsage("voice_demo", { action: "complete", clip: clip.title, lang: version.lang })}
       >
         {version.sources.map((s) => (
           <source key={s.src} src={s.src} type={s.type} />
         ))}
-      </audio>
+      </RadioPlayer>
     </figure>
   );
 }
 
 /** A language picker that drives every clip in the group at once. */
-export function AudioGroup({ clips, languages, label }: { clips: AudioClip[]; languages?: AudioLanguage[]; label: string }) {
+export function AudioGroup({
+  clips,
+  languages,
+  label,
+  playerCopy,
+}: {
+  clips: AudioClip[];
+  languages?: AudioLanguage[];
+  label: string;
+  playerCopy: RadioPlayerCopy;
+}) {
   const langs = languages?.length ? languages : [{ code: clips[0].versions[0].lang, label: clips[0].versions[0].lang, dir: "ltr" as const }];
   const [lang, setLang] = useState(langs[0].code);
   const current = langs.find((l) => l.code === lang) ?? langs[0];
@@ -88,7 +114,7 @@ export function AudioGroup({ clips, languages, label }: { clips: AudioClip[]; la
       )}
       <div className="grid gap-4 md:grid-cols-2">
         {clips.map((clip) => (
-          <ClipCard key={clip.title} clip={clip} lang={current.code} langLabel={current.label} />
+          <ClipCard key={clip.title} clip={clip} lang={current.code} langLabel={current.label} playerCopy={playerCopy} />
         ))}
       </div>
     </div>
