@@ -165,6 +165,7 @@ export const site = SiteConfig.parse({
       },
       soundOn: "Sound on",
       soundOff: "Sound off",
+      mmJobsCompleted: "jobs completed on Media Manipulator",
     },
   },
   excludeFromSitemap: [

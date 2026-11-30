@@ -24,6 +24,8 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-mm-coral: var(--mm-coral);
+  --color-mm-coral-dot: var(--mm-coral-dot);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -96,6 +98,9 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --text-secondary: oklch(0.26 0.18 280);
+  /* MM161: Media Manipulator's coral (#FF6B4A), darkened for text on white (4.54:1). */
+  --mm-coral: #D2452A;
+  --mm-coral-dot: #FF6B4A;
 }
 
 .dark {
@@ -131,6 +136,9 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   --text-secondary: oklch(0.68 0.15 45);
+  /* MM's own coral reads 6.4:1 on the dark card. */
+  --mm-coral: #FF6B4A;
+  --mm-coral-dot: #FF6B4A;
 }
 
 @layer base {
@@ -379,3 +387,11 @@
 .mm-radio-seek input:focus-visible {
   outline: none;
 }
+
+/* MM161: `.wa-motion-always` marks a subtree whose animation runs even with the OS "Reduce
+   motion" setting on (Mitch, 2026-11-28: most people turn it on for window switching, not for
+   the web). Today it is the Magic UI number ticker and live dot on the Media Manipulator page.
+   This file has no global reduced-motion guard yet; if one is added, it must exempt these
+   subtrees the way media-manipulator-ui exempts `.mm-motion-always`:
+   `:where(*):not(.wa-motion-always, .wa-motion-always *)` (pinned by
+   components/magicui/motion-always.test.ts). */

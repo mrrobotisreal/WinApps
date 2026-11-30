@@ -273,6 +273,7 @@ export const SiteConfig = z.object({
       }),
       soundOn: z.string(),
       soundOff: z.string(),
+      mmJobsCompleted: z.string(), // MM161: "<N> jobs completed on Media Manipulator"
     }),
   }),
   excludeFromSitemap: z.array(RoutePattern),

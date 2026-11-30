@@ -16,6 +16,7 @@ import {
   ProseSections,
   TechBadges,
 } from "@/components/site";
+import { MmJobsCounter } from "@/components/site/mm-jobs-counter";
 import { Card, CardContent } from "@/components/ui/card";
 import { internalPosts } from "@/content/blog";
 import { projects } from "@/content/projects";
@@ -28,6 +29,9 @@ import { breadcrumbLd, organizationLd, softwareApplicationLd } from "@/lib/struc
 const { labels, pages } = site.copy;
 
 type Params = { params: Promise<{ slug: string }> };
+
+/** The only project page with a live jobs line (MM161). */
+const MM_SLUG = "media-manipulator";
 
 /** Archive-tier projects are tiles only; they have no page. */
 const withPages = projects.filter((p) => p.tier !== "archive");
@@ -81,6 +85,14 @@ export default async function ProjectPage({ params }: Params) {
           crumbs={[{ label: pages.projects.title, href: "/projects" }, { label: title }]}
           intro={project.tagline}
         />
+        {project.slug === MM_SLUG && (
+          // MM161: the live jobs line sits under the tagline, in the first viewport at 1440 and 390.
+          // The slot keeps the pill's height, so its arrival after idle shifts nothing; if the
+          // count is unavailable the pill renders nothing and the slot stays an empty gap.
+          <div className="-mt-4 flex min-h-[30px] justify-center">
+            <MmJobsCounter />
+          </div>
+        )}
         <Card>
           <CardContent className="space-y-8 p-6">
             {film ? (
