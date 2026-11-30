@@ -12,7 +12,14 @@ const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
 const staticImports = (src: string) =>
   [...src.matchAll(/^import\s+(?!type\b)[^;]*?from\s+['"]([^'"]+)['"]/gm)].map((m) => m[1]);
 
-const HEAVY_MODULES = ["motion", "motion/react", "@/components/magicui/number-ticker", "./number-ticker"];
+const HEAVY_MODULES = [
+  "motion",
+  "motion/react",
+  "@/components/magicui/number-ticker",
+  "./number-ticker",
+  "@/components/magicui/animated-beam",
+  "./animated-beam",
+];
 
 /** Every first-load module that sits on the path to a Magic UI piece. */
 const FIRST_LOAD = [
@@ -23,6 +30,29 @@ const FIRST_LOAD = [
   "lib/mm-jobs.ts",
   "components/layout.tsx",
   "components/site/index.ts",
+  // MM162: the showcase pages and every Magic UI piece they render at first load.
+  "components/showcase/showcase-body.tsx",
+  "components/showcase/showcase-hero.tsx",
+  "components/showcase/showcase-media.tsx",
+  "components/showcase/showcase-numbers.tsx",
+  "components/showcase/showcase-sections.tsx",
+  "components/showcase/showcase-flow.tsx",
+  "components/showcase/flow-beams.tsx",
+  "components/showcase/showcase-tech.tsx",
+  "components/showcase/showcase-links.tsx",
+  "components/showcase/device-frame.tsx",
+  "components/magicui/backlight.tsx",
+  "components/magicui/border-beam.tsx",
+  "components/magicui/count-up.tsx",
+  "components/magicui/interactive-hover-button.tsx",
+  "components/magicui/lens.tsx",
+  "components/magicui/light-rays.tsx",
+  "components/magicui/magic-card.tsx",
+  "components/magicui/marquee.tsx",
+  "components/magicui/scroll-progress.tsx",
+  "components/magicui/word-rotate.tsx",
+  "content/showcase.ts",
+  "lib/showcase-fonts.ts",
 ];
 
 describe("MM161: motion stays out of the first load", () => {
@@ -65,5 +95,17 @@ describe("MM161: motion stays out of the first load", () => {
     expect(src).not.toMatch(/media-manipulator\.com/);
     expect(src).toMatch(/fetch\(MM_JOBS_PATH/);
     expect(read("lib/mm-jobs.ts")).toMatch(/MM_JOBS_PATH = "\/api\/mm-jobs"/);
+  });
+
+  it("MM162: the flow beams load animated-beam with import() behind the idle gate", () => {
+    const src = read("components/showcase/flow-beams.tsx");
+    expect(src).toMatch(/import\("@\/components\/magicui\/animated-beam"\)/);
+    expect(src).toMatch(/useAfterIdle\(\)/);
+    expect(src).toMatch(/if \(!idle \|\| !container\) return;/);
+  });
+
+  it("MM162: only Сумрак and Media Manipulator are showcases", () => {
+    expect(read("content/showcase.ts")).toMatch(/export const showcases: Record<string, Showcase> = \{\n  sumrak: \{[\s\S]*\n  "media-manipulator": \{/);
+    expect(read("app/projects/[slug]/page.tsx")).toMatch(/const showcase = showcases\[project\.slug\];/);
   });
 });

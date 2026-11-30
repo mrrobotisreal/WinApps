@@ -395,3 +395,365 @@
    subtrees the way media-manipulator-ui exempts `.mm-motion-always`:
    `:where(*):not(.wa-motion-always, .wa-motion-always *)` (pinned by
    components/magicui/motion-always.test.ts). */
+
+/* ============================================================
+   MM162: the showcase pages (/projects/sumrak and /projects/media-manipulator). Each wears its
+   product's own brand inside the WinApps chrome (sumrak-brand-motion, mm-brand-motion skills):
+   `.wa-show-sumrak` and `.wa-show-mm` set the palette and motion personality, and every piece
+   below reads them. The stages (hero, numbers, reel) also carry `.dark`, so they are a dark
+   "night window" (Sumrak) or "instrument" (MM) in both themes, like the radio player.
+   Everything here runs regardless of prefers-reduced-motion (the roots carry
+   `.wa-motion-always`; Mitch, 2026-11-28). Motion is transform/opacity/clip-path/offset only.
+   ============================================================ */
+.wa-show-sumrak {
+  --show-bg: #0B0B0E;
+  --show-surface: #141419;
+  --show-raised: #1C1C24;
+  --show-edge: #26262E;
+  --show-text: #E8E6E3;
+  --show-muted: #9A97A0;
+  --show-accent: #E8452F;
+  --show-accent-rgb: 232 69 47;
+  --show-accent-2: #B3402F;
+  --show-lamp: #FFB347;
+  --show-glow: #FF3B1F;
+  /* Accent for text on the page's own surface: ember on white (5.7:1), red on the dark card (5.3:1). */
+  --show-ink: #B3402F;
+  /* "Slow to arrive, quick to bite": decelerating, no overshoot, ever. */
+  --show-ease: cubic-bezier(0.2, 0, 0, 1);
+  --show-enter: 700ms;
+}
+.wa-show-mm {
+  --show-bg: #0A0B0D;
+  --show-surface: #131519;
+  --show-raised: #1A1D22;
+  --show-edge: #2A3038;
+  --show-text: #F0EEE9;
+  --show-muted: #8B95A5;
+  --show-accent: #FF6B4A;
+  --show-accent-rgb: 255 107 74;
+  --show-accent-2: #5EEAD4;
+  --show-lamp: #FFC857;
+  --show-glow: #FF6B4A;
+  --show-ink: #D2452A;
+  /* "A well-made instrument": a damped spring with ~4% overshoot that settles fast. */
+  --show-ease: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --show-enter: 420ms;
+}
+.dark .wa-show-sumrak { --show-ink: #EE5A44; }
+.dark .wa-show-mm { --show-ink: #FF6B4A; }
+
+.wa-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--show-edge);
+  background: var(--show-bg);
+  color: var(--show-text);
+  color-scheme: dark;
+}
+.wa-show-sumrak .wa-stage-hero {
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgb(var(--show-accent-rgb) / 0.10), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, rgb(var(--show-accent-rgb) / 0.08), transparent 75%),
+    var(--show-bg);
+}
+.wa-show-mm .wa-stage-hero {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgb(var(--show-accent-rgb) / 0.12), transparent 70%),
+    radial-gradient(50% 45% at 85% 100%, rgb(94 234 212 / 0.07), transparent 75%),
+    var(--show-bg);
+}
+
+/* Sumrak: type arrives the way the app's splash does, a fade and a 14 px rise, then holds. */
+@keyframes wa-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.wa-rise {
+  animation: wa-rise var(--show-enter) var(--show-ease) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* The Сумрак wordmark: Rubik Wet Paint, Sumrak red, with the splash's #FF3B1F bloom. */
+.wa-wordmark {
+  font-family: var(--font-sumrak-wordmark), ui-serif, serif;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: #E8452F;
+  text-shadow: 0 0 0.375em rgb(255 59 31 / 0.55), 0 0 0.06em rgb(255 59 31 / 0.6);
+}
+/* The moon's glow breathes on a slow sine loop behind it (the icon itself never moves). */
+@keyframes wa-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+.wa-breathe {
+  animation: wa-breathe 9s ease-in-out infinite;
+}
+
+/* MM: the title is revealed by the compare slider's vertical wipe, left to right, once. */
+@keyframes wa-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes wa-wipe-line {
+  0% { left: 0%; opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.wa-wipe {
+  position: relative;
+  animation: wa-wipe 760ms cubic-bezier(0.65, 0, 0.35, 1) 120ms both;
+}
+.wa-wipe-line {
+  position: absolute;
+  top: -6%;
+  bottom: -6%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--show-accent-2);
+  box-shadow: 0 0 10px rgb(94 234 212 / 0.8), 0 0 22px rgb(94 234 212 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  animation: wa-wipe-line 760ms cubic-bezier(0.65, 0, 0.35, 1) 120ms both;
+}
+
+/* Magic UI word-rotate (components/magicui/word-rotate.tsx): every word sits in one grid cell,
+   so the slot is as wide as the longest word and nothing shifts. The active word is in place;
+   the outgoing one leaves upward, the next waits below. Sumrak's words "burn" in from a blur. */
+.wa-rotate {
+  display: inline-grid;
+  vertical-align: bottom;
+}
+.wa-rotate > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition:
+    opacity var(--show-enter) var(--show-ease),
+    transform var(--show-enter) var(--show-ease),
+    filter var(--show-enter) var(--show-ease);
+}
+.wa-rotate[data-burn] > * {
+  filter: blur(6px);
+}
+.wa-rotate > [data-state="active"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.wa-rotate > [data-state="past"] {
+  transform: translateY(-0.45em);
+}
+
+/* Magic UI light-rays (components/magicui/light-rays.tsx), CSS only: moonlight through mist. */
+@keyframes wa-ray {
+  0%, 100% { opacity: 0; rotate: calc(var(--r) - var(--s)); }
+  50% { opacity: var(--i); rotate: calc(var(--r) + var(--s)); }
+}
+.wa-ray {
+  position: absolute;
+  top: -12%;
+  left: var(--x);
+  width: var(--w);
+  height: var(--len, 75%);
+  translate: -50% 0;
+  transform-origin: top center;
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--rays-color) 70%, transparent), transparent);
+  filter: blur(var(--rays-blur, 36px));
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: opacity, rotate;
+  animation: wa-ray var(--d) ease-in-out var(--delay) infinite;
+}
+
+/* Magic UI border-beam (components/magicui/border-beam.tsx), CSS only: one short segment of
+   light travelling the hairline (offset-path), instead of motion's offsetDistance tween. */
+@keyframes wa-beam {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+.wa-beam-dot {
+  position: absolute;
+  aspect-ratio: 1;
+  width: var(--beam-size);
+  offset-path: rect(0 auto auto 0 round var(--beam-size));
+  background: linear-gradient(to left, var(--beam-from), var(--beam-to), transparent);
+  animation: wa-beam var(--beam-duration) linear infinite;
+  animation-delay: calc(var(--beam-delay) * -1);
+}
+
+/* Magic UI marquee (components/magicui/marquee.tsx), copied from media-manipulator-ui (MM153). */
+@keyframes wa-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+.wa-marquee-track {
+  animation: wa-marquee var(--duration, 40s) linear infinite;
+}
+.wa-marquee-track[data-reverse] {
+  animation-direction: reverse;
+}
+.wa-marquee[data-pause-on-hover]:hover .wa-marquee-track,
+.wa-marquee[data-pause-on-hover]:focus-within .wa-marquee-track,
+[data-marquee-paused="true"] .wa-marquee-track {
+  animation-play-state: paused;
+}
+.wa-marquee-fade {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Magic UI lens (components/magicui/lens.tsx): the pointer writes --lx/--ly; a hi-res copy of
+   the picture, scaled about the pointer, shows through a circular mask with a lit rim.
+   Pointers that hover only (a finger has no hover, and pinch-zoom already serves it). */
+.wa-lens-layer,
+.wa-lens-rim {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms var(--show-ease, ease-out);
+}
+.wa-lens-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  border-radius: inherit;
+  -webkit-mask-image: radial-gradient(circle calc(var(--ls) / 2) at var(--lx) var(--ly), #000 97%, transparent 100%);
+  mask-image: radial-gradient(circle calc(var(--ls) / 2) at var(--lx) var(--ly), #000 97%, transparent 100%);
+}
+.wa-lens-layer > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: var(--lx) var(--ly);
+  transform: scale(var(--lz));
+}
+.wa-lens-rim {
+  position: absolute;
+  z-index: 6;
+  left: var(--lx);
+  top: var(--ly);
+  width: var(--ls);
+  height: var(--ls);
+  translate: -50% -50%;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 0 0 1.5px rgb(var(--show-accent-rgb, 255 255 255) / 0.85),
+    inset 0 0 14px rgb(0 0 0 / 0.45),
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 8px 24px -6px rgb(0 0 0 / 0.7),
+    0 0 18px rgb(var(--show-accent-rgb, 255 255 255) / 0.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .wa-lens { cursor: zoom-in; }
+  .wa-lens[data-lens="on"] { cursor: none; }
+  .wa-lens[data-lens="on"] .wa-lens-layer,
+  .wa-lens[data-lens="on"] .wa-lens-rim {
+    opacity: 1;
+  }
+}
+
+/* Device frames, adapted from Magic UI android / safari (components/magicui/). */
+.wa-phone {
+  position: relative;
+  display: inline-block;
+  padding: 7px;
+  border-radius: 30px;
+  background: linear-gradient(160deg, #2b2d33, #16171b 40%, #0e0f12);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 18px 34px -18px rgb(0 0 0 / 0.75);
+}
+.wa-phone::before,
+.wa-phone::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: #2b2d33;
+}
+.wa-phone::before { top: 17%; height: 11%; }
+.wa-phone::after { top: 31%; height: 6%; }
+.wa-phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 23px;
+  background: #000;
+}
+.wa-phone-cam {
+  position: absolute;
+  z-index: 7;
+  top: 9px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  translate: -50% 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #2a3550, #050608 70%);
+  box-shadow: 0 0 0 1.5px #000;
+  pointer-events: none;
+}
+.wa-browser {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #2A3038;
+  background: #131519;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 34px -20px rgb(0 0 0 / 0.65);
+}
+:root:not(.dark) .wa-browser {
+  border-color: #d4d4d8;
+}
+
+/* Magic UI scroll-progress (components/magicui/scroll-progress.tsx), from media-manipulator-ui. */
+@keyframes wa-scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.wa-scroll-progress {
+  transform-origin: left center;
+  transform: scaleX(var(--wa-scroll-progress, 0));
+}
+@supports (animation-timeline: scroll()) {
+  .wa-scroll-progress {
+    animation: wa-scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* The flow diagram's stage nodes: a lamp that lights as the beam arrives (flow-beams.tsx sets
+   data-beam="on" and the timing variables). Before then they are lit steadily. */
+.wa-flow-node {
+  position: relative;
+}
+.wa-flow-node::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px rgb(var(--show-accent-rgb) / 0.9), 0 0 18px rgb(var(--show-accent-rgb) / 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes wa-flow-lamp {
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  22% { opacity: 0; }
+  100% { opacity: 0; }
+}
+[data-beam="on"] .wa-flow-node::after {
+  animation: wa-flow-lamp var(--flow-cycle) linear infinite;
+  animation-delay: calc(max(0s, var(--i) * var(--flow-step) - var(--flow-lead)) - var(--flow-peak));
+}
+
+/* MM162: the showcase's hover-button fill and its text (4.5:1 or better in both themes). */
+.wa-show-sumrak { --show-fill: #B3402F; --show-on-fill: #E8E6E3; }
+.wa-show-mm { --show-fill: #D2452A; --show-on-fill: #FFFFFF; }
+.dark .wa-show-mm { --show-fill: #FF6B4A; --show-on-fill: #0A0B0D; }

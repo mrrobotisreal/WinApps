@@ -10,7 +10,21 @@ import { describe, expect, it } from "vitest";
 const ROOT = join(__dirname, "..", "..");
 const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
 
-const UNGATED = ["components/magicui/number-ticker.tsx", "components/site/mm-jobs-counter.tsx"];
+const UNGATED = [
+  "components/magicui/number-ticker.tsx",
+  "components/site/mm-jobs-counter.tsx",
+  // MM162: the showcase pages' Magic UI.
+  "components/magicui/animated-beam.tsx",
+  "components/magicui/border-beam.tsx",
+  "components/magicui/count-up.tsx",
+  "components/magicui/lens.tsx",
+  "components/magicui/light-rays.tsx",
+  "components/magicui/marquee.tsx",
+  "components/magicui/scroll-progress.tsx",
+  "components/magicui/word-rotate.tsx",
+  "components/showcase/flow-beams.tsx",
+  "components/showcase/showcase-hero.tsx",
+];
 
 describe("reduced-motion override (MM161)", () => {
   it.each(UNGATED)("%s does not gate on reduced motion", (file) => {
@@ -23,6 +37,10 @@ describe("reduced-motion override (MM161)", () => {
 
   it("the jobs line root carries .wa-motion-always", () => {
     expect(read("components/site/mm-jobs-counter.tsx")).toMatch(/"wa-motion-always /);
+  });
+
+  it("MM162: the showcase root carries .wa-motion-always", () => {
+    expect(read("components/showcase/showcase-body.tsx")).toMatch(/cn\("wa-motion-always"/);
   });
 
   it("any global reduced-motion guard in globals.css exempts .wa-motion-always subtrees", () => {
