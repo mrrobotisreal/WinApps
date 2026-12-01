@@ -176,7 +176,9 @@ describe("first load", () => {
 
   it("the first load carries only the shim; the client and the bar are a chunk fetched after hydration", () => {
     expect(staticImports(read("lib/analytics/first-party/index.ts"))).toEqual([]);
-    expect(staticImports(read("lib/analytics/first-party/client.ts"))).toEqual(["./shared"]);
+    // MM172: plus the dependency-free admin-preview flag (lib/heatmap/preview.ts).
+    expect(staticImports(read("lib/analytics/first-party/client.ts"))).toEqual(["./shared", "@/lib/heatmap/preview"]);
+    expect(staticImports(read("lib/heatmap/preview.ts"))).toEqual([]);
     expect(staticImports(read("lib/analytics/first-party/shared.ts"))).toEqual([]);
     const lazy = new Set(["lib/analytics/first-party/engagement.ts", "components/consent-bar.tsx"]);
     const offenders = sources().filter(
@@ -185,6 +187,15 @@ describe("first load", () => {
     expect(offenders).toEqual([]);
     expect(read("lib/analytics/first-party/index.ts")).toMatch(/import\("\.\/client"\)/);
     expect(read("components/analytics-provider.tsx")).toMatch(/dynamic\(\(\) => import\("@\/components\/consent-bar"\)/);
+  });
+
+  it("MM172: the heatmap helper's measuring code is reached only by import(), in the admin preview", () => {
+    const offenders = sources().filter((f) => staticImports(read(f)).some((i) => /heatmap\/helper$/.test(i)));
+    expect(offenders).toEqual([]);
+    const island = read("components/heatmap-helper.tsx");
+    expect(island).toMatch(/if \(!isHeatmapPreview\(\)\) return;/);
+    expect(island).toMatch(/import\("@\/lib\/heatmap\/helper"\)/);
+    expect(read("components/analytics-provider.tsx")).toMatch(/if \(isHeatmapPreview\(\)\) return null;/);
   });
 
   it("PostHog loads only with consent (granted, or off outside winapps.io)", () => {
