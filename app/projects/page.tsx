@@ -1,10 +1,20 @@
+import Image from "next/image";
+import Link from "next/link";
 import Layout from "@/components/layout";
-import { AnalyticsPageView, PageHeader, ProjectCard, Section } from "@/components/site";
-import { projectsByTier } from "@/content/projects";
+import { FlagshipCard, HomeHeading, MoreProjectsGrid } from "@/components/home/home-sections";
+import { GlowFilm } from "@/components/home/home-film";
+import { LightRays } from "@/components/magicui/light-rays";
+import { InteractiveHoverContent, interactiveHoverClass } from "@/components/magicui/interactive-hover-button";
+import { ScrollProgress } from "@/components/magicui/scroll-progress";
+import { WordRotate } from "@/components/magicui/word-rotate";
+import { AnalyticsPageView, PageHeader } from "@/components/site";
+import { MmJobsCounter } from "@/components/site/mm-jobs-counter";
+import { projects, projectsByTier } from "@/content/projects";
+import { showcases } from "@/content/showcase";
 import { site } from "@/content/site";
 import { generateMetadata as createMetadata } from "@/lib/metadata";
 
-const { home, pages } = site.copy;
+const { home, labels, pages } = site.copy;
 
 export const metadata = createMetadata({
   title: pages.projects.title,
@@ -12,32 +22,74 @@ export const metadata = createMetadata({
   path: "projects",
 });
 
+/**
+ * /projects in the WinApps showcase language: a dark title stage whose rotating line names every
+ * project on the page, the hero project in its own coral stage (film, live jobs line, link),
+ * the flagships under brand spotlights, and the rest as a dense spotlight grid. Same projects,
+ * order and links as before.
+ */
 export default function ProjectsPage() {
-  const groups = [
-    { heading: home.buildingHeading, items: projectsByTier("hero"), cols: "md:grid-cols-1 max-w-2xl mx-auto" },
-    { heading: home.flagshipHeading, items: projectsByTier("flagship"), cols: "md:grid-cols-2" },
-    {
-      heading: home.moreProjectsHeading,
-      items: [...projectsByTier("standard"), ...projectsByTier("archive")],
-      cols: "md:grid-cols-2 lg:grid-cols-3",
-    },
-  ];
+  const hero = projectsByTier("hero")[0];
+  const flagships = projectsByTier("flagship");
+  const more = [...projectsByTier("standard"), ...projectsByTier("archive")];
+  const names = projects.map((p) => p.name);
+  const mm = showcases[hero.slug];
   return (
     <Layout>
       <AnalyticsPageView pageName="Projects" />
-      <div className="container mx-auto space-y-12 px-4 py-8">
-        <PageHeader title={pages.projects.title} crumbs={[{ label: pages.projects.title }]} intro={pages.projects.intro} />
-        {groups.map((g) => (
-          <Section key={g.heading} heading={g.heading}>
-            <ul className={`grid gap-6 ${g.cols}`}>
-              {g.items.map((p) => (
+      <div className="wa-show-winapps wa-motion-always">
+        <ScrollProgress />
+        <div className="container mx-auto space-y-16 px-4 py-8">
+          <PageHeader crumbs={[{ label: pages.projects.title }]} />
+          <section aria-labelledby="projects-title" className="dark wa-stage wa-stage-hero -mt-8 px-5 py-12 text-center sm:px-10 sm:py-16">
+            <LightRays count={6} color="rgb(251 146 60 / 0.14)" speed={16} blur={44} length="80%" seed={14} />
+            <h1 id="projects-title" className="text-4xl font-bold tracking-[-0.025em] text-(--show-text) sm:text-6xl">
+              {pages.projects.title}
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-(--show-text)/80">{pages.projects.intro}</p>
+            <p className="sr-only">{names.join(", ")}.</p>
+            <p className="mt-6 text-2xl font-semibold text-(--show-accent-2) sm:text-3xl" aria-hidden="true">
+              <WordRotate words={names} duration={1700} />
+            </p>
+            <p className="mt-2 text-sm text-(--show-muted)">{projects.length} projects</p>
+          </section>
+
+          <section aria-labelledby="projects-building" className="space-y-6">
+            <HomeHeading id="projects-building">{home.buildingHeading}</HomeHeading>
+            <div className="wa-show-mm dark wa-stage wa-stage-hero grid items-center gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+              <div className="space-y-4 text-center lg:text-left">
+                {mm && <Image src={mm.icon.src} alt="" width={56} height={56} className="mx-auto rounded-[22%] lg:mx-0" />}
+                <h3 className="text-3xl font-bold tracking-[-0.02em] text-(--show-text)">{hero.name}</h3>
+                <p className="text-lg text-(--show-text)/80">{hero.tagline}</p>
+                <div className="flex min-h-[30px] justify-center lg:justify-start">
+                  <MmJobsCounter />
+                </div>
+                <Link href={`/projects/${hero.slug}`} className={interactiveHoverClass(undefined, true)}>
+                  <InteractiveHoverContent filled>{labels.viewProject}</InteractiveHoverContent>
+                </Link>
+              </div>
+              {hero.media.film && mm && (
+                <GlowFilm film={hero.media.film} name={hero.name} glow={mm.filmGlow} beamFrom="var(--show-accent-2)" beamTo="var(--show-accent)" duration={9} />
+              )}
+            </div>
+          </section>
+
+          <section aria-labelledby="projects-flagships" className="space-y-6">
+            <HomeHeading id="projects-flagships">{home.flagshipHeading}</HomeHeading>
+            <ul className="grid gap-6 md:grid-cols-2">
+              {flagships.map((p) => (
                 <li key={p.slug}>
-                  <ProjectCard project={p} />
+                  <FlagshipCard project={p} />
                 </li>
               ))}
             </ul>
-          </Section>
-        ))}
+          </section>
+
+          <section aria-labelledby="projects-more" className="space-y-6">
+            <HomeHeading id="projects-more">{home.moreProjectsHeading}</HomeHeading>
+            <MoreProjectsGrid projects={more} />
+          </section>
+        </div>
       </div>
     </Layout>
   );

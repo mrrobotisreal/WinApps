@@ -77,7 +77,7 @@ export function HomeBuilding({ project }: { project: Project }) {
 }
 
 /** One flagship: its film (or still), name, tagline and link, under a spotlight in its own colour. */
-function FlagshipCard({ project }: { project: Project }) {
+export function FlagshipCard({ project }: { project: Project }) {
   const showcase = showcases[project.slug];
   const brand = showcase?.brand === "sumrak" ? "wa-show-sumrak" : "wa-show-winapps";
   const film = project.media.film;
@@ -167,10 +167,17 @@ export function HomeWork({ entries }: { entries: Experience[] }) {
 }
 
 /** Standard and archive projects: a dense grid of quiet spotlight cards. */
-export function HomeMoreProjects({ projects }: { projects: Project[] }) {
+export function HomeMoreProjects({ projects, headingId = "home-more" }: { projects: Project[]; headingId?: string }) {
   return (
-    <section aria-labelledby="home-more" className="space-y-6">
-      <HomeHeading id="home-more">{home.moreProjectsHeading}</HomeHeading>
+    <section aria-labelledby={headingId} className="space-y-6">
+      <HomeHeading id={headingId}>{home.moreProjectsHeading}</HomeHeading>
+      <MoreProjectsGrid projects={projects} />
+    </section>
+  );
+}
+
+export function MoreProjectsGrid({ projects }: { projects: Project[] }) {
+  return (
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => {
           const archive = p.tier === "archive";
@@ -214,7 +221,6 @@ export function HomeMoreProjects({ projects }: { projects: Project[] }) {
           );
         })}
       </ul>
-    </section>
   );
 }
 
