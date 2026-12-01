@@ -41,7 +41,7 @@ export function HomeBuilding({ project }: { project: Project }) {
       <HomeHeading id="home-building">{home.buildingHeading}</HomeHeading>
       <div className={cn("wa-show-mm dark wa-stage wa-stage-hero space-y-8 px-5 py-8 sm:px-8 sm:py-10")}>
         <div className="flex flex-col items-center gap-3 text-center">
-          {showcase && <Image src={showcase.icon.src} alt="" width={56} height={56} className="rounded-[22%]" />}
+          {showcase?.icon && <Image src={showcase.icon.src} alt="" width={56} height={56} className="rounded-[22%]" />}
           <h3 className="text-3xl font-bold tracking-[-0.02em] text-(--show-text) sm:text-4xl">{project.displayName ?? project.name}</h3>
           <p className="max-w-2xl text-lg text-(--show-text)/80">{project.tagline}</p>
           <div className="flex min-h-[30px] justify-center">
@@ -79,7 +79,7 @@ export function HomeBuilding({ project }: { project: Project }) {
 /** One flagship: its film (or still), name, tagline and link, under a spotlight in its own colour. */
 export function FlagshipCard({ project }: { project: Project }) {
   const showcase = showcases[project.slug];
-  const brand = showcase?.brand === "sumrak" ? "wa-show-sumrak" : "wa-show-winapps";
+  const brand = showcase ? `wa-show-${showcase.brand}` : "wa-show-winapps";
   const film = project.media.film;
   return (
     <MagicCard className={cn(brand, "dark wa-stage flex h-full flex-col gap-5 p-5 sm:p-6")} color="var(--show-accent)" wash="14%">

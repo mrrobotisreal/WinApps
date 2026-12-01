@@ -74,6 +74,10 @@ describe("showcase content", () => {
     expect(zoomSrc(`${R2}/sumrak/Reading_540.mp4`)).toBeNull();
   });
 
+  it("lays out Сумрак, Media Manipulator and CreaTV as showcases, nothing else", () => {
+    expect(Object.keys(showcases).sort()).toEqual(["creatv", "media-manipulator", "sumrak"]);
+  });
+
   it("names a real flow section and a real marquee section on each page", async () => {
     const { projects } = await import("@/content/projects");
     for (const [slug, s] of Object.entries(showcases)) {

@@ -58,7 +58,7 @@ export default function ProjectsPage() {
             <HomeHeading id="projects-building">{home.buildingHeading}</HomeHeading>
             <div className="wa-show-mm dark wa-stage wa-stage-hero grid items-center gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
               <div className="space-y-4 text-center lg:text-left">
-                {mm && <Image src={mm.icon.src} alt="" width={56} height={56} className="mx-auto rounded-[22%] lg:mx-0" />}
+                {mm?.icon && <Image src={mm.icon.src} alt="" width={56} height={56} className="mx-auto rounded-[22%] lg:mx-0" />}
                 <h3 className="text-3xl font-bold tracking-[-0.02em] text-(--show-text)">{hero.name}</h3>
                 <p className="text-lg text-(--show-text)/80">{hero.tagline}</p>
                 <div className="flex min-h-[30px] justify-center lg:justify-start">
