@@ -71,6 +71,9 @@ const FIRST_LOAD = [
   "app/blog/page.tsx",
   "app/portfolio/[slug]/page.tsx",
   "app/blog/[slug]/page.tsx",
+  "app/not-found.tsx",
+  "components/site/doc-shell.tsx",
+  "components/site/stage-shell.tsx",
   "lib/showcase-fonts.ts",
 ];
 

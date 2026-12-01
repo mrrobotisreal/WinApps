@@ -16,6 +16,7 @@ import {
   Calendar,
 } from "lucide-react";
 import Layout from "@/components/layout";
+import { DocShell } from "@/components/site/doc-shell";
 
 export const metadata: Metadata = {
   title: "Privacy Policy - Text Formatter",
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <Layout>
+      <DocShell>
       <div className="min-h-screen py-12 px-4">
         <div className="max-w-4xl mx-auto">
           <Card className="shadow-xl border-0 bg-gray-800/80 backdrop-blur-sm">
@@ -441,6 +443,7 @@ export default function PrivacyPolicyPage() {
           </Card>
         </div>
       </div>
+    </DocShell>
     </Layout>
   );
 }

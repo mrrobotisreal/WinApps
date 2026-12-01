@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Loader } from "lucide-react";
 import Image from "next/image";
+import { StageShell } from "@/components/site/stage-shell";
 
 export default function AndroidDownloadPage() {
   const [isDownloading, setIsDownloading] = useState(true);
@@ -42,7 +43,8 @@ export default function AndroidDownloadPage() {
   }, [isDownloading, countdown]);
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center">
+    <StageShell>
+      <div className="flex items-center justify-center">
       <div className="text-center">
         {/* Android Icon */}
         <div className="mb-8">
@@ -121,6 +123,7 @@ export default function AndroidDownloadPage() {
           </div>
         )}
       </div>
-    </div>
+      </div>
+    </StageShell>
   );
 }
