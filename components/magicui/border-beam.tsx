@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
  * Magic UI `border-beam` (https://magicui.design/r/border-beam.json), MM162: one short segment
  * of light travelling a hairline. CSS only (`wa-beam` + offset-path in app/globals.css), so it
  * is server HTML with no `motion` to load. Colours default to the showcase accent. Place it in
- * a `relative` parent with a radius; it inherits the radius.
+ * a `relative` parent with a radius; it inherits the radius. The beam's square travels half
+ * outside the edge, so the layer clips it (unclipped, a 130 px beam widened a 390 px page).
  */
 interface BorderBeamProps {
   size?: number;
@@ -32,7 +33,7 @@ export function BorderBeam({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--beam-width) border-transparent mask-[linear-gradient(transparent,transparent),linear-gradient(#000,#000)] mask-intersect [mask-clip:padding-box,border-box]"
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] border-(length:--beam-width) border-transparent mask-[linear-gradient(transparent,transparent),linear-gradient(#000,#000)] mask-intersect [mask-clip:padding-box,border-box]"
       style={{ "--beam-width": `${borderWidth}px` } as CSSProperties}
     >
       <div

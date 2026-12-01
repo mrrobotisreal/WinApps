@@ -458,3 +458,19 @@ describe("blog and promos", () => {
     expect(promos.map((p) => p.id).sort()).toEqual(["home-bottom", "home-top"]);
   });
 });
+
+describe("promo slots (2026-11-30: the Media Manipulator leaderboard)", () => {
+  it("both run the MM creative, a local file, linking to MM's /sign-up", async () => {
+    const { promoHref } = await import("@/content/promos");
+    for (const slot of promos) {
+      expect(slot.product).toBe("media-manipulator");
+      expect(slot.creative.src).toBe("/media-manipulator/promo-leaderboard.webp");
+      expect(existsSync(join(process.cwd(), "public", slot.creative.src))).toBe(true);
+    }
+    const top = promos.find((p) => p.id === "home-top")!;
+    expect(promoHref(top, "home")).toBe(
+      "https://www.media-manipulator.com/sign-up?utm_source=winapps&utm_medium=home_top&utm_campaign=portfolio-promo"
+    );
+    expect(promoHref(promos.find((p) => p.id === "home-bottom")!, "home")).toContain("utm_medium=home_bottom");
+  });
+});

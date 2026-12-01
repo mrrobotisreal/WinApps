@@ -1,8 +1,7 @@
 "use client";
 
-import { MenuIcon, Sun } from "lucide-react";
-import { MoonIcon as Moon } from "@radix-ui/react-icons";
-import { useTheme } from "next-themes";
+import { MenuIcon } from "lucide-react";
+import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
 import Image from "next/image";
 import Link from "next/link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -29,19 +28,17 @@ const topLinkClass =
 const gradientLabel =
   "bg-gradient-to-b from-purple-300 dark:from-orange-300 to-purple-900 dark:to-orange-900 bg-clip-text text-transparent";
 
+/**
+ * The Magic UI animated theme toggler with Media Manipulator's triangle reveal (MM147): the new
+ * theme grows from this button as a triangle. Same 40px round ghost button as before.
+ */
 function ThemeToggle() {
-  const { setTheme, resolvedTheme } = useTheme();
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
-      className="rounded-full !bg-transparent hover:!bg-gray-700 dark:hover:!bg-gray-800"
-    >
-      <Sun className="h-6 w-6 rotate-0 scale-100 transition-all text-orange-300 dark:text-gray-100 dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-6 w-6 rotate-90 scale-0 transition-all text-orange-300 dark:text-gray-100 dark:rotate-0 dark:scale-100" />
-      <span className="sr-only">{labels.toggleTheme}</span>
-    </Button>
+    <AnimatedThemeToggler
+      variant="triangle"
+      aria-label={labels.toggleTheme}
+      className="relative inline-flex size-10 items-center justify-center rounded-full text-orange-300 transition-colors hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300 dark:text-gray-100 dark:hover:bg-gray-800"
+    />
   );
 }
 

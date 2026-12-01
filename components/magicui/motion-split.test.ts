@@ -52,6 +52,17 @@ const FIRST_LOAD = [
   "components/magicui/scroll-progress.tsx",
   "components/magicui/word-rotate.tsx",
   "content/showcase.ts",
+  // The home page (2026-11-30).
+  "app/page.tsx",
+  "components/home/home-hero.tsx",
+  "components/home/home-sections.tsx",
+  "components/home/home-film.tsx",
+  "components/home/social-dock.tsx",
+  "components/magicui/orbiting-circles.tsx",
+  "components/magicui/dock.tsx",
+  "components/magicui/animated-theme-toggler.tsx",
+  "components/top-nav.tsx",
+  "components/site/promo-slot.tsx",
   "lib/showcase-fonts.ts",
 ];
 
