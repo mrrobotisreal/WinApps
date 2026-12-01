@@ -2,7 +2,11 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import Layout from "@/components/layout";
 import { AnalyticsPageView, ArticleBody, JsonLd, linkClass, PageHeader, TrackedLink, TrackedNavLink } from "@/components/site";
-import { Card, CardContent } from "@/components/ui/card";
+import { Backlight } from "@/components/magicui/backlight";
+import { BorderBeam } from "@/components/magicui/border-beam";
+import { LightRays } from "@/components/magicui/light-rays";
+import { ScrollProgress } from "@/components/magicui/scroll-progress";
+import { cn } from "@/lib/utils";
 import { internalPosts } from "@/content/blog";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
@@ -53,23 +57,33 @@ export default async function BlogPostPage({ params }: Params) {
           blogPostingLd(post, profile),
         ]}
       />
+      <div className={cn("wa-motion-always", post.project === "sumrak" ? "wa-show-sumrak" : "wa-show-winapps")}>
+      <ScrollProgress />
       <div className="container mx-auto space-y-8 px-4 py-8">
         <PageHeader crumbs={[{ label: pages.blog.title, href: "/blog" }, { label: post.title }]} />
-        <Card>
-          <CardContent className="p-4 sm:p-6">
-            <article className="mx-auto max-w-3xl space-y-8">
-              <header className="space-y-5">
-                <Image
-                  src={post.cover.src}
-                  alt={post.cover.alt}
-                  width={post.cover.width}
-                  height={post.cover.height}
-                  priority
-                  sizes="(min-width: 800px) 768px, 100vw"
-                  className="h-auto w-full rounded-lg border"
-                />
-                <h1 className="text-3xl font-bold leading-tight md:text-4xl">{article.title || post.title}</h1>
-                <p className="text-sm text-muted-foreground">
+        <header className="dark wa-stage wa-stage-hero mx-auto max-w-5xl space-y-6 px-5 py-8 sm:px-10 sm:py-10">
+          <LightRays count={5} color="rgb(var(--show-accent-rgb) / 0.18)" speed={18} blur={44} length="75%" seed={41} />
+          <div className="relative mx-auto max-w-3xl">
+            <Backlight blur={34} saturate={2} className="pointer-events-none absolute inset-0 opacity-60" contentClassName="absolute inset-[6%]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={post.cover.src} alt="" className="size-full object-cover" />
+            </Backlight>
+            <div className="relative overflow-hidden rounded-lg">
+              <Image
+                src={post.cover.src}
+                alt={post.cover.alt}
+                width={post.cover.width}
+                height={post.cover.height}
+                priority
+                sizes="(min-width: 800px) 768px, 100vw"
+                className="h-auto w-full"
+              />
+              <BorderBeam size={130} duration={13} borderWidth={2} colorFrom="var(--show-lamp)" colorTo="var(--show-accent)" />
+            </div>
+          </div>
+          <div className="mx-auto max-w-3xl space-y-3">
+                <h1 className="text-3xl font-bold leading-tight tracking-[-0.02em] text-(--show-text) md:text-5xl">{article.title || post.title}</h1>
+                <p className="text-sm text-(--show-muted)">
                   {profile.name} · <time dateTime={post.publishedOn}>{formatLongDate(post.publishedOn)}</time>
                   {post.original && (
                     <>
@@ -86,7 +100,9 @@ export default async function BlogPostPage({ params }: Params) {
                     </>
                   )}
                 </p>
-              </header>
+          </div>
+        </header>
+            <article className="mx-auto max-w-3xl space-y-8">
               <ArticleBody segments={article.segments} media={post.media} name={`blog_${post.slug}`} />
               <footer className="flex flex-col gap-3 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:justify-between">
                 {post.original && (
@@ -108,8 +124,7 @@ export default async function BlogPostPage({ params }: Params) {
                 </TrackedNavLink>
               </footer>
             </article>
-          </CardContent>
-        </Card>
+      </div>
       </div>
     </Layout>
   );

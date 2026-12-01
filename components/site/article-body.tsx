@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Children, isValidElement, type ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Media } from "@/content/schema";
@@ -114,20 +114,18 @@ function Formula({ tex }: { tex: string }) {
 export function ArticleBody({ segments, media, name }: { segments: ArticleSegment[]; media: Record<string, Media>; name: string }) {
   return (
     <div className="space-y-6">
-      {Children.toArray(
-        segments.map((segment) => {
-          if (segment.kind === "media") {
-            const item = media[segment.id];
-            return item ? <Figure item={item} caption={segment.caption} name={name} /> : null;
-          }
-          if (segment.kind === "formula") return <Formula tex={segment.tex} />;
-          return (
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-              {segment.text}
-            </ReactMarkdown>
-          );
-        })
-      )}
+      {segments.map((segment, i) => {
+        if (segment.kind === "media") {
+          const item = media[segment.id];
+          return item ? <Figure key={i} item={item} caption={segment.caption} name={name} /> : null;
+        }
+        if (segment.kind === "formula") return <Formula key={i} tex={segment.tex} />;
+        return (
+          <ReactMarkdown key={i} remarkPlugins={[remarkGfm]} components={components}>
+            {segment.text}
+          </ReactMarkdown>
+        );
+      })}
     </div>
   );
 }
