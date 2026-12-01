@@ -73,6 +73,9 @@ export function prefersAacForAnalyser(): boolean {
 const isAac = (child: React.ReactNode) =>
   React.isValidElement<{ type?: string }>(child) && typeof child.props.type === "string" && child.props.type.startsWith("audio/mp4");
 
+const noSubscribe = () => () => {};
+const serverNoAac = () => false;
+
 /** The `<source>` children with AAC first when `aacFirst`; otherwise exactly as given. */
 export function orderSources(children: React.ReactNode, aacFirst: boolean): React.ReactNode {
   if (!aacFirst) return children;
@@ -115,10 +118,7 @@ export function RadioPlayer({
   const [playing, setPlaying] = React.useState(false);
   // Apple's engine only: AAC first (see prefersAacForAnalyser). False on the server and the
   // hydrating render, so the markup matches; set once after mount.
-  const [aacFirst, setAacFirst] = React.useState(false);
-  React.useEffect(() => {
-    if (prefersAacForAnalyser()) setAacFirst(true);
-  }, []);
+  const aacFirst = React.useSyncExternalStore(noSubscribe, prefersAacForAnalyser, serverNoAac);
   const [current, setCurrent] = React.useState(0);
   const [duration, setDuration] = React.useState(0);
 
