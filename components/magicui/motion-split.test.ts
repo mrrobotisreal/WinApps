@@ -65,6 +65,7 @@ const FIRST_LOAD = [
   "components/site/promo-slot.tsx",
   "app/about/page.tsx",
   "components/about/portrait.tsx",
+  "app/contact/page.tsx",
   "lib/showcase-fonts.ts",
 ];
 
