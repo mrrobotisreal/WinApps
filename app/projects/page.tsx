@@ -6,7 +6,7 @@ import { GlowFilm } from "@/components/home/home-film";
 import { LightRays } from "@/components/magicui/light-rays";
 import { InteractiveHoverContent, interactiveHoverClass } from "@/components/magicui/interactive-hover-button";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
-import { WordRotate } from "@/components/magicui/word-rotate";
+import { Marquee } from "@/components/magicui/marquee";
 import { AnalyticsPageView, PageHeader } from "@/components/site";
 import { MmJobsCounter } from "@/components/site/mm-jobs-counter";
 import { projects, projectsByTier } from "@/content/projects";
@@ -16,6 +16,24 @@ import { generateMetadata as createMetadata } from "@/lib/metadata";
 
 const { home, labels, pages } = site.copy;
 
+/**
+ * Each project's round avatar in the header marquee: the mark at the centre of its banner,
+ * cropped to a circle (public/projects/avatars, 144 px for 2x), or its real app icon. A project
+ * whose banner has no mark in the middle (Quantum River's is a word) shows the WinApps icon.
+ */
+const AVATARS: Record<string, string> = {
+  "media-manipulator": "/media-manipulator/mm-icon-192.webp",
+  sumrak: "/sumrak/icon-256.webp",
+  creatv: "/projects/avatars/creatv.webp",
+  "finance-flow": "/projects/avatars/finance-flow.webp",
+  "mp3-drive-player": "/projects/avatars/mp3-drive-player.webp",
+  "journey-app": "/projects/avatars/journey-app.webp",
+  voizy: "/projects/avatars/voizy.webp",
+  "text-formatter": "/projects/avatars/text-formatter.webp",
+  "aspire-to-expand": "/projects/avatars/aspire-to-expand.webp",
+};
+const avatarFor = (slug: string) => AVATARS[slug] ?? "/winapps-icon-320.webp";
+
 export const metadata = createMetadata({
   title: pages.projects.title,
   description: pages.projects.description,
@@ -23,8 +41,8 @@ export const metadata = createMetadata({
 });
 
 /**
- * /projects in the WinApps showcase language: a dark title stage whose rotating line names every
- * project on the page, the hero project in its own coral stage (film, live jobs line, link),
+ * /projects in the WinApps showcase language: a dark title stage with every project drifting past
+ * in a Marquee, each with its round avatar (as /portfolio does with employer logos), the hero project in its own coral stage (film, live jobs line, link),
  * the flagships under brand spotlights, and the rest as a dense spotlight grid. Same projects,
  * order and links as before.
  */
@@ -32,7 +50,6 @@ export default function ProjectsPage() {
   const hero = projectsByTier("hero")[0];
   const flagships = projectsByTier("flagship");
   const more = [...projectsByTier("standard"), ...projectsByTier("archive")];
-  const names = projects.map((p) => p.name);
   const mm = showcases[hero.slug];
   return (
     <Layout>
@@ -47,11 +64,14 @@ export default function ProjectsPage() {
               {pages.projects.title}
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-(--show-text)/80">{pages.projects.intro}</p>
-            <p className="sr-only">{names.join(", ")}.</p>
-            <p className="mt-6 text-2xl font-semibold text-(--show-accent-2) sm:text-3xl" aria-hidden="true">
-              <WordRotate words={names} duration={1700} />
-            </p>
-            <p className="mt-2 text-sm text-(--show-muted)">{projects.length} projects</p>
+            <Marquee as="ul" repeat={4} duration="38s" gap="2.5rem" className="wa-marquee-fade mt-8">
+              {projects.map((p) => (
+                <li key={p.slug} className="flex shrink-0 items-center gap-3 text-(--show-text)/85">
+                  <Image src={avatarFor(p.slug)} alt="" width={36} height={36} className="size-9 rounded-full bg-white object-cover" />
+                  <span className="font-semibold whitespace-nowrap">{p.displayName ?? p.name}</span>
+                </li>
+              ))}
+            </Marquee>
           </section>
 
           <section aria-labelledby="projects-building" className="space-y-6">
