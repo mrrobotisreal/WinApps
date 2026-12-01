@@ -77,7 +77,7 @@ export function HomeHero({ buildingHref }: { buildingHref: string }) {
             </li>
           </ul>
           <div className="flex flex-col items-center gap-4 lg:items-start">
-            <SocialDock links={profile.socials} />
+            <SocialDock links={profile.socials} className="lg:mx-0" />
             <ResumeButtons pdfLabel={labels.resumePdf} docxLabel={labels.resumeDocx} />
           </div>
         </div>

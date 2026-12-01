@@ -15,9 +15,9 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 /** The profile's social links in a Magic UI Dock (same hrefs, rel="me" and social tracking as SocialLinks). */
-export function SocialDock({ links }: { links: Link[] }) {
+export function SocialDock({ links, className }: { links: Link[]; className?: string }) {
   return (
-    <Dock>
+    <Dock className={className}>
       {links.map((link) => {
         const Icon = ICONS[link.label];
         return (

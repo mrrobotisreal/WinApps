@@ -63,6 +63,8 @@ const FIRST_LOAD = [
   "components/magicui/animated-theme-toggler.tsx",
   "components/top-nav.tsx",
   "components/site/promo-slot.tsx",
+  "app/about/page.tsx",
+  "components/about/portrait.tsx",
   "lib/showcase-fonts.ts",
 ];
 
