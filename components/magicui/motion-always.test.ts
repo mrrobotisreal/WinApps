@@ -24,6 +24,10 @@ const UNGATED = [
   "components/magicui/word-rotate.tsx",
   "components/showcase/flow-beams.tsx",
   "components/showcase/showcase-hero.tsx",
+  "components/magicui/orbiting-circles.tsx",
+  "components/magicui/dock.tsx",
+  "components/magicui/animated-theme-toggler.tsx",
+  "components/home/home-hero.tsx",
 ];
 
 describe("reduced-motion override (MM161)", () => {
@@ -41,6 +45,10 @@ describe("reduced-motion override (MM161)", () => {
 
   it("MM162: the showcase root carries .wa-motion-always", () => {
     expect(read("components/showcase/showcase-body.tsx")).toMatch(/cn\("wa-motion-always"/);
+  });
+
+  it("the home page root carries .wa-motion-always", () => {
+    expect(read("app/page.tsx")).toMatch(/"wa-show-winapps wa-motion-always"/);
   });
 
   it("any global reduced-motion guard in globals.css exempts .wa-motion-always subtrees", () => {

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { promos } from "@/content/promos";
+import { promoHref, promos } from "@/content/promos";
 import type { PromoSlot as PromoSlotData } from "@/content/schema";
 import { site } from "@/content/site";
 import { trackPromoClick, trackPromoImpression } from "@/lib/analytics";
@@ -15,7 +15,7 @@ const reducedMotion = () =>
  * a video creative starts (muted, looping) once half of it is in view, unless the
  * visitor prefers reduced motion. That same moment sends one promo_impression.
  */
-export function PromoSlot({ id }: { id: PromoSlotData["id"] }) {
+export function PromoSlot({ id, page = "home" }: { id: PromoSlotData["id"]; page?: string }) {
   const slot = promos.find((p) => p.id === id && p.enabled);
   const ref = useRef<HTMLAnchorElement>(null);
   const [visible, setVisible] = useState(false);
@@ -40,12 +40,7 @@ export function PromoSlot({ id }: { id: PromoSlotData["id"] }) {
   if (!slot) return null;
   const { creative } = slot;
 
-  // Same referral + UTM shape the old ad banner used.
-  const href = new URL(slot.href);
-  if (slot.referral) href.searchParams.set("referral_code", slot.referral);
-  href.searchParams.set("utm_source", "WinApps.io");
-  href.searchParams.set("utm_medium", id);
-  href.searchParams.set("utm_campaign", `${slot.product}_promo`);
+  const href = promoHref(slot, page);
 
   const still = creative.kind === "video" ? creative.poster ?? creative.src : creative.src;
   const playVideo = creative.kind === "video" && visible && !reducedMotion();
@@ -54,11 +49,11 @@ export function PromoSlot({ id }: { id: PromoSlotData["id"] }) {
     <aside aria-label={site.copy.labels.sponsored} className="flex justify-center">
       <a
         ref={ref}
-        href={href.toString()}
+        href={href}
         target="_blank"
         rel="noopener noreferrer sponsored"
         onClick={() => trackPromoClick(slot.id, slot.product)}
-        className="relative block w-full max-w-[728px] overflow-hidden rounded-md"
+        className="relative block w-full max-w-[728px] overflow-hidden rounded-md outline-offset-4 transition-[box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-12px_rgb(255_107_74/0.55)] focus-visible:outline-2 focus-visible:outline-[#FF6B4A]"
         style={{ aspectRatio: `${creative.width} / ${creative.height}` }}
       >
         <Image

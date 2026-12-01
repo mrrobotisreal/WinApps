@@ -757,3 +757,89 @@
 .wa-show-sumrak { --show-fill: #B3402F; --show-on-fill: #E8E6E3; }
 .wa-show-mm { --show-fill: #D2452A; --show-on-fill: #FFFFFF; }
 .dark .wa-show-mm { --show-fill: #FF6B4A; --show-on-fill: #0A0B0D; }
+
+/* Magic UI animated-theme-toggler (components/magicui/animated-theme-toggler.tsx), from
+   media-manipulator-ui MM147: the new theme's snapshot is revealed by one Web Animations
+   clip-path (a triangle from the nav button); the UA crossfade is off so only that shape
+   moves. Scoped to the toggler's own transitions; runs regardless of reduced motion. */
+html[data-magicui-theme-vt="active"]::view-transition-old(root),
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  clip-path: var(--magicui-theme-vt-clip-from);
+}
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration, 400ms);
+}
+
+/* WinApps' own showcase palette (the home page and every page after it): the icon's orange,
+   teal and purple ribbons. Same variable names as .wa-show-sumrak / .wa-show-mm, so every
+   showcase component (numbers, beams, lens, hover buttons) works under it unchanged. */
+.wa-show-winapps {
+  --show-bg: #0B0B10;
+  --show-surface: #13131A;
+  --show-raised: #1B1B24;
+  --show-edge: #2A2A36;
+  --show-text: #F2F0EE;
+  --show-muted: #9C9AA8;
+  --show-accent: #FB923C;
+  --show-accent-rgb: 251 146 60;
+  --show-accent-2: #49B8C2;
+  --show-lamp: #A78BFA;
+  --show-glow: #FB923C;
+  --show-ink: #C2410C;
+  --show-ease: cubic-bezier(0.2, 0, 0, 1);
+  --show-enter: 560ms;
+  --show-fill: #C2410C;
+  --show-on-fill: #FFFFFF;
+}
+.dark .wa-show-winapps {
+  --show-ink: #FB923C;
+  --show-fill: #FB923C;
+  --show-on-fill: #0A0A0A;
+}
+.wa-show-winapps .wa-stage-hero {
+  background:
+    radial-gradient(55% 50% at 78% 30%, rgb(167 139 250 / 0.14), transparent 70%),
+    radial-gradient(45% 45% at 18% 85%, rgb(73 184 194 / 0.10), transparent 75%),
+    radial-gradient(60% 45% at 50% 0%, rgb(251 146 60 / 0.10), transparent 70%),
+    var(--show-bg);
+}
+
+/* Magic UI orbiting-circles (components/magicui/orbiting-circles.tsx): the registry's own
+   keyframe. --orbit-scale shrinks the rings on narrow screens. */
+@keyframes wa-orbit {
+  from {
+    transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * var(--orbit-scale, 1) * 1px))
+      rotate(calc(var(--angle) * -1deg));
+  }
+  to {
+    transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * var(--orbit-scale, 1) * 1px))
+      rotate(calc((var(--angle) * -1deg) - 360deg));
+  }
+}
+.wa-orbit {
+  animation: wa-orbit calc(var(--duration) * 1s) linear infinite;
+}
+.wa-orbit[data-reverse] {
+  animation-direction: reverse;
+}
+.wa-orbit-stage {
+  --orbit-scale: 0.72;
+}
+@media (min-width: 640px) {
+  .wa-orbit-stage { --orbit-scale: 1; }
+}
+
+/* Magic UI dock (components/magicui/dock.tsx): each item's size follows the pointer's distance
+   (--dock-s, written per item by the dock), eased by a transition instead of motion springs. */
+.wa-dock-item {
+  width: calc(40px * var(--dock-s, 1));
+  height: calc(40px * var(--dock-s, 1));
+  transition: width 140ms var(--show-ease, ease-out), height 140ms var(--show-ease, ease-out), background-color 160ms;
+}
+.wa-dock-item:focus-visible {
+  --dock-s: 1.3;
+}

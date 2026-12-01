@@ -52,11 +52,11 @@ describe("analytics", () => {
 
   it("sends promo impressions and clicks with slot and product", () => {
     attachClient(fake);
-    trackPromoImpression("home-top", "creatv");
-    trackPromoClick("home-top", "creatv");
+    trackPromoImpression("home-top", "media-manipulator");
+    trackPromoClick("home-top", "media-manipulator");
     expect(sent).toEqual([
-      ["promo_impression", expect.objectContaining({ slot: "home-top", product: "creatv" })],
-      ["promo_click", expect.objectContaining({ slot: "home-top", product: "creatv" })],
+      ["promo_impression", expect.objectContaining({ slot: "home-top", product: "media-manipulator" })],
+      ["promo_click", expect.objectContaining({ slot: "home-top", product: "media-manipulator" })],
     ]);
   });
 });
