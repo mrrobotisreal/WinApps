@@ -18,7 +18,7 @@ import {
 } from "@/components/site";
 import { MmJobsCounter } from "@/components/site/mm-jobs-counter";
 import { ShowcaseBody } from "@/components/showcase/showcase-body";
-import { showcases } from "@/content/showcase";
+import { showcaseFor } from "@/content/showcase";
 import { Card, CardContent } from "@/components/ui/card";
 import { internalPosts } from "@/content/blog";
 import { projects } from "@/content/projects";
@@ -66,8 +66,9 @@ export default async function ProjectPage({ params }: Params) {
   const gallery = project.media.gallery.filter((m) => !inSections.has(m.src));
   const title = project.displayName ?? project.name;
   const article = internalPosts.find((p) => p.project === project.slug);
-  // MM162: Сумрак and Media Manipulator are laid out as showcases; every other project is unchanged.
-  const showcase = showcases[project.slug];
+  // MM162 and after: every project page is a showcase (Сумрак, MM and CreaTV in their own
+  // brands, the rest in WinApps' palette via showcaseFor).
+  const showcase = showcaseFor(project);
   const jobsLine =
     project.slug === MM_SLUG && (
       // MM161: the live jobs line sits under the tagline, in the first viewport at 1440 and 390.

@@ -78,6 +78,17 @@ describe("showcase content", () => {
     expect(Object.keys(showcases).sort()).toEqual(["creatv", "media-manipulator", "sumrak"]);
   });
 
+  it("gives every other project page the WinApps-palette showcase, its screenshots under a Lens", async () => {
+    const { projects } = await import("@/content/projects");
+    const { showcaseFor } = await import("@/content/showcase");
+    const voizy = projects.find((p) => p.slug === "voizy")!;
+    const s = showcaseFor(voizy);
+    expect(s.brand).toBe("winapps");
+    expect(s.icon?.src).toBe(voizy.media.logo!.src);
+    expect(s.zoomSrc(voizy.media.gallery[0].src)).toBe(voizy.media.gallery[0].src);
+    expect(showcaseFor(projects.find((p) => p.slug === "sumrak")!).brand).toBe("sumrak");
+  });
+
   it("names a real flow section and a real marquee section on each page", async () => {
     const { projects } = await import("@/content/projects");
     for (const [slug, s] of Object.entries(showcases)) {

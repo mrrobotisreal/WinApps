@@ -36,13 +36,22 @@ export function ShowcaseHero({
   const sumrak = showcase.brand === "sumrak";
   const creatv = showcase.brand === "creatv";
   const film = project.media.film;
+  const banner = !film ? project.media.banner : undefined;
   const { rotate } = showcase;
 
   return (
     <section className="dark wa-stage wa-stage-hero px-4 pt-10 pb-6 sm:px-8 sm:pt-14 sm:pb-10" aria-labelledby="showcase-title">
       <LightRays
         count={sumrak ? 6 : 7}
-        color={sumrak ? "rgb(232 69 47 / 0.22)" : creatv ? "rgb(130 54 236 / 0.22)" : "rgb(255 107 74 / 0.16)"}
+        color={
+          sumrak
+            ? "rgb(232 69 47 / 0.22)"
+            : creatv
+              ? "rgb(130 54 236 / 0.22)"
+              : showcase.brand === "winapps"
+                ? "rgb(167 139 250 / 0.18)"
+                : "rgb(255 107 74 / 0.16)"
+        }
         speed={sumrak ? 16 : 11}
         blur={sumrak ? 42 : 34}
         length="70%"
@@ -88,6 +97,7 @@ export function ShowcaseHero({
 
         {below}
 
+        {rotate && (
         <p className={cn("mt-5 text-base text-(--show-muted) sm:text-lg", sumrak && "wa-rise")} style={sumrak ? rise(480) : undefined}>
           <span className="sr-only">{rotate.srText}</span>
           <span aria-hidden="true">
@@ -104,13 +114,27 @@ export function ShowcaseHero({
             {rotate.tail && <> {rotate.tail}</>}
           </span>
         </p>
+        )}
 
         <p className="mt-3 text-sm text-(--show-muted)">
           {project.role} · <DateRange start={project.start} end={project.end} />
         </p>
       </div>
 
-      {film && (
+      {banner && (
+        <div className="relative mx-auto mt-8 w-full max-w-5xl sm:mt-10">
+          <Backlight blur={34} saturate={2} className="pointer-events-none absolute inset-0 opacity-60" contentClassName="absolute inset-[6%]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={banner.src} alt="" className="size-full object-cover" />
+          </Backlight>
+          <div className="relative overflow-hidden rounded-xl">
+            <Image src={banner.src} alt={banner.alt} width={banner.width} height={banner.height} priority sizes="(min-width: 1280px) 1024px, 100vw" className="w-full" />
+            <BorderBeam size={130} duration={12} borderWidth={2} colorFrom="var(--show-accent)" colorTo="var(--show-lamp)" />
+          </div>
+        </div>
+      )}
+
+      {film && showcase.filmGlow && (
         <div className={cn("relative mx-auto mt-8 w-full sm:mt-10", film.height > film.width ? "max-w-sm" : "max-w-5xl")}>
           <Backlight
             blur={sumrak ? 46 : 38}

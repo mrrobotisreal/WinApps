@@ -50,7 +50,7 @@ export function HomeBuilding({ project }: { project: Project }) {
         </div>
         {project.media.film && showcase && (
           <div className="mx-auto w-full max-w-5xl">
-            <GlowFilm film={project.media.film} name={project.name} glow={showcase.filmGlow} beamFrom="var(--show-accent-2)" beamTo="var(--show-accent)" duration={9} />
+            <GlowFilm film={project.media.film} name={project.name} glow={showcase.filmGlow ?? ""} beamFrom="var(--show-accent-2)" beamTo="var(--show-accent)" duration={9} />
           </div>
         )}
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -86,7 +86,7 @@ export function FlagshipCard({ project }: { project: Project }) {
       {film && (
         <div className={cn("mx-auto w-full", film.height > film.width && "max-w-[280px]")}>
           {showcase ? (
-            <GlowFilm film={film} name={project.name} glow={showcase.filmGlow} beamFrom="var(--show-lamp)" beamTo="var(--show-accent)" duration={14} />
+            <GlowFilm film={film} name={project.name} glow={showcase.filmGlow ?? ""} beamFrom="var(--show-lamp)" beamTo="var(--show-accent)" duration={14} />
           ) : (
             <GlowFilm film={film} name={project.name} glow={FILM_GLOW[project.slug] ?? film.poster ?? ""} beamFrom="var(--show-lamp)" beamTo="var(--show-accent-2)" duration={14} />
           )}

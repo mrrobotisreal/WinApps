@@ -12,6 +12,17 @@ const BROWSER_H = "h-[230px] sm:h-[380px]";
 
 /** One screenshot or video in its device frame, with a Lens over still images. */
 export function ShowcaseShot({ item, showcase, eager }: { item: Media; showcase: Showcase; eager?: boolean }) {
+  const shot = <FramedShot item={item} showcase={showcase} eager={eager} />;
+  if (!item.caption) return shot;
+  return (
+    <figure className="space-y-2">
+      {shot}
+      <figcaption className="text-center text-xs text-muted-foreground">{item.caption}</figcaption>
+    </figure>
+  );
+}
+
+function FramedShot({ item, showcase, eager }: { item: Media; showcase: Showcase; eager?: boolean }) {
   const phone = showcase.frame === "phone";
   const media = (
     <MediaItem

@@ -124,6 +124,6 @@ describe("MM161: motion stays out of the first load", () => {
 
   it("MM162: the showcases are Сумрак, Media Manipulator and CreaTV", () => {
     expect(read("content/showcase.ts")).toMatch(/export const showcases: Record<string, Showcase> = \{\n  sumrak: \{[\s\S]*\n  "media-manipulator": \{[\s\S]*\n  creatv: \{/);
-    expect(read("app/projects/[slug]/page.tsx")).toMatch(/const showcase = showcases\[project\.slug\];/);
+    expect(read("app/projects/[slug]/page.tsx")).toMatch(/const showcase = showcaseFor\(project\);/);
   });
 });
