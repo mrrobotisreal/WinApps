@@ -6,7 +6,7 @@
  */
 import { R2 } from "./cdn";
 
-export type ShowcaseBrand = "sumrak" | "mm";
+export type ShowcaseBrand = "sumrak" | "mm" | "creatv";
 
 export interface FlowStep {
   label: string;
@@ -16,8 +16,8 @@ export interface FlowStep {
 
 export interface Showcase {
   brand: ShowcaseBrand;
-  /** The product icon in the hero (a local copy, 2x its displayed size). */
-  icon: { src: string; size: number };
+  /** The product icon in the hero (a local copy, 2x its displayed size); none for CreaTV (no local logo). */
+  icon?: { src: string; size: number };
   /** A tiny copy of the launch film's poster: the Backlight glow behind the film. */
   filmGlow: string;
   /** The hero's rotating line: `lead` then one rotating phrase, `tail` after it. */
@@ -100,5 +100,29 @@ export const showcases: Record<string, Showcase> = {
     frame: "browser",
     zoomSrc: (src) => (src.startsWith("/media-manipulator/") ? src : null),
     url: (src) => MM_URLS[src.split("/").pop()?.replace(/\.webp$/, "") ?? ""] ?? "media-manipulator.com",
+  },
+  creatv: {
+    brand: "creatv",
+    filmGlow: "/creatv/promo-glow.webp",
+    // The summary's own three goals.
+    rotate: {
+      lead: "Built for",
+      words: ["creator-first monetization.", "playback that feels instant.", "a media pipeline that scales."],
+      srText: "Built for creator-first monetization, playback that feels instant, and a media pipeline that scales.",
+    },
+    flow: {
+      section: "architecture",
+      label: "The path of a video, from upload to playback",
+      steps: [
+        { label: "Upload", detail: "presigned, straight to S3", icon: "upload" },
+        { label: "Queue", detail: "RabbitMQ between services", icon: "queue" },
+        { label: "Transcode", detail: "adaptive renditions", icon: "cpu" },
+        { label: "Store", detail: "S3 behind CloudFront", icon: "package" },
+        { label: "Stream", detail: "HLS and DASH", icon: "globe" },
+        { label: "Watch", detail: "web, Android and iOS", icon: "phone" },
+      ],
+    },
+    frame: "browser",
+    zoomSrc: () => null,
   },
 };

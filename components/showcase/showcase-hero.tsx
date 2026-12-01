@@ -34,6 +34,7 @@ export function ShowcaseHero({
   below?: ReactNode;
 }) {
   const sumrak = showcase.brand === "sumrak";
+  const creatv = showcase.brand === "creatv";
   const film = project.media.film;
   const { rotate } = showcase;
 
@@ -41,7 +42,7 @@ export function ShowcaseHero({
     <section className="dark wa-stage wa-stage-hero px-4 pt-10 pb-6 sm:px-8 sm:pt-14 sm:pb-10" aria-labelledby="showcase-title">
       <LightRays
         count={sumrak ? 6 : 7}
-        color={sumrak ? "rgb(232 69 47 / 0.22)" : "rgb(255 107 74 / 0.16)"}
+        color={sumrak ? "rgb(232 69 47 / 0.22)" : creatv ? "rgb(130 54 236 / 0.22)" : "rgb(255 107 74 / 0.16)"}
         speed={sumrak ? 16 : 11}
         blur={sumrak ? 42 : 34}
         length="70%"
@@ -49,6 +50,7 @@ export function ShowcaseHero({
       />
 
       <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+        {showcase.icon && (
         <div className="relative mb-5">
           <span
             aria-hidden="true"
@@ -65,7 +67,7 @@ export function ShowcaseHero({
             style={sumrak ? rise(0) : undefined}
           />
         </div>
-
+        )}
         {sumrak ? (
           <h1 id="showcase-title" className="wa-rise flex flex-col items-center gap-1" style={rise(120)}>
             <span lang="ru" className="wa-wordmark text-6xl leading-none sm:text-8xl">

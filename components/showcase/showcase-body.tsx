@@ -37,7 +37,7 @@ export function ShowcaseBody({
   const sumrak = showcase.brand === "sumrak";
   const { hero } = project.media;
   return (
-    <div className={cn("wa-motion-always", sumrak ? `wa-show-sumrak ${sumrakWordmark.variable}` : "wa-show-mm")}>
+    <div className={cn("wa-motion-always", sumrak ? `wa-show-sumrak ${sumrakWordmark.variable}` : `wa-show-${showcase.brand}`)}>
       <ScrollProgress />
       <div className="container mx-auto space-y-12 px-4 py-8 sm:space-y-16">
         <PageHeader crumbs={[{ label: pages.projects.title, href: "/projects" }, { label: title }]} />
