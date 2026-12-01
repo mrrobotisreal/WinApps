@@ -22,6 +22,7 @@
  * Every call is fail-safe: nothing here throws into a React effect or handler.
  */
 import { LABEL, isAction, toValue, type Action } from "./shared";
+import { isHeatmapPreview } from "@/lib/heatmap/preview";
 
 export type Props = Record<string, unknown>;
 export type Ctx = { url?: string; pathname?: string; page_type?: string };
@@ -506,6 +507,9 @@ let inited = false;
 /** Resolve consent once per document: the stored choice, else the region. */
 export function initAnalytics(): void {
   if (inited || !has) return;
+  // MM172: the admin's framed heatmap preview is not a visit. Consent stays `pending`: no
+  // region lookup, no count, no capture, no bar, and PostHog never loads.
+  if (isHeatmapPreview()) return;
   inited = true;
   const stored = json<{ a: string }>(ls.get(CONSENT))?.a;
   if (stored === "granted" || stored === "denied") {

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { attachViaHook, drainQueue } from "@/lib/analytics";
 import { consentStore, loadClient, pageView } from "@/lib/analytics/first-party";
+import { isHeatmapPreview } from "@/lib/heatmap/preview";
 
 type PostHog = (typeof import("posthog-js"))["default"];
 let posthog: PostHog | null = null;
@@ -22,8 +23,16 @@ const ConsentBar = dynamic(() => import("@/components/consent-bar").then((m) => 
  * MM171 decision 6: PostHog loads only with analytics consent: `granted` (an opt-in region that
  * said yes, or the US) or `off` (not winapps.io: local dev and previews, as before). A decline
  * or a withdrawal drops its queue and opts it out. MM173 removes PostHog.
+ *
+ * MM172: inside the admin's framed heatmap preview (`?heatmap=1` in a frame) nothing starts —
+ * no first-party client, no consent bar, no PostHog — so admin previews never count as visits.
  */
 export function AnalyticsProvider() {
+  if (isHeatmapPreview()) return null;
+  return <Tracker />;
+}
+
+function Tracker() {
   const pathname = usePathname();
   const consent = useSyncExternalStore(consentStore.subscribe, consentStore.get, consentStore.server);
   const allowed = consent === "granted" || consent === "off";

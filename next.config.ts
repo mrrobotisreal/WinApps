@@ -1,5 +1,18 @@
 import type { NextConfig } from "next";
 
+/**
+ * MM172: framing. Until now the site sent no framing header at all, so any site could frame it.
+ * Every route may now be framed by this origin only, except the admin heatmap preview: the
+ * Media Manipulator admin panel frames a real page as `<path>?heatmap=1`, and only that request
+ * also admits the admin origin (and, under `next dev` only, a localhost admin). The two rules
+ * split on the query flag with `has` / `missing`, so a path never gets two frame-ancestors.
+ * `next.config.test.ts` evaluates them with Next's own matchers.
+ */
+export const ADMIN_FRAME_ORIGIN = "https://admin.media-manipulator.com";
+const ADMIN_FRAME_ANCESTORS =
+  process.env.NODE_ENV === "development" ? `${ADMIN_FRAME_ORIGIN} http://localhost:*` : ADMIN_FRAME_ORIGIN;
+const HEATMAP_QUERY = [{ type: "query" as const, key: "heatmap", value: "1" }];
+
 const nextConfig: NextConfig = {
   async headers() {
     // Content-addressed by filename and never edited in place: cache for a year.
@@ -8,7 +21,19 @@ const nextConfig: NextConfig = {
       source,
       headers: immutable,
     }));
-    return rules;
+    return [
+      ...rules,
+      {
+        source: "/:path*",
+        missing: HEATMAP_QUERY,
+        headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'self';" }],
+      },
+      {
+        source: "/:path*",
+        has: HEATMAP_QUERY,
+        headers: [{ key: "Content-Security-Policy", value: `frame-ancestors 'self' ${ADMIN_FRAME_ANCESTORS};` }],
+      },
+    ];
   },
   async rewrites() {
     // Markdown twins of each project, role and in-repo blog page (for /llms.txt readers).
