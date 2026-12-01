@@ -34,6 +34,8 @@ export interface AnimatedThemeTogglerProps
   variant?: TransitionVariant;
   /** Expand from the viewport centre instead of the button centre. */
   fromCenter?: boolean;
+  /** Called with the theme being switched to (WinApps reports it to analytics, MM171). */
+  onThemeChange?: (next: "light" | "dark") => void;
 }
 
 type Theme = "light" | "dark";
@@ -87,6 +89,7 @@ export const AnimatedThemeToggler = ({
   duration = 400,
   variant = "circle",
   fromCenter = false,
+  onThemeChange,
   ...props
 }: AnimatedThemeTogglerProps) => {
   const { resolvedTheme, setTheme } = useTheme();
@@ -122,6 +125,7 @@ export const AnimatedThemeToggler = ({
     if (!button || isTransitioningRef.current || root.dataset.magicuiThemeVt === "active") return;
 
     const next: Theme = isDark ? "light" : "dark";
+    onThemeChange?.(next);
     const applyTheme = () => {
       // next-themes (attribute="class") keeps exactly one of the two classes on <html>; set it
       // here synchronously so the transition"s "new" snapshot already shows the new theme.
@@ -187,7 +191,7 @@ export const AnimatedThemeToggler = ({
         })
         .catch(() => {});
     }
-  }, [variant, fromCenter, duration, isDark, setTheme, cancelAnim]);
+  }, [variant, fromCenter, duration, isDark, setTheme, cancelAnim, onThemeChange]);
 
   return (
     <button

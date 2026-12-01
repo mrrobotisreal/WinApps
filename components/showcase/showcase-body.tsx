@@ -48,14 +48,14 @@ export function ShowcaseBody({
           <ShowcaseHero project={project} showcase={showcase} title={title} below={belowTagline} />
         </div>
 
-        <div className={cn("grid items-center gap-10", hero && "md:grid-cols-[minmax(0,1fr)_auto]")}>
+        <div data-section="summary" className={cn("grid items-center gap-10", hero && "md:grid-cols-[minmax(0,1fr)_auto]")}>
           <div className="max-w-[68ch] space-y-5">
             {project.summary.map((p, i) => (
               <p key={i} className={cn("leading-relaxed", i === 0 ? "text-xl text-foreground" : "text-lg text-muted-foreground")}>
                 <Prose text={p} />
               </p>
             ))}
-            {project.links.length > 0 && <ShowcaseLinks links={project.links} className="flex flex-wrap gap-3 pt-2" />}
+            {project.links.length > 0 && <ShowcaseLinks links={project.links} place="summary" className="flex flex-wrap gap-3 pt-2" />}
           </div>
           {hero && (
             <MagicCard className="mx-auto rounded-[34px] p-3" color="var(--show-accent)" wash="16%" gradientSize={300}>
@@ -64,12 +64,24 @@ export function ShowcaseBody({
           )}
         </div>
 
-        {article && <ArticleCallout post={article} source={`project_${project.slug}_article`} />}
-        <ShowcaseNumbers numbers={project.numbers} />
-        {project.embed && <EmbedOnClick embed={project.embed} />}
+        {article && (
+          <div data-section="article">
+            <ArticleCallout post={article} source={`project_${project.slug}_article`} />
+          </div>
+        )}
+        {project.numbers.length > 0 && (
+          <div data-section="numbers">
+            <ShowcaseNumbers numbers={project.numbers} />
+          </div>
+        )}
+        {project.embed && (
+          <div data-section="embed">
+            <EmbedOnClick embed={project.embed} />
+          </div>
+        )}
         <ShowcaseSections sections={project.sections} showcase={showcase} />
         {gallery.length > 0 && (
-          <section aria-labelledby="showcase-gallery" className="space-y-5">
+          <section data-section="gallery" aria-labelledby="showcase-gallery" className="space-y-5">
             <h2 id="showcase-gallery" className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
               {labels.gallery}
             </h2>
@@ -77,7 +89,11 @@ export function ShowcaseBody({
           </section>
         )}
         <ShowcaseTech tech={project.tech} heading={labels.tech} />
-        {project.links.length > 0 && <ShowcaseLinks links={project.links} />}
+        {project.links.length > 0 && (
+          <div data-section="links">
+            <ShowcaseLinks links={project.links} place="links" />
+          </div>
+        )}
       </div>
     </div>
   );

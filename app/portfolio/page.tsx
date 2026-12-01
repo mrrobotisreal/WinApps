@@ -24,7 +24,7 @@ export const metadata = createMetadata({
 function Role({ e, featured }: { e: (typeof experience)[number]; featured: boolean }) {
   return (
     <MagicCard className={cn("rounded-xl border bg-card", featured && "border-(--show-accent)/50")} color="var(--show-accent)" wash={featured ? "12%" : "8%"} gradientSize={420}>
-      <Link href={`/portfolio/${e.slug}`} className="group block outline-none focus-visible:ring-2 focus-visible:ring-(--show-accent)">
+      <Link href={`/portfolio/${e.slug}`} data-track={`card.role:${e.slug}`} className="group block outline-none focus-visible:ring-2 focus-visible:ring-(--show-accent)">
         {e.banner && (
           <Image
             src={e.banner.src}
@@ -79,7 +79,7 @@ export default function PortfolioPage() {
         <ScrollProgress />
         <div className="container mx-auto space-y-12 px-4 py-8">
           <PageHeader crumbs={[{ label: pages.portfolio.title }]} />
-          <section aria-labelledby="portfolio-title" className="dark wa-stage wa-stage-hero -mt-6 space-y-8 px-5 py-12 text-center sm:px-10 sm:py-14">
+          <section data-section="hero" aria-labelledby="portfolio-title" className="dark wa-stage wa-stage-hero -mt-6 space-y-8 px-5 py-12 text-center sm:px-10 sm:py-14">
             <LightRays count={5} color="rgb(167 139 250 / 0.16)" speed={17} blur={44} length="80%" seed={27} />
             <div>
               <h1 id="portfolio-title" className="text-4xl font-bold tracking-[-0.025em] text-(--show-text) sm:text-6xl">
@@ -97,7 +97,7 @@ export default function PortfolioPage() {
             </Marquee>
           </section>
 
-          <ol className="relative mx-auto max-w-4xl space-y-5 border-l border-border pl-6 sm:pl-8">
+          <ol data-section="roles" className="relative mx-auto max-w-4xl space-y-5 border-l border-border pl-6 sm:pl-8">
             {ordered.map((e) => (
               <li key={e.slug} className="relative">
                 <span

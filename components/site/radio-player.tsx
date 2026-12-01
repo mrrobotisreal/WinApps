@@ -97,6 +97,8 @@ export interface RadioPlayerProps {
   /** The `<source>` elements. */
   children: React.ReactNode;
   className?: string;
+  /** MM171: the `data-track` name of the play button (its plays are reported by the caller's onPlay). */
+  track?: string;
 }
 
 export function RadioPlayer({
@@ -110,6 +112,7 @@ export function RadioPlayer({
   onEnded,
   children,
   className,
+  track,
 }: RadioPlayerProps) {
   const el = React.useRef<HTMLAudioElement | null>(null);
   const rootRef = React.useRef<HTMLDivElement>(null);
@@ -268,6 +271,8 @@ export function RadioPlayer({
           type="button"
           onClick={() => toggle()}
           aria-label={fill(playing ? copy.pause : copy.play, title)}
+          data-track={track}
+          data-track-auto="off"
           className="mm-radio-btn"
           data-testid="radio-toggle"
         >
@@ -318,6 +323,7 @@ export function RadioPlayer({
               onChange={(e) => seekTo(Number(e.currentTarget.value))}
               onKeyDown={onSeekKey}
               aria-label={fill(copy.seek, title)}
+              data-track={track ? `${track}.seek` : undefined}
               aria-valuetext={fill(copy.position, { current: elapsed, total: length })}
               data-testid="radio-seek"
             />

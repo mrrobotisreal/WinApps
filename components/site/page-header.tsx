@@ -14,14 +14,14 @@ interface Crumb {
 export function PageHeader({ title, crumbs = [], intro }: { title?: string; crumbs?: Crumb[]; intro?: string }) {
   const trail: Crumb[] = [{ label: site.copy.labels.home, href: "/" }, ...crumbs];
   return (
-    <header className="space-y-6">
+    <header data-section="header" className="space-y-6">
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-x-2 text-sm">
           {trail.map((crumb, i) => (
             <li key={crumb.label} className="flex items-center gap-2">
               {i > 0 && <span aria-hidden>/</span>}
               {crumb.href ? (
-                <Link href={crumb.href} className={linkClass}>
+                <Link href={crumb.href} data-track={`crumb:${i === 0 ? "home" : crumb.href.split("/").filter(Boolean).join(".")}`} className={linkClass}>
                   {crumb.label}
                 </Link>
               ) : (

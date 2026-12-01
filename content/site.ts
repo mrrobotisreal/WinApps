@@ -105,6 +105,12 @@ export const site = SiteConfig.parse({
         description:
           "Projects by Mitchell Wintrow: Media Manipulator, Сумрак, CreaTV, and earlier mobile and web apps.",
       },
+      privacy: {
+        title: "Privacy",
+        intro: "What this site measures, what it never does, and how to opt out.",
+        description:
+          "How winapps.io measures visits with its own first-party analytics: what is collected, what is not, where it is kept, for how long, and how to opt out.",
+      },
       home: {
         title: "Mitch Wintrow — Senior Software Engineer",
         intro: "",
@@ -166,6 +172,14 @@ export const site = SiteConfig.parse({
       soundOn: "Sound on",
       soundOff: "Sound off",
       mmJobsCompleted: "jobs completed on Media Manipulator",
+      consent: {
+        region: "Privacy choices",
+        message: "This site counts visits. Allow analytics?",
+        allow: "Allow",
+        decline: "No thanks",
+        privacy: "Privacy",
+        choices: "Privacy choices",
+      },
     },
   },
   excludeFromSitemap: [

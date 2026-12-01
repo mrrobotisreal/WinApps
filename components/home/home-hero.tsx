@@ -39,7 +39,7 @@ function Logo({ src }: { src: string }) {
 export function HomeHero({ buildingHref }: { buildingHref: string }) {
   const { inner, outer } = orbitSkills();
   return (
-    <section aria-labelledby="home-name" className="dark wa-stage wa-stage-hero px-5 py-10 sm:px-10 sm:py-14 lg:px-14">
+    <section data-section="hero" aria-labelledby="home-name" className="dark wa-stage wa-stage-hero px-5 py-10 sm:px-10 sm:py-14 lg:px-14">
       <LightRays count={6} color="rgb(167 139 250 / 0.16)" speed={18} blur={44} length="80%" seed={3} />
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
         <div className="order-2 space-y-6 text-center lg:order-1 lg:text-left">
@@ -59,19 +59,19 @@ export function HomeHero({ buildingHref }: { buildingHref: string }) {
           <p className="mx-auto max-w-[60ch] text-lg leading-relaxed text-(--show-text)/80 lg:mx-0">{profile.positioning}</p>
           <ul className="flex flex-wrap justify-center gap-3 lg:justify-start">
             <li>
-              <TrackedLink href={`mailto:${profile.email}`} trackLabel="hero_email" className={interactiveHoverClass(undefined, true)}>
+              <TrackedLink href={`mailto:${profile.email}`} trackLabel="hero_email" track="cta.hero:email" className={interactiveHoverClass(undefined, true)}>
                 <InteractiveHoverContent filled icon={<Mail className="size-4 shrink-0" />}>
                   {home.ctaEmail}
                 </InteractiveHoverContent>
               </TrackedLink>
             </li>
             <li>
-              <TrackedLink href={profile.resume.pdf} kind="resume" download className={interactiveHoverClass()}>
+              <TrackedLink href={profile.resume.pdf} kind="resume" track="cta.hero:resume" download className={interactiveHoverClass()}>
                 <InteractiveHoverContent>{home.ctaResume}</InteractiveHoverContent>
               </TrackedLink>
             </li>
             <li>
-              <a href={buildingHref} className={interactiveHoverClass()}>
+              <a href={buildingHref} data-track="cta.hero:building" className={interactiveHoverClass()}>
                 <InteractiveHoverContent>{home.ctaBuilding}</InteractiveHoverContent>
               </a>
             </li>

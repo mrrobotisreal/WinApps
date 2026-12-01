@@ -36,7 +36,7 @@ function FramedShot({ item, showcase, eager }: { item: Media; showcase: Showcase
     showcase.frame,
     item,
     showcase.url?.(item.src),
-    <Lens zoomSrc={zoom ?? undefined} zoomFactor={phone ? 2.4 : 2} lensSize={phone ? 150 : 190} className="rounded-[inherit]">
+    <Lens zoomSrc={zoom ?? undefined} zoomFactor={phone ? 2.4 : 2} lensSize={phone ? 150 : 190} className="rounded-[inherit]" track="lens">
       {media}
     </Lens>
   );
@@ -64,7 +64,7 @@ export function ShowcaseStrip({ items, showcase }: { items: Media[]; showcase: S
 export function ShowcaseMarquee({ items, showcase }: { items: Media[]; showcase: Showcase }) {
   if (items.length === 0) return null;
   return (
-    <Marquee as="ul" pauseOnHover repeat={3} duration="70s" gap="1.25rem" className="wa-marquee-fade -mx-4 py-1">
+    <Marquee as="ul" pauseOnHover repeat={3} duration="70s" gap="1.25rem" className="wa-marquee-fade -mx-4 py-1" track="marquee.screens">
       {items.map((item) => (
         <li key={item.src} className="shrink-0">
           <ShowcaseShot item={item} showcase={showcase} />

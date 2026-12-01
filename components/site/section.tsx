@@ -13,7 +13,7 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={cn("scroll-mt-24 space-y-6", className)}>
+    <section id={id} data-section={id} className={cn("scroll-mt-24 space-y-6", className)}>
       {heading && <h2 className="text-3xl font-bold text-center">{heading}</h2>}
       {children}
     </section>

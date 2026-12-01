@@ -26,9 +26,11 @@ interface LensProps {
   /** Lens diameter in px. */
   lensSize?: number;
   className?: string;
+  /** MM171: a `data-track` name; the first mouse hover per page reports `hover`. */
+  track?: string;
 }
 
-export function Lens({ children, zoomSrc, zoomFactor = 2.2, lensSize = 170, className }: LensProps) {
+export function Lens({ children, zoomSrc, zoomFactor = 2.2, lensSize = 170, className, track }: LensProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [armed, setArmed] = useState(false);
 
@@ -60,6 +62,9 @@ export function Lens({ children, zoomSrc, zoomFactor = 2.2, lensSize = 170, clas
     <div
       ref={ref}
       className={cn("wa-lens relative overflow-hidden", className)}
+      data-track={track}
+      data-track-hover={track ? "hover" : undefined}
+      data-track-auto={track ? "off" : undefined}
       style={{ "--lx": "50%", "--ly": "50%", "--ls": `${lensSize}px`, "--lz": zoomFactor } as CSSProperties}
       onPointerEnter={enter}
       onPointerMove={move}

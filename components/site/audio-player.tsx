@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { AudioClip, AudioLanguage } from "@/content/schema";
 import { trackFeatureUsage } from "@/lib/analytics";
+import { slug } from "@/lib/analytics/first-party/shared";
 import { RadioPlayer, formatClock, type RadioPlayerCopy } from "./radio-player";
 
 /**
@@ -55,6 +56,7 @@ function ClipCard({
         label={`${clip.title} (${langLabel})`}
         copy={playerCopy}
         durationHint={version.durationSeconds}
+        track={`voice:${slug(clip.title)}`}
         className="mt-auto w-full"
         onPlay={(e) => {
           // One clip at a time across the page.
@@ -97,6 +99,7 @@ export function AudioGroup({
         <label className="flex flex-wrap items-center gap-2 text-sm font-medium">
           {label}
           <select
+            data-track="voice.language"
             value={lang}
             onChange={(e) => {
               setLang(e.target.value);

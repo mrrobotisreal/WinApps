@@ -872,3 +872,16 @@ html[data-magicui-theme-vt="active"]::view-transition-group(root) {
     radial-gradient(45% 40% at 10% 100%, rgb(133 205 250 / 0.07), transparent 75%),
     var(--show-bg);
 }
+
+/* MM171: the consent bar's colours (components/consent-bar.tsx), WinApps' orange in both themes.
+   Plain tokens on :root so the bar looks the same on every page, whatever palette it sits on. */
+:root {
+  --wa-consent-fill: #C2410C;
+  --wa-consent-on-fill: #FFFFFF;
+  --wa-consent-ink: #C2410C;
+}
+.dark {
+  --wa-consent-fill: #FB923C;
+  --wa-consent-on-fill: #0A0A0A;
+  --wa-consent-ink: #FB923C;
+}

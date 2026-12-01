@@ -25,6 +25,8 @@ export interface MarqueeProps extends ComponentPropsWithoutRef<"div"> {
   /** CSS length between items and copies. */
   gap?: string;
   trackClassName?: string;
+  /** MM171: a `data-track` name; with pauseOnHover, the first hover per page reports `pause`. */
+  track?: string;
   children: ReactNode;
 }
 
@@ -37,6 +39,7 @@ export function Marquee({
   duration = "40s",
   gap = "1rem",
   trackClassName,
+  track,
   style,
   children,
   ...props
@@ -46,6 +49,9 @@ export function Marquee({
     <div
       {...props}
       data-pause-on-hover={pauseOnHover ? "" : undefined}
+      data-track={track}
+      data-track-hover={track && pauseOnHover ? "pause" : undefined}
+      data-track-auto={track ? "off" : undefined}
       style={{ "--duration": duration, "--gap": gap, ...style } as CSSProperties}
       className={cn("wa-marquee flex flex-row gap-(--gap) overflow-hidden", className)}
     >

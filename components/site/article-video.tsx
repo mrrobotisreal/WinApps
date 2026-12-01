@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import type { Media } from "@/content/schema";
-import { trackVideoInteraction } from "@/lib/analytics";
+import { filmName, trackVideoInteraction } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 /**
@@ -21,6 +21,7 @@ export function ArticleVideo({ item, name, className }: { item: Media; name: str
       playsInline
       preload="none"
       aria-label={item.alt}
+      data-track={filmName(name)}
       onPlay={() => {
         if (played.current) return;
         played.current = true;

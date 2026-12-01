@@ -37,11 +37,13 @@ export default function Home() {
       <div className="wa-show-winapps wa-motion-always">
         <ScrollProgress />
         <div className="container mx-auto space-y-16 px-4 py-8 sm:space-y-20">
-          <PromoSlot id="home-top" page="home" />
+          <div data-section="promo-top">
+            <PromoSlot id="home-top" page="home" />
+          </div>
           <div className="space-y-8">
             <HomeHero buildingHref={`#${hero.slug}`} />
             {/* The WinApps promo leads; Media Manipulator's own film plays once, in its section below. */}
-            <div className="mx-auto max-w-4xl">
+            <div data-section="film" className="mx-auto max-w-4xl">
               <GlowFilm film={home.promoFilm} name="WinApps" glow="/winapps-promo-glow.webp" priority beamFrom="var(--show-accent-2)" beamTo="var(--show-lamp)" duration={13} />
             </div>
           </div>
@@ -51,7 +53,9 @@ export default function Home() {
           <HomeMoreProjects projects={more} />
           <HomeWriting posts={blog} />
           <HomeSkills skills={profile.skills} />
-          <PromoSlot id="home-bottom" page="home" />
+          <div data-section="promo-bottom">
+            <PromoSlot id="home-bottom" page="home" />
+          </div>
         </div>
       </div>
     </Layout>

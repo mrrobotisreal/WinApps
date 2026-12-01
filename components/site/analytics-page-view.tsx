@@ -6,8 +6,9 @@ import { trackPageView, trackProjectView, trackScrollDepth, trackTimeOnPage } fr
 const MILESTONES = [25, 50, 75, 100];
 
 /**
- * Per-page analytics island: a named page view, scroll depth at 25/50/75/100%,
- * and time on page when the tab is hidden. Project pages also pass `project`.
+ * Per-page PostHog island: a named page view, scroll depth at 25/50/75/100%,
+ * and time on page when the tab is hidden. Project pages also pass `project`. The first-party
+ * page_view / page_leave (MM171) are sent for every route by AnalyticsProvider instead.
  */
 export function AnalyticsPageView({ pageName, project }: { pageName: string; project?: { slug: string; tier: string } }) {
   const projectSlug = project?.slug;

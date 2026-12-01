@@ -11,7 +11,7 @@ export default function NotFound() {
   return (
     <Layout>
       <div className="wa-show-winapps wa-motion-always container mx-auto px-4 py-16">
-        <section className="dark wa-stage wa-stage-hero mx-auto max-w-3xl space-y-6 px-5 py-16 text-center sm:px-10">
+        <section data-section="hero" className="dark wa-stage wa-stage-hero mx-auto max-w-3xl space-y-6 px-5 py-16 text-center sm:px-10">
           <LightRays count={5} color="rgb(167 139 250 / 0.18)" speed={16} blur={44} length="85%" seed={404} />
           <p aria-hidden="true" className="text-7xl font-bold tracking-[-0.04em] text-(--show-accent) sm:text-8xl">
             404
@@ -20,12 +20,12 @@ export default function NotFound() {
           <p className="text-lg text-(--show-text)/80">{labels.notFoundBody}</p>
           <ul className="flex flex-wrap justify-center gap-3 pt-2">
             <li>
-              <Link href="/" className={interactiveHoverClass(undefined, true)}>
+              <Link href="/" data-track="cta.404:home" className={interactiveHoverClass(undefined, true)}>
                 <InteractiveHoverContent filled>{labels.home}</InteractiveHoverContent>
               </Link>
             </li>
             <li>
-              <Link href="/projects" className={interactiveHoverClass()}>
+              <Link href="/projects" data-track="cta.404:projects" className={interactiveHoverClass()}>
                 <InteractiveHoverContent>{pages.projects.title}</InteractiveHoverContent>
               </Link>
             </li>

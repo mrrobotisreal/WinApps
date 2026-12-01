@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: Params) {
           crumbs={[{ label: pages.projects.title, href: "/projects" }, { label: title }]}
           intro={project.tagline}
         />
-        <Card>
+        <Card data-section="summary">
           <CardContent className="space-y-8 p-6">
             {film ? (
               // A portrait film (Сумрак's is a phone screen) stays phone-width instead of filling the column.

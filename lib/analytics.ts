@@ -1,11 +1,17 @@
 /**
- * Site analytics. PostHog is the only SDK (DECISIONS §14). Event names and
- * exported function names are kept from the pre-revamp module because
- * dashboards depend on them.
+ * Site analytics. PostHog event names and exported function names are kept from the
+ * pre-revamp module because dashboards depend on them.
  *
  * The SDK is loaded lazily by components/analytics-provider.tsx; until it calls
- * `attachClient`, events queue in memory and flush once it is ready.
+ * `attachClient`, events queue in memory (at most 50, dropped on a decline) and flush once
+ * it is ready. In opt-in regions PostHog loads only after analytics consent (MM171).
+ *
+ * MM171: each call also reports to the first-party SDK (lib/analytics/first-party) as a
+ * `ui_interaction` with a closed `name` (the element's `data-track`, see `shared.ts`) during
+ * the two-week overlap; MM173 removes PostHog.
  */
+import { canStore, interact } from "@/lib/analytics/first-party";
+import { linkName, navName, slug, toValue } from "@/lib/analytics/first-party/shared";
 
 export type EventProperties = Record<string, string | number | boolean | null | undefined>;
 
@@ -70,7 +76,7 @@ function capture<E extends keyof EventMap>(event: E, properties: EventMap[E]) {
   if (typeof window === "undefined") return;
   const props = { ...(properties as EventProperties), timestamp: new Date().toISOString() };
   if (client) client.capture(event, props);
-  else queue.push([event, props]);
+  else if (queue.length < 50) queue.push([event, props]);
 }
 
 const path = () => window.location.pathname;
@@ -85,8 +91,18 @@ export const trackPageView = (pageName: string) =>
     referrer: document.referrer,
   });
 
-export const trackFeatureUsage = (featureName: string, additionalData?: Record<string, string | number | boolean>) =>
+export const trackFeatureUsage = (featureName: string, additionalData?: Record<string, string | number | boolean>) => {
   capture("feature_usage", { feature_name: featureName, page_path: path(), ...additionalData });
+  const action = String(additionalData?.action ?? "");
+  if (featureName === "winny") {
+    if (action === "message") interact("winny.send", "submit");
+    else if (action === "open" || action === "close") interact("winny", action);
+  } else if (featureName === "voice_demo") {
+    const lang = toValue(additionalData?.lang);
+    if (action === "language") interact("voice.language", "switch", lang);
+    else interact(`voice:${slug(String(additionalData?.clip ?? ""))}`, action === "complete" ? "pause" : "play", action === "complete" ? "ended" : lang);
+  } else interact(`feature:${slug(featureName)}`, "click", toValue(action));
+};
 
 export const setUserProperty = (propertyName: string, propertyValue: string) => {
   client?.setPersonProperties({ [propertyName]: propertyValue, last_updated: new Date().toISOString() });
@@ -108,8 +124,10 @@ export const trackUserSession = (sessionData: { user_type?: "new" | "returning";
 export const trackPromoImpression = (slot: string, product: string) =>
   capture("promo_impression", { slot, product, page_path: path() });
 
-export const trackPromoClick = (slot: string, product: string) =>
+export const trackPromoClick = (slot: string, product: string) => {
   capture("promo_click", { slot, product, page_path: path() });
+  interact(`promo.${slot}`, "click", product);
+};
 
 /** @deprecated Kept one release for old callers; use trackPromoImpression / trackPromoClick. */
 export const trackAdInteraction = (adType: string, adPosition: string, interaction: "view" | "click") =>
@@ -121,8 +139,10 @@ export const trackAdInteraction = (adType: string, adPosition: string, interacti
     page_title: document.title,
   });
 
-export const trackNavigation = (destination: string, source?: string) =>
+export const trackNavigation = (destination: string, source?: string) => {
   capture("navigation", { destination, source: source || "unknown", from_page: path(), navigation_type: "internal" });
+  interact(navName(destination, source || "unknown"), "click");
+};
 
 export const trackProjectView = (projectName: string, projectType: "portfolio" | "project" | "demo" | string) =>
   capture("project_view", {
@@ -134,7 +154,8 @@ export const trackProjectView = (projectName: string, projectType: "portfolio" |
     view_duration_start: Date.now(),
   });
 
-export const trackExternalLink = (linkUrl: string, linkText: string) => {
+/** `name` is the element's `data-track` (TrackedLink passes it); the default is `linkName`. */
+export const trackExternalLink = (linkUrl: string, linkText: string, name?: string) => {
   let domain = "";
   try {
     domain = new URL(linkUrl, window.location.href).hostname;
@@ -148,13 +169,22 @@ export const trackExternalLink = (linkUrl: string, linkText: string) => {
     page_title: document.title,
     link_domain: domain,
   });
+  interact(name ?? linkName(linkUrl, "external", linkText), "click");
 };
 
-export const trackResumeDownload = (resumeType: string) =>
+export const trackResumeDownload = (resumeType: string, name = "resume") => {
   capture("resume_download", { resume_type: resumeType, page_path: path(), download_source: "website" });
+  interact(name, "click", resumeType);
+};
 
-export const trackVideoInteraction = (videoName: string, action: "play" | "pause" | "complete") =>
+/** First-party name of a film: `film:<slug>`; the launch film's sound toggle is `film:<slug>.sound`. */
+export const filmName = (videoName: string) => `film:${slug(videoName.replace(/ launch film( \(sound on\))?$/, ""))}`;
+
+export const trackVideoInteraction = (videoName: string, action: "play" | "pause" | "complete") => {
   capture("video_interaction", { video_name: videoName, action, page_path: path(), video_platform: "embedded" });
+  if (videoName.endsWith(" (sound on)")) interact(`${filmName(videoName)}.sound`, "toggle", "on");
+  else interact(filmName(videoName), action === "complete" ? "pause" : action, action === "complete" ? "ended" : undefined);
+};
 
 export const trackSearch = (searchTerm: string, resultsCount?: number) =>
   capture("search", { search_term: searchTerm, results_count: resultsCount || 0, page_path: path(), search_length: searchTerm.length });
@@ -191,8 +221,10 @@ export const trackTimeOnPage = (timeSpent: number, pageUrl: string) =>
 export const trackAppDownload = (appName: string, platform: string, downloadType: "direct" | "store") =>
   capture("app_download", { app_name: appName, platform, download_type: downloadType, page_path: path(), source: "website" });
 
-export const trackSocialClick = (platform: string, action: string, content?: string) =>
+export const trackSocialClick = (platform: string, action: string, content?: string, name?: string) => {
   capture("social_click", { platform, action, content: content || "unknown", page_path: path(), social_type: "external_link" });
+  interact(name ?? linkName(content ?? "", "social", platform), "click");
+};
 
 export const trackRedirects = (params: {
   albumName: string;
@@ -204,10 +236,16 @@ export const trackRedirects = (params: {
 }) => {
   if (typeof window === "undefined") return;
 
+  if (params.action === "cta_click") interact(`redirect:${params.albumSlug}`, "click");
+  if (params.action === "auto_redirect") interact(`redirect:${params.albumSlug}`, "open", "auto");
+
   const visitKey = `redirect_album_${params.albumSlug}`;
-  const lastVisit = window.localStorage.getItem(visitKey);
-  const isReturning = Boolean(lastVisit);
-  window.localStorage.setItem(visitKey, new Date().toISOString());
+  let isReturning = false;
+  try {
+    isReturning = Boolean(window.localStorage.getItem(visitKey));
+    // MM171: the visit marker is storage, so it waits for analytics consent like everything else.
+    if (canStore()) window.localStorage.setItem(visitKey, new Date().toISOString());
+  } catch {}
 
   const currentUrl = new URL(window.location.href);
   const referrer = document.referrer || "direct";

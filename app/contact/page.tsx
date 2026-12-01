@@ -32,7 +32,7 @@ export default function ContactPage() {
       <div className="wa-show-winapps wa-motion-always">
         <div className="container mx-auto space-y-10 px-4 py-8">
           <PageHeader crumbs={[{ label: pages.contact.title }]} />
-          <section aria-labelledby="contact-title" className="dark wa-stage wa-stage-hero -mt-4 px-5 py-12 text-center sm:px-10 sm:py-16">
+          <section data-section="hero" aria-labelledby="contact-title" className="dark wa-stage wa-stage-hero -mt-4 px-5 py-12 text-center sm:px-10 sm:py-16">
             <LightRays count={5} color="rgb(73 184 194 / 0.14)" speed={17} blur={44} length="80%" seed={21} />
             <h1 id="contact-title" className="text-4xl font-bold tracking-[-0.025em] text-(--show-text) sm:text-5xl">
               {pages.contact.title}
@@ -44,12 +44,13 @@ export default function ContactPage() {
               <TrackedLink
                 href={`mailto:${profile.email}`}
                 trackLabel="contact_email"
+                track="cta.contact:email"
                 className="mt-1 block text-xl font-semibold break-all text-(--show-text) underline-offset-4 hover:text-(--show-accent) hover:underline sm:text-3xl"
               >
                 {profile.email}
               </TrackedLink>
               <div className="mt-5 flex justify-center">
-                <TrackedLink href={`mailto:${profile.email}`} trackLabel="contact_email_button" className={interactiveHoverClass(undefined, true)}>
+                <TrackedLink href={`mailto:${profile.email}`} trackLabel="contact_email_button" track="cta.contact:email_button" className={interactiveHoverClass(undefined, true)}>
                   <InteractiveHoverContent filled icon={<Mail className="size-4 shrink-0" />}>
                     {site.copy.home.ctaEmail}
                   </InteractiveHoverContent>
@@ -59,11 +60,11 @@ export default function ContactPage() {
           </section>
 
           <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-            <MagicCard className="rounded-xl border bg-card p-6" color="var(--show-accent)" wash="8%">
+            <MagicCard data-section="resume" className="rounded-xl border bg-card p-6" color="var(--show-accent)" wash="8%">
               <h2 className="mb-4 text-xl font-semibold">{labels.resume}</h2>
               <ResumeButtons pdfLabel={labels.resumePdf} docxLabel={labels.resumeDocx} />
             </MagicCard>
-            <MagicCard className="rounded-xl border bg-card p-6" color="var(--show-accent-2)" wash="8%">
+            <MagicCard data-section="socials" className="rounded-xl border bg-card p-6" color="var(--show-accent-2)" wash="8%">
               <h2 className="mb-4 text-xl font-semibold">{labels.socials}</h2>
               <div className="dark rounded-2xl bg-[#0B0B10] py-2">
                 <SocialDock links={profile.socials} />

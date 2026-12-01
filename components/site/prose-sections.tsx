@@ -11,7 +11,7 @@ export function ProseSections({ sections }: { sections: SectionData[] }) {
   return (
     <div className="space-y-10">
       {sections.map((section) => (
-        <section key={section.id} id={section.id} className="scroll-mt-24 space-y-4">
+        <section key={section.id} id={section.id} data-section={section.id} className="scroll-mt-24 space-y-4">
           <h2 className="text-2xl font-bold">{section.heading}</h2>
           {section.paragraphs.map((p, i) => (
             <p key={i} className="text-muted-foreground leading-relaxed">

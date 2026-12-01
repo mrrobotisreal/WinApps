@@ -27,9 +27,9 @@ export const metadata = createMetadata({
 /** The disciplines the bio names ("works across mobile, web, and backend systems"). */
 const ACROSS = ["mobile apps", "the web", "backend systems"];
 
-function Panel({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
+function Panel({ id, title, children, className }: { id: string; title: string; children: React.ReactNode; className?: string }) {
   return (
-    <MagicCard className={cn("rounded-xl border bg-card p-5 sm:p-6", className)} color="var(--show-accent)" wash="8%" gradientSize={360}>
+    <MagicCard data-section={id} className={cn("rounded-xl border bg-card p-5 sm:p-6", className)} color="var(--show-accent)" wash="8%" gradientSize={360}>
       <h2 className="mb-4 text-xl font-semibold tracking-[-0.01em]">{title}</h2>
       {children}
     </MagicCard>
@@ -58,7 +58,7 @@ export default function AboutPage() {
         <ScrollProgress />
         <div className="container mx-auto space-y-12 px-4 py-8">
           <PageHeader crumbs={[{ label: pages.about.title }]} />
-          <section aria-labelledby="about-title" className="dark wa-stage wa-stage-hero -mt-6 px-5 py-10 sm:px-10 sm:py-14">
+          <section data-section="hero" aria-labelledby="about-title" className="dark wa-stage wa-stage-hero -mt-6 px-5 py-10 sm:px-10 sm:py-14">
             <LightRays count={5} color="rgb(251 146 60 / 0.14)" speed={18} blur={44} length="75%" seed={9} />
             <div className="grid items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)]">
               <div className="mx-auto">
@@ -77,12 +77,12 @@ export default function AboutPage() {
                 </p>
                 <ul className="flex flex-wrap justify-center gap-3 pt-2 md:justify-start">
                   <li>
-                    <TrackedLink href={`mailto:${profile.email}`} trackLabel="about_email" className={interactiveHoverClass(undefined, true)}>
+                    <TrackedLink href={`mailto:${profile.email}`} trackLabel="about_email" track="cta.about:email" className={interactiveHoverClass(undefined, true)}>
                       <InteractiveHoverContent filled>{home.ctaEmail}</InteractiveHoverContent>
                     </TrackedLink>
                   </li>
                   <li>
-                    <TrackedLink href={profile.resume.pdf} kind="resume" download className={interactiveHoverClass()}>
+                    <TrackedLink href={profile.resume.pdf} kind="resume" track="cta.about:resume" download className={interactiveHoverClass()}>
                       <InteractiveHoverContent>{home.ctaResume}</InteractiveHoverContent>
                     </TrackedLink>
                   </li>
@@ -94,7 +94,7 @@ export default function AboutPage() {
             </div>
           </section>
 
-          <div className="mx-auto max-w-[68ch] space-y-5">
+          <div data-section="bio" className="mx-auto max-w-[68ch] space-y-5">
             {profile.bio.map((p, i) => (
               <p key={i} className={cn("leading-relaxed", i === 0 ? "text-xl" : "text-lg text-muted-foreground")}>
                 <Prose text={p} />
@@ -103,7 +103,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <Panel title={labels.experience}>
+            <Panel id="experience" title={labels.experience}>
               <ol className="relative space-y-1 border-l border-border pl-5">
                 {experience.map((e) => (
                   <li key={e.slug} className="relative">
@@ -114,7 +114,7 @@ export default function AboutPage() {
                         e.end === null ? "bg-(--show-accent) shadow-[0_0_0_4px_rgb(var(--show-accent-rgb)/0.2)]" : "bg-muted-foreground/50"
                       )}
                     />
-                    <Link href={`/portfolio/${e.slug}`} className="group flex items-start justify-between gap-3 rounded-lg px-2 py-2 hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-(--show-accent)">
+                    <Link href={`/portfolio/${e.slug}`} data-track={`card.role:${e.slug}`} className="group flex items-start justify-between gap-3 rounded-lg px-2 py-2 hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-(--show-accent)">
                       <span>
                         <span className="block font-semibold group-hover:text-(--show-ink)">
                           {e.title}, {e.company}
@@ -130,7 +130,7 @@ export default function AboutPage() {
               </ol>
             </Panel>
             <div className="space-y-6">
-              <Panel title={labels.education}>
+              <Panel id="education" title={labels.education}>
                 <ul className="space-y-3">
                   {profile.education.map((ed) => (
                     <li key={ed.school}>
@@ -148,7 +148,7 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </Panel>
-              <Panel title={labels.languages}>
+              <Panel id="languages" title={labels.languages}>
                 <ul className="flex flex-wrap gap-2">
                   {profile.languages.map((l) => (
                     <li key={l.name} className="rounded-full border bg-background px-3 py-1.5 text-sm">
@@ -157,7 +157,7 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </Panel>
-              <Panel title={labels.personal}>
+              <Panel id="personal" title={labels.personal}>
                 <ul className="space-y-2 text-muted-foreground">
                   {profile.personal.map((p, i) => (
                     <li key={i} className="flex gap-3">

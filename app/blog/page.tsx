@@ -9,6 +9,7 @@ import { AnalyticsPageView, PageHeader, TrackedLink, TrackedNavLink } from "@/co
 import { blog, isInternal } from "@/content/blog";
 import type { BlogPost } from "@/content/schema";
 import { site } from "@/content/site";
+import { slug } from "@/lib/analytics/first-party/shared";
 import { formatYearMonth } from "@/lib/prose";
 import { generateMetadata as createMetadata } from "@/lib/metadata";
 
@@ -30,7 +31,7 @@ function PostLink({ post, className, children }: { post: BlogPost; className: st
     );
   }
   return (
-    <TrackedLink href={post.href} trackLabel={post.title} target="_blank" rel="noopener noreferrer" className={className}>
+    <TrackedLink href={post.href} trackLabel={post.title} track={`post:${slug(post.title)}`} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
     </TrackedLink>
   );
@@ -42,7 +43,7 @@ const cta = (post: BlogPost) => (isInternal(post) ? labels.readArticle : labels.
 /** The newest post, large, on the dark stage, with a Border Beam on its banner. */
 function Lead({ post }: { post: BlogPost }) {
   return (
-    <article className="dark wa-stage wa-stage-hero grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+    <article data-section="lead" className="dark wa-stage wa-stage-hero grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <LightRays count={5} color="rgb(251 146 60 / 0.14)" speed={18} blur={44} length="75%" seed={33} />
       {post.image && (
         <div className="relative overflow-hidden rounded-lg">
@@ -108,12 +109,12 @@ export default function BlogPage() {
       <div className="wa-show-winapps wa-motion-always">
         <div className="container mx-auto space-y-10 px-4 py-8">
           <PageHeader crumbs={[{ label: pages.blog.title }]} />
-          <header className="relative -mt-4 space-y-3 overflow-hidden text-center">
+          <header data-section="hero" className="relative -mt-4 space-y-3 overflow-hidden text-center">
             <h1 className="text-4xl font-bold tracking-[-0.025em] sm:text-6xl">{pages.blog.title}</h1>
             <p className="mx-auto max-w-2xl text-lg text-muted-foreground">{pages.blog.intro}</p>
           </header>
           {lead && <Lead post={lead} />}
-          <ul className="grid gap-6 md:grid-cols-2">
+          <ul data-section="posts" className="grid gap-6 md:grid-cols-2">
             {rest.map((post) => (
               <li key={post.href}>
                 <PostCard post={post} />
