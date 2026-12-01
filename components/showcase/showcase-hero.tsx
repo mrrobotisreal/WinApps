@@ -40,7 +40,7 @@ export function ShowcaseHero({
   const { rotate } = showcase;
 
   return (
-    <section className="dark wa-stage wa-stage-hero px-4 pt-10 pb-6 sm:px-8 sm:pt-14 sm:pb-10" aria-labelledby="showcase-title">
+    <section data-section="hero" className="dark wa-stage wa-stage-hero px-4 pt-10 pb-6 sm:px-8 sm:pt-14 sm:pb-10" aria-labelledby="showcase-title">
       <LightRays
         count={sumrak ? 6 : 7}
         color={

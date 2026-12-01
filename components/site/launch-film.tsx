@@ -4,8 +4,9 @@ import Image from "next/image";
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Media } from "@/content/schema";
+import { interact } from "@/lib/analytics/first-party";
 import { site } from "@/content/site";
-import { trackVideoInteraction } from "@/lib/analytics";
+import { filmName, trackVideoInteraction } from "@/lib/analytics";
 
 const { labels } = site.copy;
 
@@ -51,7 +52,7 @@ export function LaunchFilm({ film, name, priority }: { film: Media; name: string
     if (!el.muted) {
       el.play().catch(() => {});
       trackVideoInteraction(`${name} launch film (sound on)`, "play");
-    }
+    } else interact(`${filmName(name)}.sound`, "toggle", "off");
   };
 
   return (
@@ -80,6 +81,7 @@ export function LaunchFilm({ film, name, priority }: { film: Media; name: string
           controls
           preload={reducedMotion ? "none" : "metadata"}
           aria-label={film.alt}
+          data-track={filmName(name)}
           onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
           onPlay={() => {
             if (reported.current) return;
@@ -92,6 +94,8 @@ export function LaunchFilm({ film, name, priority }: { film: Media; name: string
       {mounted && (
         <button
           type="button"
+          data-track={`${filmName(name)}.sound`}
+          data-track-auto="off"
           onClick={toggleSound}
           className="absolute right-3 top-3 inline-flex items-center gap-2 rounded-full bg-black/65 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >

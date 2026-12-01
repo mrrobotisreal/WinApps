@@ -143,6 +143,8 @@ export default function GabeChristmasConcertRedirectPage() {
 
         <button
           onClick={handleImmediateRedirect}
+          data-track={`redirect:${ALBUM_SLUG}`}
+          data-track-auto="off"
           className="mt-8 inline-flex w-full justify-center rounded-lg bg-gradient-to-br from-green-400 to-green-700 border border-red-500 px-6 py-3 text-lg font-bold text-white shadow-lg shadow-green-900/30 transition hover:scale-[1.02] hover:shadow-green-800/40 focus:outline-none focus:ring-2 focus:ring-red-500/60 cursor-pointer"
         >
           View Now

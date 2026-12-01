@@ -274,6 +274,15 @@ export const SiteConfig = z.object({
       soundOn: z.string(),
       soundOff: z.string(),
       mmJobsCompleted: z.string(), // MM161: "<N> jobs completed on Media Manipulator"
+      /** MM171: the consent bar, the footer's privacy links. */
+      consent: z.object({
+        region: z.string(), // the bar's accessible name
+        message: z.string(),
+        allow: z.string(),
+        decline: z.string(),
+        privacy: z.string(), // the link to /privacy
+        choices: z.string(), // the footer button that reopens the bar
+      }),
     }),
   }),
   excludeFromSitemap: z.array(RoutePattern),

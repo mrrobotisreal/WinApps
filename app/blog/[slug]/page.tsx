@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: Params) {
       <ScrollProgress />
       <div className="container mx-auto space-y-8 px-4 py-8">
         <PageHeader crumbs={[{ label: pages.blog.title, href: "/blog" }, { label: post.title }]} />
-        <header className="dark wa-stage wa-stage-hero mx-auto max-w-5xl space-y-6 px-5 py-8 sm:px-10 sm:py-10">
+        <header data-section="hero" className="dark wa-stage wa-stage-hero mx-auto max-w-5xl space-y-6 px-5 py-8 sm:px-10 sm:py-10">
           <LightRays count={5} color="rgb(var(--show-accent-rgb) / 0.18)" speed={18} blur={44} length="75%" seed={41} />
           <div className="relative mx-auto max-w-3xl">
             <Backlight blur={34} saturate={2} className="pointer-events-none absolute inset-0 opacity-60" contentClassName="absolute inset-[6%]">
@@ -91,6 +91,7 @@ export default async function BlogPostPage({ params }: Params) {
                       <TrackedLink
                         href={post.original.href}
                         trackLabel={`${post.original.label} (${post.slug}, top)`}
+                        track="post.original:top"
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`${linkClass} hover:underline`}
@@ -102,7 +103,7 @@ export default async function BlogPostPage({ params }: Params) {
                 </p>
           </div>
         </header>
-            <article className="mx-auto max-w-3xl space-y-8">
+            <article data-section="article" className="mx-auto max-w-3xl space-y-8">
               <ArticleBody segments={article.segments} media={post.media} name={`blog_${post.slug}`} />
               <footer className="flex flex-col gap-3 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:justify-between">
                 {post.original && (
@@ -111,6 +112,7 @@ export default async function BlogPostPage({ params }: Params) {
                     <TrackedLink
                       href={post.original.href}
                       trackLabel={`${post.original.label} (${post.slug}, footer)`}
+                      track="post.original:footer"
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`${linkClass} hover:underline`}

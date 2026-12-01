@@ -75,6 +75,16 @@ const FIRST_LOAD = [
   "components/site/doc-shell.tsx",
   "components/site/stage-shell.tsx",
   "lib/showcase-fonts.ts",
+  // MM171: the first-party SDK, the consent bar and /privacy.
+  "lib/analytics/first-party/index.ts",
+  "lib/analytics/first-party/shared.ts",
+  "components/privacy-choices-button.tsx",
+  "lib/analytics.ts",
+  "components/analytics-provider.tsx",
+  "components/consent-bar.tsx",
+  "components/footer.tsx",
+  "components/providers.tsx",
+  "app/privacy/page.tsx",
 ];
 
 describe("MM161: motion stays out of the first load", () => {

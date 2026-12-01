@@ -70,7 +70,7 @@ export default async function ExperiencePage({ params }: Params) {
           <RoleHero entry={entry} />
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
             <div className="min-w-0 space-y-12">
-              <section aria-labelledby="role-highlights" className="space-y-5">
+              <section data-section="highlights" aria-labelledby="role-highlights" className="space-y-5">
                 <h2 id="role-highlights" className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
                   {labels.highlights}
                 </h2>
@@ -89,19 +89,23 @@ export default async function ExperiencePage({ params }: Params) {
               </section>
               <ShowcaseSections sections={entry.sections} showcase={ROLE_SHOWCASE} />
               <ShowcaseTech tech={entry.tech} heading={labels.tech} />
-              {entry.links.length > 0 && <ShowcaseLinks links={entry.links} />}
+              {entry.links.length > 0 && (
+                <div data-section="links">
+                  <ShowcaseLinks links={entry.links} />
+                </div>
+              )}
             </div>
             {entry.sections.length > 1 && (
-              <nav aria-label={entry.company} className="hidden lg:block">
+              <nav aria-label={entry.company} data-section="toc" className="hidden lg:block">
                 <ol className="sticky top-28 space-y-1 border-l border-border pl-4 text-sm">
                   <li>
-                    <a href="#role-highlights" className="block py-1 text-muted-foreground hover:text-(--show-ink)">
+                    <a href="#role-highlights" data-track="toc:highlights" className="block py-1 text-muted-foreground hover:text-(--show-ink)">
                       {labels.highlights}
                     </a>
                   </li>
                   {entry.sections.map((sec) => (
                     <li key={sec.id}>
-                      <a href={`#${sec.id}`} className="block py-1 text-muted-foreground hover:text-(--show-ink)">
+                      <a href={`#${sec.id}`} data-track={`toc:${sec.id}`} className="block py-1 text-muted-foreground hover:text-(--show-ink)">
                         {sec.heading}
                       </a>
                     </li>
@@ -110,7 +114,7 @@ export default async function ExperiencePage({ params }: Params) {
               </nav>
             )}
           </div>
-          <nav aria-label={pages.portfolio.title} className="grid gap-4 sm:grid-cols-2">
+          <nav aria-label={pages.portfolio.title} data-section="neighbours" className="grid gap-4 sm:grid-cols-2">
             {prev ? <NeighbourLink entry={prev} direction="prev" /> : <span />}
             {next && <NeighbourLink entry={next} direction="next" />}
           </nav>
@@ -128,6 +132,7 @@ function NeighbourLink({ entry, direction }: { entry: Experience; direction: "pr
     <MagicCard className={cn("rounded-xl border bg-card", direction === "next" && "sm:col-start-2")} color="var(--show-accent)" wash="8%">
       <Link
         href={`/portfolio/${entry.slug}`}
+        data-track={`nav.role_${direction}:${entry.slug}`}
         className={cn(
           "group flex items-center gap-3 p-4 font-semibold outline-none focus-visible:ring-2 focus-visible:ring-(--show-accent)",
           direction === "next" && "justify-end text-right"
@@ -147,7 +152,7 @@ function NeighbourLink({ entry, direction }: { entry: Experience; direction: "pr
 /** The role's banner under its own Backlight with a Border Beam, then logo, title, dates and summary. */
 function RoleHero({ entry }: { entry: Experience }) {
   return (
-    <section aria-labelledby="role-title" className="dark wa-stage wa-stage-hero -mt-6 space-y-8 px-5 py-8 sm:px-10 sm:py-12">
+    <section data-section="hero" aria-labelledby="role-title" className="dark wa-stage wa-stage-hero -mt-6 space-y-8 px-5 py-8 sm:px-10 sm:py-12">
       <LightRays count={5} color="rgb(167 139 250 / 0.14)" speed={17} blur={44} length="75%" seed={entry.order * 7} />
       {entry.banner && (
         <div className="relative mx-auto max-w-5xl">

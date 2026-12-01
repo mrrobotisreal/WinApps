@@ -12,6 +12,7 @@ import type { BlogPost, Experience, Profile, Project } from "@/content/schema";
 import { showcases } from "@/content/showcase";
 import { site } from "@/content/site";
 import { formatYearMonth } from "@/lib/prose";
+import { slug } from "@/lib/analytics/first-party/shared";
 import { cn } from "@/lib/utils";
 import { GlowFilm } from "./home-film";
 
@@ -37,7 +38,7 @@ export function HomeBuilding({ project }: { project: Project }) {
   const showcase = showcases[project.slug];
   const shot = project.media.gallery[0];
   return (
-    <section id={project.slug} aria-labelledby="home-building" className="scroll-mt-24 space-y-6">
+    <section id={project.slug} data-section="building" aria-labelledby="home-building" className="scroll-mt-24 space-y-6">
       <HomeHeading id="home-building">{home.buildingHeading}</HomeHeading>
       <div className={cn("wa-show-mm dark wa-stage wa-stage-hero space-y-8 px-5 py-8 sm:px-8 sm:py-10")}>
         <div className="flex flex-col items-center gap-3 text-center">
@@ -60,7 +61,7 @@ export function HomeBuilding({ project }: { project: Project }) {
                 <Prose text={p} />
               </p>
             ))}
-            <Link href={`/projects/${project.slug}`} className={interactiveHoverClass(undefined, true)}>
+            <Link href={`/projects/${project.slug}`} data-track={`cta.building:${project.slug}`} className={interactiveHoverClass(undefined, true)}>
               <InteractiveHoverContent filled>{home.readCaseStudy}</InteractiveHoverContent>
             </Link>
           </div>
@@ -70,7 +71,9 @@ export function HomeBuilding({ project }: { project: Project }) {
             </div>
           )}
         </div>
-        <ShowcaseNumbers numbers={project.numbers.slice(0, 8)} />
+        <div data-section="numbers">
+          <ShowcaseNumbers numbers={project.numbers.slice(0, 8)} />
+        </div>
       </div>
     </section>
   );
@@ -95,7 +98,7 @@ export function FlagshipCard({ project }: { project: Project }) {
       <div className="flex flex-1 flex-col gap-3">
         <h3 className="text-2xl font-bold tracking-[-0.02em] text-(--show-text)">{project.displayName ?? project.name}</h3>
         <p className="flex-1 text-(--show-text)/80">{project.tagline}</p>
-        <Link href={`/projects/${project.slug}`} className={cn(interactiveHoverClass("self-start"), "dark")}>
+        <Link href={`/projects/${project.slug}`} data-track={`cta.flagship:${project.slug}`} className={cn(interactiveHoverClass("self-start"), "dark")}>
           <InteractiveHoverContent>{labels.viewProject}</InteractiveHoverContent>
         </Link>
       </div>
@@ -105,7 +108,7 @@ export function FlagshipCard({ project }: { project: Project }) {
 
 export function HomeFlagships({ projects }: { projects: Project[] }) {
   return (
-    <section aria-labelledby="home-flagships" className="space-y-6">
+    <section data-section="flagships" aria-labelledby="home-flagships" className="space-y-6">
       <HomeHeading id="home-flagships">{home.flagshipHeading}</HomeHeading>
       <ul className="grid gap-6 md:grid-cols-2">
         {projects.map((p) => (
@@ -124,7 +127,7 @@ export function HomeFlagships({ projects }: { projects: Project[] }) {
  */
 export function HomeWork({ entries }: { entries: Experience[] }) {
   return (
-    <section id="work" aria-labelledby="home-work" className="scroll-mt-24 space-y-6">
+    <section id="work" data-section="work" aria-labelledby="home-work" className="scroll-mt-24 space-y-6">
       <HomeHeading id="home-work">{home.workHeading}</HomeHeading>
       <ol className="relative space-y-3 border-l border-border pl-6 sm:pl-8">
         {entries.map((e) => (
@@ -137,7 +140,7 @@ export function HomeWork({ entries }: { entries: Experience[] }) {
               )}
             />
             <MagicCard className="rounded-xl border bg-card" color="var(--show-accent)" wash="8%" gradientSize={380}>
-              <Link href={`/portfolio/${e.slug}`} className="group flex items-start gap-4 p-4 outline-none focus-visible:ring-2 focus-visible:ring-(--show-accent) sm:p-5">
+              <Link href={`/portfolio/${e.slug}`} data-track={`card.role:${e.slug}`} className="group flex items-start gap-4 p-4 outline-none focus-visible:ring-2 focus-visible:ring-(--show-accent) sm:p-5">
                 {e.logo ? (
                   <Image src={e.logo.src} alt="" width={48} height={48} className="size-12 shrink-0 rounded-full bg-white object-contain" />
                 ) : (
@@ -169,7 +172,7 @@ export function HomeWork({ entries }: { entries: Experience[] }) {
 /** Standard and archive projects: a dense grid of quiet spotlight cards. */
 export function HomeMoreProjects({ projects, headingId = "home-more" }: { projects: Project[]; headingId?: string }) {
   return (
-    <section aria-labelledby={headingId} className="space-y-6">
+    <section data-section="more-projects" aria-labelledby={headingId} className="space-y-6">
       <HomeHeading id={headingId}>{home.moreProjectsHeading}</HomeHeading>
       <MoreProjectsGrid projects={projects} />
     </section>
@@ -205,14 +208,14 @@ export function MoreProjectsGrid({ projects }: { projects: Project[] }) {
               <MagicCard className="h-full rounded-xl border bg-card" color="var(--show-accent)" wash="8%">
                 {archive ? (
                   external ? (
-                    <TrackedLink href={external.href} trackLabel={`${p.name}: ${external.label}`} target="_blank" rel="noopener noreferrer" className={cls}>
+                    <TrackedLink href={external.href} trackLabel={`${p.name}: ${external.label}`} track={`card.project:${p.slug}`} target="_blank" rel="noopener noreferrer" className={cls}>
                       {body}
                     </TrackedLink>
                   ) : (
                     <div className={cls}>{body}</div>
                   )
                 ) : (
-                  <Link href={`/projects/${p.slug}`} className={cls}>
+                  <Link href={`/projects/${p.slug}`} data-track={`card.project:${p.slug}`} className={cls}>
                     {body}
                   </Link>
                 )}
@@ -227,7 +230,7 @@ export function MoreProjectsGrid({ projects }: { projects: Project[] }) {
 /** Writing: a ruled list, newest first as content orders it, with the publisher and month. */
 export function HomeWriting({ posts }: { posts: BlogPost[] }) {
   return (
-    <section aria-labelledby="home-writing" className="space-y-6">
+    <section data-section="writing" aria-labelledby="home-writing" className="space-y-6">
       <HomeHeading id="home-writing">{home.blogHeading}</HomeHeading>
       <ul className="divide-y divide-border border-y border-border">
         {posts.map((post) => {
@@ -239,7 +242,7 @@ export function HomeWriting({ posts }: { posts: BlogPost[] }) {
                   {post.title}
                 </TrackedNavLink>
               ) : (
-                <TrackedLink href={post.href} target="_blank" rel="noopener noreferrer" className={cls}>
+                <TrackedLink href={post.href} track={`post:${slug(post.title)}`} target="_blank" rel="noopener noreferrer" className={cls}>
                   {post.title}
                 </TrackedLink>
               )}
@@ -257,13 +260,13 @@ export function HomeWriting({ posts }: { posts: BlogPost[] }) {
 /** Skills: one Marquee row per group (Backend, Frontend, Mobile), alternating direction. */
 export function HomeSkills({ skills }: { skills: Profile["skills"] }) {
   return (
-    <section aria-labelledby="home-skills" className="space-y-6">
+    <section data-section="skills" aria-labelledby="home-skills" className="space-y-6">
       <HomeHeading id="home-skills">{home.skillsHeading}</HomeHeading>
       <div className="space-y-5">
         {skills.map((group, i) => (
           <div key={group.group} className="grid items-center gap-3 sm:grid-cols-[7rem_minmax(0,1fr)]">
             <h3 className="text-lg font-semibold">{group.group}</h3>
-            <Marquee as="ul" pauseOnHover reverse={i % 2 === 1} repeat={3} duration={`${group.items.length * 3.2}s`} gap="0.75rem" className="wa-marquee-fade">
+            <Marquee as="ul" pauseOnHover track={`marquee.skills:${group.group.toLowerCase()}`} reverse={i % 2 === 1} repeat={3} duration={`${group.items.length * 3.2}s`} gap="0.75rem" className="wa-marquee-fade">
               {group.items.map((item) => (
                 <li key={item.name} className="flex shrink-0 items-center gap-2 rounded-full border bg-card py-1.5 pr-4 pl-1.5 text-sm font-medium">
                   <span className="relative size-7 overflow-hidden rounded-full bg-white">

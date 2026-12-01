@@ -52,6 +52,8 @@ export function PromoSlot({ id, page = "home" }: { id: PromoSlotData["id"]; page
         href={href}
         target="_blank"
         rel="noopener noreferrer sponsored"
+        data-track={`promo.${slot.id}`}
+        data-track-value={slot.product}
         onClick={() => trackPromoClick(slot.id, slot.product)}
         className="relative block w-full max-w-[728px] overflow-hidden rounded-md outline-offset-4 transition-[box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-12px_rgb(255_107_74/0.55)] focus-visible:outline-2 focus-visible:outline-[#FF6B4A]"
         style={{ aspectRatio: `${creative.width} / ${creative.height}` }}

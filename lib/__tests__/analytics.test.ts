@@ -27,6 +27,15 @@ beforeEach(() => {
 });
 afterEach(() => attachClient(null));
 
+describe("MM171: lib/analytics calls map to closed ui_interaction names", () => {
+  it("names follow the data-track rules", async () => {
+    const { filmName } = await import("@/lib/analytics");
+    expect(filmName("Media Manipulator launch film")).toBe("film:media-manipulator");
+    expect(filmName("Сумрак launch film (sound on)")).toBe("film:sumrak");
+    expect(filmName("blog_introducing-sumrak: The reader")).toMatch(/^[a-z0-9_.:-]{1,64}$/);
+  });
+});
+
 describe("analytics", () => {
   it("queues events until PostHog attaches, then flushes them in order", () => {
     trackPageView("Home");

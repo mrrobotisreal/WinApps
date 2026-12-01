@@ -26,6 +26,7 @@ export function SocialDock({ links, className }: { links: Link[]; className?: st
               href={link.href}
               kind="social"
               trackLabel={link.label}
+              track={`dock:${link.label.toLowerCase()}`}
               target="_blank"
               rel="noopener noreferrer me"
               aria-label={link.label}

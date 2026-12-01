@@ -17,7 +17,7 @@ export function ShowcaseSections({ sections, showcase }: { sections: SectionData
   return (
     <div className="space-y-16">
       {sections.map((section) => (
-        <section key={section.id} id={section.id} className="scroll-mt-24 space-y-5">
+        <section key={section.id} id={section.id} data-section={section.id} className="scroll-mt-24 space-y-5">
           <h2 className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">{section.heading}</h2>
           <div className="max-w-[72ch] space-y-4">
             {section.paragraphs.map((p, i) => (
@@ -38,7 +38,11 @@ export function ShowcaseSections({ sections, showcase }: { sections: SectionData
               </ul>
             )}
           </div>
-          {showcase.flow?.section === section.id && <ShowcaseFlow label={showcase.flow.label} steps={showcase.flow.steps} />}
+          {showcase.flow?.section === section.id && (
+            <div data-section="flow">
+              <ShowcaseFlow label={showcase.flow.label} steps={showcase.flow.steps} />
+            </div>
+          )}
           {section.media &&
             (showcase.marqueeSection === section.id ? (
               <ShowcaseMarquee items={section.media} showcase={showcase} />
@@ -53,7 +57,7 @@ export function ShowcaseSections({ sections, showcase }: { sections: SectionData
               playerCopy={site.copy.labels.radioPlayer}
             />
           )}
-          {section.links && <ShowcaseLinks links={section.links} />}
+          {section.links && <ShowcaseLinks links={section.links} place={section.id} />}
         </section>
       ))}
     </div>

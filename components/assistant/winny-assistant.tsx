@@ -349,6 +349,8 @@ export function WinnyAssistant() {
   return (
     <>
       <div
+        data-section="winny"
+        data-dwell="off"
         className={cn(
           "fixed right-3 bottom-24 z-[70] w-[calc(100vw-1.5rem)] max-w-sm transition-all duration-200 sm:right-6 sm:w-[24rem]",
           isOpen
@@ -380,6 +382,8 @@ export function WinnyAssistant() {
               <button
                 type="button"
                 onClick={toggleOpen}
+                data-track="winny.close"
+                data-track-auto="off"
                 className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 aria-label="Close Winny"
               >
@@ -470,6 +474,7 @@ export function WinnyAssistant() {
                 variant="ghost"
                 size="sm"
                 onClick={clearConversation}
+                data-track="winny.clear"
                 className="gap-2"
               >
                 <Trash2 className="h-4 w-4" />
@@ -479,6 +484,8 @@ export function WinnyAssistant() {
               <Button
                 type="button"
                 onClick={() => void sendMessage()}
+                data-track="winny.send"
+                data-track-auto="off"
                 disabled={!draft.trim() || isStreaming}
                 className="gap-2 rounded-full px-4"
               >
@@ -497,6 +504,8 @@ export function WinnyAssistant() {
       <Button
         type="button"
         onClick={toggleOpen}
+        data-track="winny"
+        data-track-auto="off"
         aria-label={isOpen ? "Hide Winny assistant" : "Open Winny assistant"}
         aria-expanded={isOpen}
         className="fixed right-3 bottom-6 z-[75] h-14 rounded-full px-4 shadow-2xl sm:right-6"

@@ -133,6 +133,8 @@ export default function ParisRedirectPage() {
 
         <button
           onClick={handleImmediateRedirect}
+          data-track={`redirect:${ALBUM_SLUG}`}
+          data-track-auto="off"
           className="mt-8 inline-flex w-full justify-center rounded-lg bg-gradient-to-br from-blue-500 via-white to-red-500 border border-blue-400 px-6 py-3 text-lg font-bold text-white shadow-lg shadow-blue-900/30 transition hover:scale-[1.02] hover:shadow-red-800/40 focus:outline-none focus:ring-2 focus:ring-blue-400/60 cursor-pointer"
         >
           View Now

@@ -83,7 +83,7 @@ const asciiTitle = `
 `;
 
 function handlePDFResumeDownload() {
-  trackResumeDownload("pdf");
+  trackResumeDownload("pdf", "resume.pdf");
   const link = document.createElement("a");
   link.href = "/MitchellWintrow_Resume.pdf";
   link.setAttribute("download", "MitchellWintrow_Resume.pdf");
@@ -92,7 +92,7 @@ function handlePDFResumeDownload() {
   document.body.removeChild(link);
 }
 function handleWordResumeDownload() {
-  trackResumeDownload("docx");
+  trackResumeDownload("docx", "resume.docx");
   const link = document.createElement("a");
   link.href = "/MitchellWintrow_Resume.docx";
   link.setAttribute("download", "MitchellWintrow_Resume.docx");
@@ -140,6 +140,7 @@ export function ResumeButtons({ pdfLabel, docxLabel }: ResumeButtonsProps) {
       <Button
         variant="secondary"
         className="font-bold"
+        data-track="resume.pdf"
         onClick={handlePDFResumeDownload}
         size="sm"
       >
@@ -150,6 +151,7 @@ export function ResumeButtons({ pdfLabel, docxLabel }: ResumeButtonsProps) {
         variant="secondary"
         className="font-bold"
         size="sm"
+        data-track="resume.docx"
         onClick={handleWordResumeDownload}
       >
         <FaFileWord className="mr-2 h-4 w-4" />

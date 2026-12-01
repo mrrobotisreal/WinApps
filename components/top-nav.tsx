@@ -18,6 +18,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
 import { trackNavigation, trackResumeDownload } from "@/lib/analytics";
+import { interact } from "@/lib/analytics/first-party";
+import { navName } from "@/lib/analytics/first-party/shared";
 
 const { labels } = site.copy;
 
@@ -37,6 +39,9 @@ function ThemeToggle() {
     <AnimatedThemeToggler
       variant="triangle"
       aria-label={labels.toggleTheme}
+      data-track="nav.theme"
+      data-track-auto="off"
+      onThemeChange={(next) => interact("nav.theme", "toggle", next)}
       className="relative inline-flex size-10 items-center justify-center rounded-full text-orange-300 transition-colors hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300 dark:text-gray-100 dark:hover:bg-gray-800"
     />
   );
@@ -44,9 +49,9 @@ function ThemeToggle() {
 
 export default function TopNav() {
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-black/60">
+    <nav data-section="nav" data-dwell="off" className="sticky top-0 z-50 w-full border-b bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-black/60">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        <Link href="/" className="flex items-center space-x-2 transition-opacity hover:opacity-80">
+        <Link href="/" data-track="nav.logo" className="flex items-center space-x-2 transition-opacity hover:opacity-80">
           <Image src="/WinApps_Icon.webp" alt={site.siteName} width={56} height={56} priority />
           <span className="hidden text-xl font-semibold text-white md:block">{site.footer.copyrightHolder}</span>
         </Link>
@@ -56,7 +61,7 @@ export default function TopNav() {
             {site.nav.map((item) =>
               item.children ? (
                 <NavigationMenuItem key={item.label}>
-                  <NavigationMenuTrigger className="bg-transparent font-semibold text-white hover:bg-white/10 focus:bg-white/10">
+                  <NavigationMenuTrigger data-track={`nav.menu:${item.label.toLowerCase()}`} data-track-action="open" className="bg-transparent font-semibold text-white hover:bg-white/10 focus:bg-white/10">
                     {item.label}
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
@@ -64,7 +69,7 @@ export default function TopNav() {
                       {item.children.map((child) => (
                         <li key={child.href + child.label}>
                           <NavigationMenuLink asChild>
-                            <Link href={child.href} className={itemClass} onClick={() => trackNavigation(child.href, "top_nav")}>
+                            <Link href={child.href} data-track={navName(child.href, "top_nav")} className={itemClass} onClick={() => trackNavigation(child.href, "top_nav")}>
                               {child.label}
                             </Link>
                           </NavigationMenuLink>
@@ -76,7 +81,7 @@ export default function TopNav() {
               ) : (
                 <NavigationMenuItem key={item.label}>
                   <NavigationMenuLink asChild>
-                    <Link href={item.href} className={topLinkClass} onClick={() => trackNavigation(item.href, "top_nav")}>
+                    <Link href={item.href} data-track={navName(item.href, "top_nav")} className={topLinkClass} onClick={() => trackNavigation(item.href, "top_nav")}>
                       {item.label}
                     </Link>
                   </NavigationMenuLink>
@@ -91,14 +96,15 @@ export default function TopNav() {
             href={profile.resume.pdf}
             className={`${topLinkClass} hidden md:inline-block`}
             download
-            onClick={() => trackResumeDownload("pdf")}
+            data-track="nav.resume"
+            onClick={() => trackResumeDownload("pdf", "nav.resume")}
           >
             {labels.resume}
           </a>
           <ThemeToggle />
           <Sheet>
             <SheetTrigger className="md:hidden" asChild>
-              <Button variant="ghost" size="icon" aria-label={labels.openMenu}>
+              <Button variant="ghost" size="icon" aria-label={labels.openMenu} data-track="nav.mobile_menu" data-track-action="open">
                 <MenuIcon className="h-8 w-8 text-orange-300 dark:text-gray-100" />
               </Button>
             </SheetTrigger>
@@ -112,14 +118,14 @@ export default function TopNav() {
                     .filter((item) => item.children)
                     .map((item) => (
                       <AccordionItem key={item.label} value={item.label}>
-                        <AccordionTrigger className="pl-2 text-lg font-bold">
+                        <AccordionTrigger data-track={`nav.mobile_menu:${item.label.toLowerCase()}`} data-track-action="toggle" className="pl-2 text-lg font-bold">
                           <span className={gradientLabel}>{item.label}</span>
                         </AccordionTrigger>
                         <AccordionContent>
                           <ul className="flex flex-col gap-1">
                             {item.children!.map((child) => (
                               <li key={child.href + child.label}>
-                                <Link href={child.href} className={itemClass} onClick={() => trackNavigation(child.href, "top_nav")}>
+                                <Link href={child.href} data-track={navName(child.href, "mobile_nav")} className={itemClass} onClick={() => trackNavigation(child.href, "mobile_nav")}>
                                   {child.label}
                                 </Link>
                               </li>
@@ -135,6 +141,7 @@ export default function TopNav() {
                     <Link
                       key={item.label}
                       href={item.href}
+                      data-track={navName(item.href, "mobile_nav")}
                       className={`${itemClass} text-lg font-bold`}
                       onClick={() => trackNavigation(item.href, "mobile_nav")}
                     >
@@ -145,7 +152,8 @@ export default function TopNav() {
                   href={profile.resume.pdf}
                   className={`${itemClass} text-lg font-bold`}
                   download
-                  onClick={() => trackResumeDownload("pdf")}
+                  data-track="nav.mobile_resume"
+                  onClick={() => trackResumeDownload("pdf", "nav.mobile_resume")}
                 >
                   <span className={gradientLabel}>{labels.resume}</span>
                 </a>

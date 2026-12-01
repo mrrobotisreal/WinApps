@@ -30,6 +30,8 @@ export function EmbedOnClick({ embed }: { embed: Embed }) {
         <button
           type="button"
           onClick={() => setActive(true)}
+          data-track="embed.play"
+          data-track-action="play"
           className="group absolute inset-0 h-full w-full"
           aria-label={embed.buttonLabel}
         >

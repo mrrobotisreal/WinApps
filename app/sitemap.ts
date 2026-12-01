@@ -11,6 +11,7 @@ const staticRoutes = [
   "/blog",
   "/contact",
   "/portfolio",
+  "/privacy",
   "/projects",
   "/projects/voizy/documentation",
   "/projects/voizy/privacy-policy",

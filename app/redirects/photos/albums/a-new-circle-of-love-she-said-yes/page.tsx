@@ -150,6 +150,8 @@ export default function ANewCircleOfLoveRedirectPage() {
 
         <button
           onClick={handleImmediateRedirect}
+          data-track={`redirect:${ALBUM_SLUG}`}
+          data-track-auto="off"
           className="mt-8 inline-flex w-full justify-center rounded-lg bg-gradient-to-br from-pink-400 to-rose-700 border border-white px-6 py-3 text-lg font-bold text-white shadow-lg shadow-rose-900/30 transition hover:scale-[1.02] hover:shadow-rose-800/40 focus:outline-none focus:ring-2 focus:ring-white/70 cursor-pointer"
         >
           View Now

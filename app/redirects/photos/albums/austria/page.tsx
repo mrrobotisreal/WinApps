@@ -133,6 +133,8 @@ export default function AustriaRedirectPage() {
 
         <button
           onClick={handleImmediateRedirect}
+          data-track={`redirect:${ALBUM_SLUG}`}
+          data-track-auto="off"
           className="mt-8 inline-flex w-full justify-center rounded-lg bg-[linear-gradient(135deg,_#dc2626_0%,_#dc2626_35%,_#fca5a5_45%,_#ffffff_55%,_#fca5a5_65%,_#ef4444_75%,_#ef4444_100%)] border border-red-400 px-6 py-3 text-lg font-bold text-red-700 shadow-lg shadow-red-900/30 transition hover:scale-[1.02] hover:shadow-red-800/40 focus:outline-none focus:ring-2 focus:ring-red-400/60 cursor-pointer"
         >
           View Now

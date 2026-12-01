@@ -58,7 +58,7 @@ export default function ProjectsPage() {
         <ScrollProgress />
         <div className="container mx-auto space-y-16 px-4 py-8">
           <PageHeader crumbs={[{ label: pages.projects.title }]} />
-          <section aria-labelledby="projects-title" className="dark wa-stage wa-stage-hero -mt-8 px-5 py-12 text-center sm:px-10 sm:py-16">
+          <section data-section="hero" aria-labelledby="projects-title" className="dark wa-stage wa-stage-hero -mt-8 px-5 py-12 text-center sm:px-10 sm:py-16">
             <LightRays count={6} color="rgb(251 146 60 / 0.14)" speed={16} blur={44} length="80%" seed={14} />
             <h1 id="projects-title" className="text-4xl font-bold tracking-[-0.025em] text-(--show-text) sm:text-6xl">
               {pages.projects.title}
@@ -74,7 +74,7 @@ export default function ProjectsPage() {
             </Marquee>
           </section>
 
-          <section aria-labelledby="projects-building" className="space-y-6">
+          <section data-section="building" aria-labelledby="projects-building" className="space-y-6">
             <HomeHeading id="projects-building">{home.buildingHeading}</HomeHeading>
             <div className="wa-show-mm dark wa-stage wa-stage-hero grid items-center gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
               <div className="space-y-4 text-center lg:text-left">
@@ -84,7 +84,7 @@ export default function ProjectsPage() {
                 <div className="flex min-h-[30px] justify-center lg:justify-start">
                   <MmJobsCounter />
                 </div>
-                <Link href={`/projects/${hero.slug}`} className={interactiveHoverClass(undefined, true)}>
+                <Link href={`/projects/${hero.slug}`} data-track={`cta.building:${hero.slug}`} className={interactiveHoverClass(undefined, true)}>
                   <InteractiveHoverContent filled>{labels.viewProject}</InteractiveHoverContent>
                 </Link>
               </div>
@@ -94,7 +94,7 @@ export default function ProjectsPage() {
             </div>
           </section>
 
-          <section aria-labelledby="projects-flagships" className="space-y-6">
+          <section data-section="flagships" aria-labelledby="projects-flagships" className="space-y-6">
             <HomeHeading id="projects-flagships">{home.flagshipHeading}</HomeHeading>
             <ul className="grid gap-6 md:grid-cols-2">
               {flagships.map((p) => (
@@ -105,7 +105,7 @@ export default function ProjectsPage() {
             </ul>
           </section>
 
-          <section aria-labelledby="projects-more" className="space-y-6">
+          <section data-section="more-projects" aria-labelledby="projects-more" className="space-y-6">
             <HomeHeading id="projects-more">{home.moreProjectsHeading}</HomeHeading>
             <MoreProjectsGrid projects={more} />
           </section>
