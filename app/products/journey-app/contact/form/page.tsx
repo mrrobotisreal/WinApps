@@ -2,6 +2,7 @@
 "use client";
 
 import Layout from "@/components/layout";
+import { DocShell } from "@/components/site/doc-shell";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -886,6 +887,7 @@ export default function ContactFormPage() {
 
   return (
     <Layout>
+      <DocShell>
       <div className="container mx-auto px-4 py-8">
         {/* Breadcrumbs */}
         <nav className="flex mb-8" aria-label="Breadcrumb">
@@ -1455,6 +1457,7 @@ export default function ContactFormPage() {
           </Card>
         </div>
       </div>
+    </DocShell>
     </Layout>
   );
 }

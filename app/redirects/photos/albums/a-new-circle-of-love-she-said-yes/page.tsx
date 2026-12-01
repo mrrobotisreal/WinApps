@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Loader } from "lucide-react";
 import Image from "next/image";
+import { StageShell } from "@/components/site/stage-shell";
 import { trackRedirects } from "@/lib/analytics";
 
 const REDIRECT_URL = "https://photos.app.goo.gl/AgsnBxncc1BPLdUA7";
@@ -63,7 +64,8 @@ export default function ANewCircleOfLoveRedirectPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center px-4 py-10">
+    <StageShell>
+      <div className="flex items-center justify-center">
       <div className="text-center w-full max-w-md">
         {/* Album Icon */}
         <div className="mb-8">
@@ -153,6 +155,7 @@ export default function ANewCircleOfLoveRedirectPage() {
           View Now
         </button>
       </div>
-    </div>
+      </div>
+    </StageShell>
   );
 }

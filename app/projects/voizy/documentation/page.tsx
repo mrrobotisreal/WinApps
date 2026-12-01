@@ -1,6 +1,7 @@
 "use client";
 
 import Layout from "@/components/layout";
+import { DocShell } from "@/components/site/doc-shell";
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,6 +9,7 @@ import Image from "next/image";
 export default function VoizyDocumentationPage() {
   return (
     <Layout>
+      <DocShell>
       <div className="container mx-auto px-4 py-8">
         {/* Breadcrumbs */}
         <nav className="flex mb-8" aria-label="Breadcrumb">
@@ -102,6 +104,7 @@ export default function VoizyDocumentationPage() {
           </Card>
         </div>
       </div>
+    </DocShell>
     </Layout>
   );
 }
