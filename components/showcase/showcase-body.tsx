@@ -7,7 +7,7 @@ import { site } from "@/content/site";
 import { sumrakWordmark } from "@/lib/showcase-fonts";
 import { cn } from "@/lib/utils";
 import { ShowcaseHero } from "./showcase-hero";
-import { ShowcaseShot } from "./showcase-media";
+import { ShowcaseMarquee, ShowcaseShot, ShowcaseStrip } from "./showcase-media";
 import { ShowcaseNumbers } from "./showcase-numbers";
 import { ShowcaseSections } from "./showcase-sections";
 import { ShowcaseTech } from "./showcase-tech";
@@ -36,6 +36,9 @@ export function ShowcaseBody({
 }) {
   const sumrak = showcase.brand === "sumrak";
   const { hero } = project.media;
+  // Section media renders in place; the gallery shows only what no section shows.
+  const inSections = new Set(project.sections.flatMap((sec) => sec.media ?? []).map((m) => m.src));
+  const gallery = project.media.gallery.filter((m) => !inSections.has(m.src) && m.src !== hero?.src);
   return (
     <div className={cn("wa-motion-always", sumrak ? `wa-show-sumrak ${sumrakWordmark.variable}` : `wa-show-${showcase.brand}`)}>
       <ScrollProgress />
@@ -65,6 +68,14 @@ export function ShowcaseBody({
         <ShowcaseNumbers numbers={project.numbers} />
         {project.embed && <EmbedOnClick embed={project.embed} />}
         <ShowcaseSections sections={project.sections} showcase={showcase} />
+        {gallery.length > 0 && (
+          <section aria-labelledby="showcase-gallery" className="space-y-5">
+            <h2 id="showcase-gallery" className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+              {labels.gallery}
+            </h2>
+            {gallery.length > 4 ? <ShowcaseMarquee items={gallery} showcase={showcase} /> : <ShowcaseStrip items={gallery} showcase={showcase} />}
+          </section>
+        )}
         <ShowcaseTech tech={project.tech} heading={labels.tech} />
         {project.links.length > 0 && <ShowcaseLinks links={project.links} />}
       </div>

@@ -69,7 +69,7 @@ export default function ProjectsPage() {
                 </Link>
               </div>
               {hero.media.film && mm && (
-                <GlowFilm film={hero.media.film} name={hero.name} glow={mm.filmGlow} beamFrom="var(--show-accent-2)" beamTo="var(--show-accent)" duration={9} />
+                <GlowFilm film={hero.media.film} name={hero.name} glow={mm.filmGlow ?? ""} beamFrom="var(--show-accent-2)" beamTo="var(--show-accent)" duration={9} />
               )}
             </div>
           </section>

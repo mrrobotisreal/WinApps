@@ -6,7 +6,7 @@
  */
 import { R2 } from "./cdn";
 
-export type ShowcaseBrand = "sumrak" | "mm" | "creatv";
+export type ShowcaseBrand = "sumrak" | "mm" | "creatv" | "winapps";
 
 export interface FlowStep {
   label: string;
@@ -19,9 +19,9 @@ export interface Showcase {
   /** The product icon in the hero (a local copy, 2x its displayed size); none for CreaTV (no local logo). */
   icon?: { src: string; size: number };
   /** A tiny copy of the launch film's poster: the Backlight glow behind the film. */
-  filmGlow: string;
-  /** The hero's rotating line: `lead` then one rotating phrase, `tail` after it. */
-  rotate: { lead: string; words: string[]; tail?: string; srText: string };
+  filmGlow?: string;
+  /** The hero's rotating line: `lead` then one rotating phrase, `tail` after it (only from the page's own words). */
+  rotate?: { lead: string; words: string[]; tail?: string; srText: string };
   /** The section whose screenshots run as a marquee instead of a scroll strip. */
   marqueeSection?: string;
   /** A beamed flow diagram after a section's paragraphs. */
@@ -126,3 +126,20 @@ export const showcases: Record<string, Showcase> = {
     zoomSrc: () => null,
   },
 };
+
+/**
+ * Every other project page (Finance Flow, MP3 Drive Player, JourneyApp, Voizy): the showcase
+ * layout in WinApps' own palette, its logo as the icon, phone frames for its screenshots with
+ * a Lens over each (the captures are their own zoom source), and no rotating line or flow
+ * diagram (their pages have no sequence or list to draw one from).
+ */
+export function showcaseFor(project: { slug: string; media: { logo?: { src: string } } }): Showcase {
+  return (
+    showcases[project.slug] ?? {
+      brand: "winapps",
+      icon: project.media.logo ? { src: project.media.logo.src, size: 72 } : undefined,
+      frame: "phone",
+      zoomSrc: (src) => src,
+    }
+  );
+}
