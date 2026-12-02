@@ -229,6 +229,16 @@ describe("media manipulator case study", () => {
     for (const t of ["Zod", "WebCodecs", "mediabunny", "anime.js"]) expect(mm.tech).toContain(t);
   });
 
+  it("describes reviews and private tool feedback without claiming any reviews exist (MM154)", () => {
+    const text = mm.sections.find((s) => s.id === "accounts")!.paragraphs.join(" ");
+    expect(text).toMatch(/at most three times per account, ever/);
+    expect(text).toMatch(/approved by hand/);
+    expect(text).toMatch(/renders nothing until eight approved reviews are featured/);
+    expect(text).toMatch(/private thumbs up or down/);
+    // No rating figure or review count until real reviews exist.
+    expect(JSON.stringify(mm)).not.toMatch(/\d(\.\d)?\s?(★|stars? average|out of 5)|\d+ reviews\b/);
+  });
+
   it("says the Android app has Aperture, ported to Skia (MA52)", () => {
     const android = mm.sections.find((s) => s.id === "android")!;
     expect(android.paragraphs.join(" ")).toMatch(/Aperture photo editor runs on the phone with the same document and shaders ported to Skia/);
