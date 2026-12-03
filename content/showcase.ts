@@ -101,6 +101,27 @@ export const showcases: Record<string, Showcase> = {
     zoomSrc: (src) => (src.startsWith("/media-manipulator/") ? src : null),
     url: (src) => MM_URLS[src.split("/").pop()?.replace(/\.webp$/, "") ?? ""] ?? "media-manipulator.com",
   },
+  // AA47: MM Admin wears Media Manipulator's brand; its promo shares the launch film's end card, so
+  // it shares that poster's glow. The flow is the monitor section's own alarm path.
+  "mm-admin": {
+    brand: "mm",
+    icon: { src: "/media-manipulator/mm-icon-192.webp", size: 72 },
+    filmGlow: "/media-manipulator/launch-glow.webp",
+    flow: {
+      section: "monitor",
+      label: "The path of an alarm, from a failing check to the phone",
+      steps: [
+        { label: "Read", detail: "Postgres, Prometheus, systemd", icon: "cpu" },
+        { label: "Evaluate", detail: "70 rules every minute", icon: "queue" },
+        { label: "Group", detail: "one incident, causes explain effects", icon: "layers" },
+        { label: "Push", detail: "the Critical alarm channel", icon: "upload" },
+        { label: "Ring", detail: "through Do Not Disturb", icon: "phone" },
+        { label: "Acknowledge", detail: "from the notification", icon: "eye" },
+      ],
+    },
+    frame: "phone",
+    zoomSrc: () => null,
+  },
   creatv: {
     brand: "creatv",
     filmGlow: "/creatv/promo-glow.webp",

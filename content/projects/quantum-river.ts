@@ -28,5 +28,5 @@ export const quantumRiver = Project.parse({
     title: "Quantum River — custom QR-code generator",
     description: "A React web app for custom QR codes for links, contacts, Wi-Fi and SMS. Built by Mitch Wintrow.",
   },
-  order: 8,
+  order: 9,
 });

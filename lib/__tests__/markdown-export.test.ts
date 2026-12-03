@@ -36,7 +36,8 @@ describe("markdown export", () => {
   it("keeps the llms.txt index small and linked", () => {
     const idx = siteIndexMarkdown();
     expect(idx.startsWith("# Mitch Wintrow")).toBe(true);
-    expect(new TextEncoder().encode(idx).length).toBeLessThanOrEqual(6 * 1024);
+    // 6.5 KB since AA47 added the MM Admin page (one index line, ~160 bytes); was 6 KB.
+    expect(new TextEncoder().encode(idx).length).toBeLessThanOrEqual(6.5 * 1024);
     for (const p of projects.filter((p) => p.tier !== "archive")) expect(idx).toContain(`/projects/${p.slug}.md`);
     for (const e of experience) expect(idx).toContain(`/portfolio/${e.slug}.md`);
   });

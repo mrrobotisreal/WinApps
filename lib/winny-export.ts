@@ -22,6 +22,7 @@ const ALIASES: Record<string, string[]> = {
   sumrak: ["Sumrak", "Сумрак", "Russian learning", "language learning", "ТРКИ", "TORFL", "FSRS", "creepypasta", "Alina", "ElevenLabs", "voice clone", "Mr. Wintrow", "Obsidian"],
   "media-manipulator": ["Darkroom", "Content Studio", "video editor", "media converter", "AI restoration", "document scan"],
   creatv: ["CreaTV Studio", "creator platform", "video platform", "streaming", "creatv.io"],
+  "mm-admin": ["MM Admin", "Media Manipulator admin", "admin app", "monitoring", "alerts", "alarm", "watchdog", "analytics panel", "recaps"],
   "people-inc": ["People app", "prebid", "prebidding", "Nimbus", "Liftoff", "Vungle", "GAM", "GMA", "ad revenue", "mute bug", "ads configuration", "feature flags", "app-ads", "ads-lite", "AI Cost Explorer", "setup scripts"],
   mirror: ["AI interviews", "trymirror", "frontend", "LinkedIn OAuth", "GetStream"],
   "double-raven-2025": ["ODIN", "OSINT", "detectives", "missing persons", "Neo4j", "sole engineer", "part-time"],
@@ -101,6 +102,7 @@ const projectNotes = (p: Project) => [
   `Status: ${p.status}; ${p.role}; ${formatDateRange(p.start, p.end, present)}.`,
   p.slug === "sumrak" ? "Сумрак is private today: there is no public repo or download yet. A Google Play release is coming, with the App Store after that; there is no release date." : "",
   p.slug === "creatv" ? "CreaTV is on hold (paused) while Mitch focuses on Media Manipulator. Never describe it as his current focus." : "",
+  p.slug === "mm-admin" ? "MM Admin is a private, single-user tool for Mitch: there is no download, store listing or public repo. Never share monitoring thresholds or server details." : "",
   "Never state dollar figures or revenue numbers.",
 ].filter(Boolean);
 

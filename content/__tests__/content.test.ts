@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { R2 } from "@/content/cdn";
 import { blog, internalPosts } from "@/content/blog";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
@@ -178,7 +179,7 @@ describe("media manipulator case study", () => {
   const mm = projects.find((p) => p.slug === "media-manipulator")!;
 
   it("has the approved sections in order", () => {
-    expect(mm.sections.map((s) => s.id)).toEqual(["overview", "darkroom", "motion", "aperture", "viewers", "metadata", "tools", "ai", "voices", "medi", "backend", "accounts", "android", "frontend"]);
+    expect(mm.sections.map((s) => s.id)).toEqual(["overview", "darkroom", "motion", "aperture", "viewers", "metadata", "tools", "ai", "voices", "medi", "backend", "admin-app", "accounts", "android", "frontend"]);
   });
 
   it("never mentions the private partner portal or the old Pro name", () => {
@@ -283,6 +284,32 @@ describe("media manipulator case study", () => {
       "https://www.media-manipulator.com",
       "https://www.media-manipulator.com/tools/content-studio",
     ]);
+  });
+});
+
+describe("mm admin case study (AA47)", () => {
+  const admin = projects.find((p) => p.slug === "mm-admin")!;
+  const mm = projects.find((p) => p.slug === "media-manipulator")!;
+
+  it("has the approved sections in order and plays Mitch's promo from the new-brand R2 folder", () => {
+    expect(admin.sections.map((s) => s.id)).toEqual(["overview", "phone", "monitor", "events", "watchdog", "web-panel", "analytics", "stack"]);
+    expect(admin.media.film?.src).toBe(`${R2}/media-manipulator/MM_Admin_150.mp4`);
+    expect(admin.media.film?.poster).toMatch(/^\/media-manipulator\/.+\.webp$/);
+    expect(media(admin).filter((m) => m.src.includes(".r2.dev") && !m.src.endsWith("/media-manipulator/MM_Admin_150.mp4"))).toEqual([]);
+  });
+
+  it("states the code-counted numbers (monitor rules, channels) and says the same on the MM page", () => {
+    const n = Object.fromEntries(admin.numbers.map((x) => [x.label, x.value]));
+    expect(n["Monitor rules"]).toBe("70");
+    expect(n["Alert channels"]).toBe("6");
+    expect(mm.sections.find((s) => s.id === "admin-app")?.paragraphs.join(" ")).toContain("70 rules");
+    expect(mm.sections.find((s) => s.id === "admin-app")?.links?.map((l) => l.href)).toEqual(["/projects/mm-admin"]);
+  });
+
+  it("never claims the watchdog Worker is deployed and leaks nothing private", () => {
+    expect(admin.sections.find((s) => s.id === "watchdog")?.paragraphs.join(" ")).toMatch(/next to be deployed/);
+    const text = strings(admin).map(([, s]) => s).join("\n");
+    expect(text).not.toMatch(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|tailscale|ssh |@gmail|mwintrow|threshold of/i);
   });
 });
 

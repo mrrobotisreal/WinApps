@@ -74,8 +74,9 @@ describe("showcase content", () => {
     expect(zoomSrc(`${R2}/sumrak/Reading_540.mp4`)).toBeNull();
   });
 
-  it("lays out Сумрак, Media Manipulator and CreaTV as showcases, nothing else", () => {
-    expect(Object.keys(showcases).sort()).toEqual(["creatv", "media-manipulator", "sumrak"]);
+  it("lays out Сумрак, Media Manipulator, CreaTV and MM Admin (in MM's brand) as showcases, nothing else", () => {
+    expect(Object.keys(showcases).sort()).toEqual(["creatv", "media-manipulator", "mm-admin", "sumrak"]);
+    expect(showcases["mm-admin"].brand).toBe("mm");
   });
 
   it("gives every other project page the WinApps-palette showcase, its screenshots under a Lens", async () => {
