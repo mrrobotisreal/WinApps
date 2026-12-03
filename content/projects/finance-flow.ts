@@ -56,5 +56,5 @@ export const financeFlow = Project.parse({
     description:
       "A web app for budgeting, investment tracking and AI insights into spending and saving, built end to end by Mitch Wintrow with Node.js, Supabase and React.",
   },
-  order: 4,
+  order: 5,
 });

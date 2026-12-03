@@ -145,5 +145,5 @@ export const journeyApp = Project.parse({
     description:
       "Swift and SwiftUI journaling app with markdown, photos, locations, tags and search, on a Go and MongoDB backend. Built end to end by Mitch Wintrow.",
   },
-  order: 6,
+  order: 7,
 });

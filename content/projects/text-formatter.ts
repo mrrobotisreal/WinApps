@@ -30,5 +30,5 @@ export const textFormatter = Project.parse({
     description:
       "Format text once and paste it into LinkedIn, X or Facebook with bold, italics and lists intact. Built by Mitch Wintrow.",
   },
-  order: 9,
+  order: 10,
 });

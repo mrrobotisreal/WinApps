@@ -117,5 +117,5 @@ export const voizy = Project.parse({
     description:
       "Ad-free Android social app in Kotlin and Jetpack Compose, with a Java server and a Python recommendation service. Built by Mitch Wintrow.",
   },
-  order: 7,
+  order: 8,
 });

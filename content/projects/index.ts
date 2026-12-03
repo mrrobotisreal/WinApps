@@ -4,6 +4,7 @@ import { creatv } from "./creatv";
 import { financeFlow } from "./finance-flow";
 import { journeyApp } from "./journey-app";
 import { mediaManipulator } from "./media-manipulator";
+import { mmAdmin } from "./mm-admin";
 import { mp3DrivePlayer } from "./mp3-drive-player";
 import { quantumRiver } from "./quantum-river";
 import { sumrak } from "./sumrak";
@@ -15,6 +16,7 @@ export const projects: Project[] = [
   mediaManipulator,
   sumrak,
   creatv,
+  mmAdmin,
   financeFlow,
   mp3DrivePlayer,
   journeyApp,

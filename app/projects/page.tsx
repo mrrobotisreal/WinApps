@@ -25,6 +25,7 @@ const AVATARS: Record<string, string> = {
   "media-manipulator": "/media-manipulator/mm-icon-192.webp",
   sumrak: "/sumrak/icon-256.webp",
   creatv: "/projects/avatars/creatv.webp",
+  "mm-admin": "/media-manipulator/mm-icon-192.webp",
   "finance-flow": "/projects/avatars/finance-flow.webp",
   "mp3-drive-player": "/projects/avatars/mp3-drive-player.webp",
   "journey-app": "/projects/avatars/journey-app.webp",

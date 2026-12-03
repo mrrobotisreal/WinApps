@@ -33,5 +33,5 @@ export const aspireToExpand = Project.parse({
     description:
       "Flutter, Electron and Go platform with live video classes, chat and checkout for an English teacher and her students. Built by Mitch Wintrow.",
   },
-  order: 10,
+  order: 11,
 });

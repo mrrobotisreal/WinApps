@@ -184,6 +184,15 @@ export const mediaManipulator = Project.parse({
         "A Go API (Gin, pgx, Redis) with roughly 180 routes, Postgres with versioned migrations, presigned S3 uploads for large video, a job manager with polling and server-sent events, tiered quotas with per-route rate limits (a job the server refuses or that fails gives its daily unit back), Stripe billing for the Premium tier, user-selectable data retention with export and delete, transactional email through Resend, a public status page fed by a health endpoint, Prometheus metrics, and FFmpeg, ImageMagick, ExifTool, Poppler and friends behind it. It runs as a systemd service on a headless Ubuntu workstation behind nginx and Cloudflare, with 900+ Go tests.",
       ],
     },
+    // AA47: MM Admin and the monitor have their own page (content/projects/mm-admin.ts).
+    {
+      id: "admin-app",
+      heading: "MM Admin: monitoring in my pocket",
+      paragraphs: [
+        "Behind the site sits MM Admin, a private Android app that carries every section of the analytics admin panel, and a monitor inside the analytics service that evaluates 70 rules every minute. A Critical incident rings the phone through Do Not Disturb until it is acknowledged; sign-ups and new subscribers arrive through a transactional outbox from the API, and daily, evening, weekly and monthly recaps sum it all up. A Cloudflare Worker outside the server is built to raise the alarm when the server itself is gone.",
+      ],
+      links: [{ label: "Read the MM Admin case study", href: "/projects/mm-admin" }],
+    },
     {
       id: "accounts",
       heading: "Accounts, Premium and Pro",
@@ -283,6 +292,10 @@ export const mediaManipulator = Project.parse({
     "Vercel",
     "nginx",
     "Cloudflare",
+    "Cloudflare Workers",
+    "Prometheus",
+    "TanStack Query",
+    "Zustand",
   ],
   links: [
     { label: "Visit media-manipulator.com", href: "https://www.media-manipulator.com", external: true },
