@@ -110,7 +110,7 @@ export function HomeFlagships({ projects }: { projects: Project[] }) {
   return (
     <section data-section="flagships" aria-labelledby="home-flagships" className="space-y-6">
       <HomeHeading id="home-flagships">{home.flagshipHeading}</HomeHeading>
-      <ul className="grid gap-6 md:grid-cols-2">
+      <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((p) => (
           <li key={p.slug}>
             <FlagshipCard project={p} />

@@ -78,11 +78,13 @@ describe("projects", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it("use the hero tier exactly once and flagship exactly twice", () => {
-    // Media Manipulator leads the site (Mitch, 2026-10-26); Сумрак stays on the home page as a flagship.
+  it("use the hero tier exactly once and flagship exactly three times", () => {
+    // Media Manipulator leads the site (Mitch, 2026-10-26); Сумрак stays on the home page as a flagship;
+    // MM Admin joins the flagships (Mitch, 2026-12-03).
     expect(projects.filter((p) => p.tier === "hero").map((p) => p.slug)).toEqual(["media-manipulator"]);
     expect(projects.filter((p) => p.tier === "flagship").map((p) => p.slug)).toEqual([
       "sumrak",
+      "mm-admin",
       "creatv",
     ]);
   });

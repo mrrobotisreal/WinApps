@@ -1,38 +1,38 @@
 import { R2 } from "../cdn";
 import { Project } from "../schema";
 
-// AA47 (media_manipulator docs/admin-app): MM Admin and the monitor, Media Manipulator's private
-// admin app. Every fact below is read from the code at session time (2026-12-03); the numbers
+// AA47 (media_manipulator docs/admin-app): MM Admin, Media Manipulator's admin system — the web
+// dashboards (primary), the Android app and the monitor. A flagship (Mitch, 2026-12-03). Every fact below is read from the code at session time (2026-12-03); the numbers
 // carry their sources. Nothing private: no hosts beyond the public domains, no thresholds.
 export const mmAdmin = Project.parse({
   slug: "mm-admin",
   name: "MM Admin",
-  tier: "standard",
+  tier: "flagship",
   status: "active",
   role: "Creator, sole engineer",
   start: "2026-11",
   end: null,
-  tagline: "Media Manipulator's admin panel on my phone, and a monitor that rings when it breaks.",
+  tagline: "Media Manipulator's command center: web dashboards, an Android app and a monitor that rings when it breaks.",
   summary: [
-    "MM Admin is a private Android app, built for one user, that carries every section of Media Manipulator's analytics admin panel in a pocket, and the receiving end of a monitor that watches the whole product. Seventy rules run every minute against the database, the metrics and the server itself; when one finds something Critical, the phone rings through Do Not Disturb and keeps ringing until I acknowledge it.",
-    "It is sideloaded, not on any store. The same analytics service now also measures this portfolio, so one switch in the app moves every chart between Media Manipulator and WinApps.",
+    "MM Admin is how I run Media Manipulator: one system with three parts. The web admin panel is the primary workspace, with every dashboard, from live traffic, tools and revenue to funnels, heatmaps, Web Vitals, reviews, feedback and AI insights. The Android app carries those same dashboards in my pocket and is where the alerts land. And a monitor inside the analytics service watches the whole product: seventy rules run every minute against the database, the metrics and the server itself, and when one finds something Critical the phone rings through Do Not Disturb and keeps ringing until I acknowledge it.",
+    "It is private and built for one user; the app is sideloaded, not on any store. The same analytics service now also measures this portfolio, so one switch, on the web or on the phone, moves every chart between Media Manipulator and WinApps.",
   ],
   sections: [
     {
       id: "overview",
       heading: "What it is",
       paragraphs: [
-        "Media Manipulator already had a first-party analytics service and a web admin panel. What it did not have was a way to know, at two in the morning, that the API had stopped answering or that a payment webhook was failing. MM Admin is that: a phone app with the whole panel on it, and a monitor inside the analytics service that decides what deserves a notification and how loudly.",
+        "MM Admin started as the web admin panel over Media Manipulator's first-party analytics: the place I read traffic, tools, revenue and quality every day. What it could not do was tell me, at two in the morning or when I am out, that the API had stopped answering or that a payment webhook was failing. So it grew into one system: the web dashboards as the primary workspace, an Android app that mirrors every one of them and receives the alerts, and a monitor inside the analytics service that decides what deserves a notification and how loudly. The panel and the app read the same API, so a number is the same wherever I look at it.",
         "The film above was recorded in the panel's and the app's demo modes, so every number in it is sample data. It runs through the web panel first and then the same screens on the phone.",
       ],
     },
     {
       id: "phone",
-      heading: "The whole panel on a phone",
+      heading: "The same dashboards on the go",
       paragraphs: [
-        "Five tabs: Today, Alerts, Live, Dashboards and More. Dashboards holds 24 sections, matching the web panel: Overview, Pages, Explore, Tools, Acquisition, Campaigns, Revenue, Darkroom, Motion, Aperture, Medi, Voices, Geography, Errors, Web Vitals, Consent, Reviews, Feedback, Funnels, Paths, Cohorts, Events, Insights and System, with drill-downs into single sessions and visitors. A property switcher moves the app between Media Manipulator and this site; the sections that only exist for Media Manipulator hide themselves instead of asking for data that is not there. Pages lists every page with views, read-through, active time and scroll, and each page opens to its section dwell, its Core Web Vitals and its click hot spots. Reviews is the moderation queue, every approve or reject confirmed first; Feedback is the private thumbs-up and thumbs-down inbox per tool.",
+        "The Android app exists so nothing waits until I am back at a desk: every dashboard the web panel has, on the phone, plus the alerts. Five tabs: Today, Alerts, Live, Dashboards and More. Dashboards holds 24 sections, the same as the web panel: Overview, Pages, Explore, Tools, Acquisition, Campaigns, Revenue, Darkroom, Motion, Aperture, Medi, Voices, Geography, Errors, Web Vitals, Consent, Reviews, Feedback, Funnels, Paths, Cohorts, Events, Insights and System, with drill-downs into single sessions and visitors. A property switcher moves the app between Media Manipulator and this site; the sections that only exist for Media Manipulator hide themselves instead of asking for data that is not there. Pages lists every page with views, read-through, active time and scroll, and each page opens to its section dwell, its Core Web Vitals and its click hot spots. Reviews is the moderation queue, every approve or reject confirmed first; Feedback is the private thumbs-up and thumbs-down inbox per tool.",
         "Live refreshes every 15 seconds. Two home-screen widgets show today's visitors, jobs, sign-ups, revenue and open incidents with a 24-hour sparkline, and an optional ongoing notification keeps a one-line ticker of who is online, updated by silent pushes only when a number changes. The app asks for a fingerprint or the screen lock on open and after five minutes away, keeps the last data it saw so it still opens with no signal, and blocks screenshots and screen recording everywhere except a demo mode that answers every request from realistic fake data.",
-        "The motion is deliberate: numbers roll like an odometer when they change, charts draw themselves in, a border beam runs around a card while it is polling, and cards answer a press with a spotlight, with haptics on the buttons. The System view draws the analytics pipeline as a live diagram, each worker coloured by how recently it last ran.",
+        "The motion is deliberate, and it matches the web panel's: numbers roll like an odometer when they change, charts draw themselves in, a border beam runs around a card while it is polling, status dots glow and pulse while data is live, with haptics on the buttons. The System view draws the analytics pipeline as a live diagram, each worker coloured by how recently it last ran.",
       ],
     },
     {
@@ -66,9 +66,10 @@ export const mmAdmin = Project.parse({
     },
     {
       id: "web-panel",
-      heading: "The same controls on the web",
+      heading: "The web panel: the primary workspace",
       paragraphs: [
-        "The web admin panel gained the monitor's pages too: Alerts with the incident list and each incident's timeline, Recaps, Rules and settings, and Alert quality. The phone and the panel read the same API and parse it with the same Zod schemas: a sync script copies the panel's schemas and helpers into the app, and the app's gates fail when the copy drifts.",
+        "The web admin panel is where the deep work happens, a Next.js app on a large screen: Overview, Live and Pages with section dwell, click heatmaps and per-page vitals; Explore for any metric over time; the tools leaderboard; acquisition and campaigns; revenue; the Darkroom, Motion, Aperture, Medi and Voices product pages; geography, errors, Web Vitals and consent; review moderation and the private tool-feedback inbox; funnels, paths and cohorts; the raw event browser with session and visitor drill-downs; AI insight reports; and System, drawn as a live pipeline. It wears the same Magic UI motion as the site: panels that light up under the pointer, ticking numbers and beams on live data.",
+        "The monitor lives on the web as well: Alerts with the incident list and each incident's timeline, Recaps, Rules and settings, and Alert quality, so tuning a rule is as easy at a desk as on the phone. The panel and the app parse the same API with the same Zod schemas: a sync script copies the panel's schemas and helpers into the app, and the app's gates fail when the copy drifts. Both have a demo mode that answers every request from realistic sample data, which is how the film above was recorded.",
       ],
     },
     {
@@ -82,7 +83,7 @@ export const mmAdmin = Project.parse({
       id: "stack",
       heading: "How it is built",
       paragraphs: [
-        "Expo SDK 57 and React Native 0.86 in TypeScript, with Expo Router, NativeWind on Darkroom's design tokens, TanStack Query for server data, Zustand and MMKV for local state, Reanimated for the motion, and charts drawn with react-native-svg and d3. Firebase Auth signs in against an allowlist, Firebase Cloud Messaging carries the pushes, and Crashlytics catches crashes. Two local Expo modules in Kotlin do what JavaScript cannot: the alarm ringer and the secure-window switch for demo mode.",
+        "The web panel is Next.js and TypeScript with TanStack Query, Zod, Tailwind and Magic UI components on motion; it signs in with Firebase Auth against the same allowlist. The app is Expo SDK 57 and React Native 0.86 in TypeScript, with Expo Router, NativeWind on Darkroom's design tokens, TanStack Query for server data, Zustand and MMKV for local state, Reanimated for the motion, and charts drawn with react-native-svg and d3. Firebase Auth signs in against an allowlist, Firebase Cloud Messaging carries the pushes, and Crashlytics catches crashes. Two local Expo modules in Kotlin do what JavaScript cannot: the alarm ringer and the secure-window switch for demo mode.",
         "Builds are local and the release is a sideloaded APK; JavaScript changes ship over the air with EAS Update on a native-fingerprint runtime version, so a change that needs a new binary cannot slip out as an update. More than 1,700 Jest tests cover the app.",
       ],
     },
@@ -108,6 +109,9 @@ export const mmAdmin = Project.parse({
   ],
   tech: [
     "TypeScript",
+    "Next.js",
+    "Tailwind CSS",
+    "Magic UI",
     "Expo",
     "React Native",
     "Expo Router",
@@ -128,7 +132,6 @@ export const mmAdmin = Project.parse({
     "Prometheus",
     "Cloudflare Workers",
     "Resend",
-    "Next.js",
   ],
   links: [
     { label: "Media Manipulator case study", href: "/projects/media-manipulator" },
@@ -148,9 +151,9 @@ export const mmAdmin = Project.parse({
     gallery: [],
   },
   seo: {
-    title: "MM Admin — Media Manipulator's admin app and monitor",
+    title: "MM Admin — Media Manipulator's dashboards, app and monitor",
     description:
-      "A private Android app with the whole analytics panel, and a 70-rule monitor that rings through Do Not Disturb when Media Manipulator breaks. By Mitch Wintrow.",
+      "Media Manipulator's admin system: web analytics dashboards, an Android app with the same dashboards and alerts, and a 70-rule monitor. By Mitch Wintrow.",
   },
-  order: 4,
+  order: 3,
 });

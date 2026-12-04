@@ -27,8 +27,9 @@ export function softwareApplicationLd(project: Project, author: Profile) {
     "@type": "SoftwareApplication",
     name: project.displayName ?? project.name,
     description: project.seo.description,
-    applicationCategory: project.slug === "sumrak" ? "EducationalApplication" : "MultimediaApplication",
-    operatingSystem: project.slug === "sumrak" ? "Android" : "Web, Android, iOS",
+    applicationCategory:
+      project.slug === "sumrak" ? "EducationalApplication" : project.slug === "mm-admin" ? "BusinessApplication" : "MultimediaApplication",
+    operatingSystem: project.slug === "sumrak" ? "Android" : project.slug === "mm-admin" ? "Web, Android" : "Web, Android, iOS",
     url: live?.href ?? abs(`/projects/${project.slug}`),
     author: { "@type": "Person", name: author.name, url: site.baseUrl },
   };

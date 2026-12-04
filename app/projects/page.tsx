@@ -97,7 +97,7 @@ export default function ProjectsPage() {
 
           <section data-section="flagships" aria-labelledby="projects-flagships" className="space-y-6">
             <HomeHeading id="projects-flagships">{home.flagshipHeading}</HomeHeading>
-            <ul className="grid gap-6 md:grid-cols-2">
+            <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {flagships.map((p) => (
                 <li key={p.slug}>
                   <FlagshipCard project={p} />

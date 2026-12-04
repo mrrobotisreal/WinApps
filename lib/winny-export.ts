@@ -197,7 +197,7 @@ export function buildWinnyDocs(previous: (file: string) => string | undefined): 
       category: "home",
       notes: [
         "Home page: hero, the Media Manipulator feature with its launch film, flagship projects, work history, more projects, writing, skills.",
-        "What Mitch is building now: Media Manipulator. Flagships: Сумрак, and CreaTV (on hold).",
+        "What Mitch is building now: Media Manipulator. Flagships: Сумрак, MM Admin (Media Manipulator's web dashboards, Android app and monitor), and CreaTV (on hold).",
       ],
       keywords: [profile.name, profile.shortName, "WinApps", "home", ...withPages.map((p) => p.name)],
       links: [abs("/projects/media-manipulator"), abs("/projects"), abs("/portfolio"), abs("/contact")],
