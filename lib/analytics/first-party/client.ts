@@ -368,7 +368,7 @@ function leave() {
   if (consent !== "granted" || !page) return;
   if (seg.leaves && seg.visible < 1000) return;
   const ctx = pageContext();
-  track("page_leave", { active_ms: seg.active, visible_ms: seg.visible, duration_ms: Date.now() - seg.start, max_scroll_pct: maxScroll }, ctx);
+  track("page_leave", { active_ms: seg.active, visible_ms: seg.visible, duration_ms: Date.now() - seg.start, max_scroll_pct: maxScroll, slice: true }, ctx);
   leaveHooks.forEach((f) => {
     try {
       f(ctx);

@@ -259,7 +259,7 @@ describe("envelope, outbox and beacon", () => {
     expect(beacon.length).toBe(1);
     expect(beacon[0].body.write_key).toBe("wk_test");
     const leave = (beacon[0].body.events as Array<Record<string, unknown>>).find((e) => e.event_name === "page_leave")!;
-    expect(Object.keys(leave.properties as object).sort()).toEqual(["active_ms", "duration_ms", "max_scroll_pct", "visible_ms"]);
+    expect(Object.keys(leave.properties as object).sort()).toEqual(["active_ms", "duration_ms", "max_scroll_pct", "slice", "visible_ms"]);
     expect(leave.context).toMatchObject({ pathname: "/projects/sumrak" });
   });
 
