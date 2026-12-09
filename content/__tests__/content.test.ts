@@ -294,7 +294,7 @@ describe("mm admin case study (AA47)", () => {
   const mm = projects.find((p) => p.slug === "media-manipulator")!;
 
   it("has the approved sections in order and plays Mitch's promo from the new-brand R2 folder", () => {
-    expect(admin.sections.map((s) => s.id)).toEqual(["overview", "phone", "monitor", "events", "watchdog", "web-panel", "analytics", "stack"]);
+    expect(admin.sections.map((s) => s.id)).toEqual(["overview", "phone", "monitor", "events", "watchdog", "web-panel", "palantir", "analytics", "stack"]);
     expect(admin.media.film?.src).toBe(`${R2}/media-manipulator/MM_Admin_150.mp4`);
     expect(admin.media.film?.poster).toMatch(/^\/media-manipulator\/.+\.webp$/);
     expect(media(admin).filter((m) => m.src.includes(".r2.dev") && !m.src.endsWith("/media-manipulator/MM_Admin_150.mp4"))).toEqual([]);

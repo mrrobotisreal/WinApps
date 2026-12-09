@@ -190,7 +190,7 @@ export const mediaManipulator = Project.parse({
       id: "admin-app",
       heading: "MM Admin: dashboards, alerts and a monitor",
       paragraphs: [
-        "Behind the site sits MM Admin, the admin system I run it with: the web analytics dashboards, an Android app that carries the same dashboards and receives the alerts, and a monitor inside the analytics service that evaluates 70 rules every minute. A Critical incident rings the phone through Do Not Disturb until it is acknowledged; sign-ups and new subscribers arrive through a transactional outbox from the API, and daily, evening, weekly and monthly recaps sum it all up. A Cloudflare Worker outside the server is built to raise the alarm when the server itself is gone.",
+        "Behind the site sits MM Admin, the admin system I run it with: the web analytics dashboards, with Palantir, an assistant that answers questions about any number, page or session by reading the data and the code and drafts Claude Code prompts for the fixes, an Android app that carries the same dashboards and receives the alerts, and a monitor inside the analytics service that evaluates 70 rules every minute. A Critical incident rings the phone through Do Not Disturb until it is acknowledged; sign-ups and new subscribers arrive through a transactional outbox from the API, and daily, evening, weekly and monthly recaps sum it all up. A Cloudflare Worker outside the server is built to raise the alarm when the server itself is gone.",
       ],
       links: [{ label: "Read the MM Admin case study", href: "/projects/mm-admin" }],
     },

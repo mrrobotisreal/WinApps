@@ -4,6 +4,9 @@ import { Project } from "../schema";
 // AA47 (media_manipulator docs/admin-app): MM Admin, Media Manipulator's admin system — the web
 // dashboards (primary), the Android app and the monitor. A flagship (Mitch, 2026-12-03). Every fact below is read from the code at session time (2026-12-03); the numbers
 // carry their sources. Nothing private: no hosts beyond the public domains, no thresholds.
+// AA58 (2026-12-08): Palantir, the AI assistant, in the web panel (its own section + the web-panel
+// paragraph). Facts from media-manipulator-admin-ui (app/(panel)/palantir, lib/advisor) and the
+// analytics service's /advisor routes (AA55–AA57).
 export const mmAdmin = Project.parse({
   slug: "mm-admin",
   name: "MM Admin",
@@ -14,7 +17,7 @@ export const mmAdmin = Project.parse({
   end: null,
   tagline: "Media Manipulator's command center: web dashboards, an Android app and a monitor that rings when it breaks.",
   summary: [
-    "MM Admin is how I run Media Manipulator: one system with three parts. The web admin panel is the primary workspace, with every dashboard, from live traffic, tools and revenue to funnels, heatmaps, Web Vitals, reviews, feedback and AI insights. The Android app carries those same dashboards in my pocket and is where the alerts land. And a monitor inside the analytics service watches the whole product: seventy rules run every minute against the database, the metrics and the server itself, and when one finds something Critical the phone rings through Do Not Disturb and keeps ringing until I acknowledge it.",
+    "MM Admin is how I run Media Manipulator: one system with three parts. The web admin panel is the primary workspace, with every dashboard, from live traffic, tools and revenue to funnels, heatmaps, Web Vitals, reviews, feedback and AI insights, plus Palantir, an assistant I can ask about any of it. The Android app carries those same dashboards in my pocket and is where the alerts land. And a monitor inside the analytics service watches the whole product: seventy rules run every minute against the database, the metrics and the server itself, and when one finds something Critical the phone rings through Do Not Disturb and keeps ringing until I acknowledge it.",
     "It is private and built for one user; the app is sideloaded, not on any store. The same analytics service now also measures this portfolio, so one switch, on the web or on the phone, moves every chart between Media Manipulator and WinApps.",
   ],
   sections: [
@@ -70,6 +73,21 @@ export const mmAdmin = Project.parse({
       paragraphs: [
         "The web admin panel is where the deep work happens, a Next.js app on a large screen: Overview, Live and Pages with section dwell, click heatmaps and per-page vitals; Explore for any metric over time; the tools leaderboard; acquisition and campaigns; revenue; the Darkroom, Motion, Aperture, Medi and Voices product pages; geography, errors, Web Vitals and consent; review moderation and the private tool-feedback inbox; funnels, paths and cohorts; the raw event browser with session and visitor drill-downs; AI insight reports; and System, drawn as a live pipeline. It wears the same Magic UI motion as the site: panels that light up under the pointer, ticking numbers and beams on live data.",
         "The monitor lives on the web as well: Alerts with the incident list and each incident's timeline, Recaps, Rules and settings, and Alert quality, so tuning a rule is as easy at a desk as on the phone. The panel and the app parse the same API with the same Zod schemas: a sync script copies the panel's schemas and helpers into the app, and the app's gates fail when the copy drifts. Both have a demo mode that answers every request from realistic sample data, which is how the film above was recorded.",
+        "Palantir sits directly under the Overview in the panel's navigation: a full-width page where I ask questions in plain words and the answer streams in as it is written, with a chart or a table where one helps, and every conversation kept in a searchable list beside it.",
+      ],
+    },
+    {
+      id: "palantir",
+      heading: "Palantir: ask it anything about the product",
+      paragraphs: [
+        "Palantir is the assistant I built into the panel for the questions no dashboard was designed for. Which tools had the most failed jobs last week, and why? What did the visitor who hit that export error actually do? Where in the code does an export decide it failed? It answers by reading, not guessing: the same datasets the dashboards use, read-only SQL through a database role that Postgres itself refuses to show an email address, the server's metrics, and the code of all seven Media Manipulator repositories at the latest commit on main. Every answer shows what it looked at, from the query and its purpose to the exact file, line range and commit it read, with a link to GitHub, so I can check any number it gives me.",
+        "When the answer is a change to the code, Palantir does not touch the code. It drafts the ticket and the session prompt for Claude Code in this workspace's own format, numbered in the right tracker, and one button copies a single paste that tells Claude Code where to save both files and then carries out the prompt. I choose the model and the effort for each question, and every answer has a spending limit, two dollars unless I raise it, that stops it cleanly with the reason shown. Reads of one person's data expire after 13 months, and Palantir sends no analytics of its own.",
+      ],
+      bullets: [
+        "Streams over server-sent events and picks up where it left off after a dropped connection",
+        "Charts and tables inline in the answer, each citing the reads it was drawn from",
+        "A Prompts page for every Claude Code draft, and a Sources page with the state of each repository",
+        "A demo mode that replays realistic conversations as live streams, for recording films",
       ],
     },
     {
@@ -128,6 +146,7 @@ export const mmAdmin = Project.parse({
     "Crashlytics",
     "EAS Update",
     "Go",
+    "OpenRouter",
     "Postgres",
     "Prometheus",
     "Cloudflare Workers",
@@ -153,7 +172,7 @@ export const mmAdmin = Project.parse({
   seo: {
     title: "MM Admin — Media Manipulator's dashboards, app and monitor",
     description:
-      "Media Manipulator's admin system: web analytics dashboards, an Android app with the same dashboards and alerts, and a 70-rule monitor. By Mitch Wintrow.",
+      "Media Manipulator's admin system: web dashboards with an AI assistant, an Android app with the dashboards and alerts, and a 70-rule monitor. By Mitch Wintrow.",
   },
   order: 3,
 });
