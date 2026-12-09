@@ -7,6 +7,8 @@ import { Project } from "../schema";
 // AA58 (2026-12-08): Palantir, the AI assistant, in the web panel (its own section + the web-panel
 // paragraph). Facts from media-manipulator-admin-ui (app/(panel)/palantir, lib/advisor) and the
 // analytics service's /advisor routes (AA55–AA57).
+// AA59 (2026-12-09): the stone, Palantir's quick-assist on every panel page (components/stone,
+// lib/advisor/pageContext.ts in media-manipulator-admin-ui).
 export const mmAdmin = Project.parse({
   slug: "mm-admin",
   name: "MM Admin",
@@ -73,7 +75,7 @@ export const mmAdmin = Project.parse({
       paragraphs: [
         "The web admin panel is where the deep work happens, a Next.js app on a large screen: Overview, Live and Pages with section dwell, click heatmaps and per-page vitals; Explore for any metric over time; the tools leaderboard; acquisition and campaigns; revenue; the Darkroom, Motion, Aperture, Medi and Voices product pages; geography, errors, Web Vitals and consent; review moderation and the private tool-feedback inbox; funnels, paths and cohorts; the raw event browser with session and visitor drill-downs; AI insight reports; and System, drawn as a live pipeline. It wears the same Magic UI motion as the site: panels that light up under the pointer, ticking numbers and beams on live data.",
         "The monitor lives on the web as well: Alerts with the incident list and each incident's timeline, Recaps, Rules and settings, and Alert quality, so tuning a rule is as easy at a desk as on the phone. The panel and the app parse the same API with the same Zod schemas: a sync script copies the panel's schemas and helpers into the app, and the app's gates fail when the copy drifts. Both have a demo mode that answers every request from realistic sample data, which is how the film above was recorded.",
-        "Palantir sits directly under the Overview in the panel's navigation: a full-width page where I ask questions in plain words and the answer streams in as it is written, with a chart or a table where one helps, and every conversation kept in a searchable list beside it.",
+        "Palantir sits directly under the Overview in the panel's navigation: a full-width page where I ask questions in plain words and the answer streams in as it is written, with a chart or a table where one helps, and every conversation kept in a searchable list beside it. On every other page Palantir is one click away: a small stone in the corner, or Command-J, opens a quick panel that already holds the numbers behind the page's charts, and shows exactly what it will send before I ask.",
       ],
     },
     {
@@ -87,6 +89,7 @@ export const mmAdmin = Project.parse({
         "Streams over server-sent events and picks up where it left off after a dropped connection",
         "Charts and tables inline in the answer, each citing the reads it was drawn from",
         "A Prompts page for every Claude Code draft, and a Sources page with the state of each repository",
+        "A quick panel on every dashboard that sends the page's own numbers with the question, holds back single sessions, visitors, reviews and feedback, and lists exactly what it sends",
         "A demo mode that replays realistic conversations as live streams, for recording films",
       ],
     },
