@@ -20,7 +20,7 @@ const abs = (route: string) => (route === "/" ? site.baseUrl : `${site.baseUrl}$
 /** Extra search terms per slug, beyond names, slugs and tech. */
 const ALIASES: Record<string, string[]> = {
   sumrak: ["Sumrak", "Сумрак", "Russian learning", "language learning", "ТРКИ", "TORFL", "FSRS", "creepypasta", "Alina", "ElevenLabs", "voice clone", "Mr. Wintrow", "Obsidian"],
-  "media-manipulator": ["Darkroom", "Content Studio", "video editor", "media converter", "AI restoration", "document scan"],
+  "media-manipulator": ["Darkroom", "Content Studio", "video editor", "media converter", "AI restoration", "document scan", "MCP", "AI app connector", "Claude connector", "ChatGPT connector"],
   creatv: ["CreaTV Studio", "creator platform", "video platform", "streaming", "creatv.io"],
   "mm-admin": ["MM Admin", "Media Manipulator admin", "admin app", "monitoring", "alerts", "alarm", "watchdog", "analytics panel", "recaps", "Palantir", "AI assistant", "Claude Code prompts"],
   "people-inc": ["People app", "prebid", "prebidding", "Nimbus", "Liftoff", "Vungle", "GAM", "GMA", "ad revenue", "mute bug", "ads configuration", "feature flags", "app-ads", "ads-lite", "AI Cost Explorer", "setup scripts"],
