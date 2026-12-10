@@ -254,7 +254,7 @@ describe("media manipulator case study", () => {
     expect(aperture.paragraphs.join(" ")).toMatch(/LaMa/);
     expect(mm.numbers).toContainEqual({ label: "Aperture adjustment types", value: "27" });
     expect(mm.numbers).toContainEqual({ label: "Aperture mask kinds", value: "6" });
-    expect(mm.numbers).toContainEqual({ label: "Aperture golden renders", value: "126" });
+    expect(mm.numbers).toContainEqual({ label: "Aperture golden renders", value: "150" });
     for (const t of ["NumPy", "OpenCV", "LaMa", "WebGL2"]) expect(mm.tech).toContain(t);
     expect(mm.seo.description.length).toBeLessThanOrEqual(160);
   });
