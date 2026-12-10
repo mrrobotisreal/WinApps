@@ -39,7 +39,7 @@ export const mediaManipulator = Project.parse({
       heading: "What it is",
       paragraphs: [
         "Media Manipulator started as a converter and became a media workbench. It has 95+ single-purpose tools for images, video and audio, each with its own page, plus Darkroom, a multi-track video editor that runs in a browser tab. Files are processed on servers I run. No account is needed for the standard tools, and guests' files are deleted within 24 hours; signed-in users choose their own retention, from 24 hours to 2 years.",
-        "Motion, an SVG animation editor in beta, sits beside Darkroom: it turns an SVG into layers on a keyframe timeline and exports animated SVG, Lottie, React, JavaScript, Flutter or GIF straight from the browser. Aperture, a photo editor in beta, completes the set with adjustment layers, masks and healing, exported at full resolution on the server.",
+        "Motion, an SVG animation editor in beta, sits beside Darkroom: it turns an SVG into layers on a keyframe timeline and exports animated SVG, Lottie, React, JavaScript, Flutter or GIF straight from the browser. Aperture, a photo editor in beta, completes the set with adjustment layers, masks, healing and text layers, exported at full resolution on the server.",
         "The site is available in 18 languages, 4 reviewed. Every tool's name and one-line description, the Pricing, Account and Voices pages and the site chrome are translated in all 18; every tool page is translated in full in all 18, down to the worked examples and FAQ (the Aperture photo pages are still being finished in a few languages), and English, Ukrainian, Russian and German are reviewed by native speakers. Hebrew, Spanish for Spain and Latin America, French, Italian, Portuguese for Portugal and Brazil, Japanese, Simplified and Traditional Chinese, Korean, Arabic, Hindi and Vietnamese are machine-translated and stay out of search engines (noindex, no hreflang) until a native speaker signs each one off; a tool page whose body would fall back to English is never indexed under a translated address. Two of the languages are right to left, and a key-parity test keeps any translation from silently lagging. It is a CreaTV Ltd. product, and Darkroom is embedded directly in CreaTV Studio.",
         "The About page names me as founder and sole engineer, with CreaTV Ltd. as the operating company, and a contact page offers a short form (spam-limited by a honeypot and a per-session and per-IP rate limit, delivered to the support inbox through Resend with a reference number) next to the support and privacy addresses. The structured data matches what is on the page: a named author on every article and tutorial, a price range that agrees with the pricing page, and sitemap dates taken from the real edit history.",
       ],
@@ -90,11 +90,13 @@ export const mediaManipulator = Project.parse({
         "Three renderers implement one specification. The reference is plain TypeScript in colorMath.ts, with a unit-tested function per adjustment; the WebGL2 preview mirrors it stage for stage in GLSL on a 1920 px copy; the export is rendered from the full-resolution original on the server in NumPy and OpenCV. A golden-image harness renders 126 fixtures through the reference and compares the server's output with tolerances written down per kind of operation (colour operations within a few 8-bit levels, grain exact), so what the preview shows is what the export delivers. Only exposure and white balance work in linear light; the rest are gamma-space stages that clamp to the unit range.",
         "The adjustment set covers exposure, brightness and contrast, a luminance-weighted tone stage, curves (a monotone cubic through up to 16 points per channel), levels, white balance, vibrance, HSL with six ranges plus custom ones picked with an eyedropper, colour balance, black and white with six channel sliders, channel mixer, photo filter, split toning, 3D LUTs from .cube files, posterize, threshold, invert, and a detail group (unsharp mask on luma, a bilateral noise reducer on Lab, clarity, texture, a dark-channel dehaze, vignette and a hash-based grain). A colour-pop look turns every range grey except one, from a single preset.",
         "Layers are limited by masks of six kinds: linear gradient, radial, brush, luminosity range, CIE Lab colour range, and an AI subject selection, folded with add, subtract or intersect and then feathered with a Gaussian. The subject mask and the Heal tool run on my own GPU (rembg and LaMa), so a photo never goes to a third-party service. Geometry is one inverse-mapped resample for crop, straighten, flip and four-corner perspective. Eighteen built-in looks, browser-stored user presets with JSON import and export, and a batch apply that renders one project per photo and zips the results complete the workflow. Photoshop files (PSD and PSB) open as one flattened picture: the server's ImageMagick reads the composite Photoshop stored in the file, a file saved without Maximize Compatibility is refused with a clear message, and the API checks at start-up that its ImageMagick has a PSD reader before it accepts one.",
+        "Text layers live in a second mode, Compose, beside Develop, in the same layer stack. The browser shapes the text once with HarfBuzz (compiled to WebAssembly) and the Unicode bidi algorithm, so Arabic and Hebrew run right to left, Devanagari conjuncts and Arabic joins form, and Cyrillic, Greek, Chinese and Korean fall back to bundled Noto faces when the chosen font lacks them; the glyph outlines are then stored in the document, and every renderer only fills those paths, so the export can never wrap or substitute a font differently from the preview. Each layer has a box you move, resize and rotate on the photo, 28 font families, outline, shadow and a background box, plus an opacity, a blend mode and a mask like any adjustment. On save the Go API re-derives every outline from the same font files and refuses a document whose paths do not match, the server fills them with Skia at 8x supersampling, and eight text goldens across Latin, Cyrillic, Arabic, Hebrew, Devanagari and CJK keep the browser's preview within a written tolerance of the export. Medi can add and change text too, through two more closed operations.",
         "Accounts decide what persists and what costs the server, not what the editor can do: projects are 5, 50 or unlimited by plan, export size is 12 megapixels on Free and up to 120 on Premium and Pro, and batches are 3, 10 or 25 photos. Without an account one photo lives in the browser, and only the export, subject mask or heal uploads it for that job. The 24 adjustment pages on the site each open the editor with that panel in front, and a tutorial and a changelog entry document the beta.",
       ],
       bullets: [
         "One document, three renderers: TypeScript reference, WebGL2 preview, NumPy/OpenCV export",
-        "126 golden renders keep the browser and the server within documented tolerances",
+        "150 golden renders keep the browser and the server within documented tolerances",
+        "Text shaped once in the browser with HarfBuzz; stored outlines make the preview and the export match, in any script",
         "Six mask kinds, including a CIE Lab colour range and an AI subject selection on my own GPU",
         "Export size and batch size follow the plan table, served live from the tier API",
       ],
@@ -250,8 +252,8 @@ export const mediaManipulator = Project.parse({
     // media-manipulator-ui lib/photo/photoTypes.ts maskComponentSchema: gradient, radial, brush,
     // luminosity, colorRange, subject.
     { label: "Aperture mask kinds", value: "6" },
-    // media-manipulator-ui lib/photo/fixtures/goldens (3 images x 42 documents).
-    { label: "Aperture golden renders", value: "126" },
+    // media-manipulator-ui lib/photo/fixtures/goldens (3 images x 50 documents; MM221 added 8 text documents).
+    { label: "Aperture golden renders", value: "150" },
     { label: "AI models served", value: "15+" },
     // media_manipulator_api internal/services/voices_client.go VoiceLanguages (Chatterbox Multilingual).
     { label: "Voice languages", value: "23" },
@@ -279,6 +281,8 @@ export const mediaManipulator = Project.parse({
     "NumPy",
     "OpenCV",
     "LaMa",
+    "HarfBuzz",
+    "Skia",
     "Stripe",
     "Whisper",
     "Real-ESRGAN",
