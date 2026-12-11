@@ -254,9 +254,17 @@ describe("media manipulator case study", () => {
     expect(aperture.paragraphs.join(" ")).toMatch(/LaMa/);
     expect(mm.numbers).toContainEqual({ label: "Aperture adjustment types", value: "27" });
     expect(mm.numbers).toContainEqual({ label: "Aperture mask kinds", value: "6" });
-    expect(mm.numbers).toContainEqual({ label: "Aperture golden renders", value: "150" });
+    // MM222: 150 + 18 shape goldens (photo_render.py --selftest prints "168 goldens").
+    expect(mm.numbers).toContainEqual({ label: "Aperture golden renders", value: "168" });
     for (const t of ["NumPy", "OpenCV", "LaMa", "WebGL2"]) expect(mm.tech).toContain(t);
     expect(mm.seo.description.length).toBeLessThanOrEqual(160);
+  });
+
+  it("names Aperture's shape layers and Medi's twelve photo operations (MM222)", () => {
+    const text = JSON.stringify(mm);
+    expect(text).toMatch(/text and shape layers/);
+    expect(text).toMatch(/Shape layers share the mode and the pipeline/);
+    expect(text).toMatch(/closed set of twelve operations/);
   });
 
   it("names the Pro Motion row (MM49) and no longer says video waits for Pro", () => {
