@@ -260,6 +260,13 @@ describe("media manipulator case study", () => {
     expect(mm.seo.description.length).toBeLessThanOrEqual(160);
   });
 
+  it("names the upscaler's result limit and says 8x is switched off (MM195)", () => {
+    const text = JSON.stringify(mm);
+    expect(text).toMatch(/caps every result at about 67 megapixels/);
+    expect(text).toMatch(/refuses before the GPU runs, spending no AI job/);
+    expect(text).toMatch(/8x mode for small pictures, two GPU passes in one job, is built but stays switched off/);
+  });
+
   it("names Aperture's shape layers and Medi's twelve photo operations (MM222)", () => {
     const text = JSON.stringify(mm);
     expect(text).toMatch(/text and shape layers/);
