@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Layout from "@/components/layout";
-import { FlagshipCard, HomeHeading, MoreProjectsGrid } from "@/components/home/home-sections";
+import { FlagshipCard, HomeHeading, HotelFeature, MoreProjectsGrid } from "@/components/home/home-sections";
 import { GlowFilm } from "@/components/home/home-film";
 import { LightRays } from "@/components/magicui/light-rays";
 import { InteractiveHoverContent, interactiveHoverClass } from "@/components/magicui/interactive-hover-button";
@@ -24,6 +24,7 @@ const { home, labels, pages } = site.copy;
 const AVATARS: Record<string, string> = {
   "media-manipulator": "/media-manipulator/mm-icon-192.webp",
   sumrak: "/sumrak/icon-256.webp",
+  "sumrak-hotel": "/sumrak-hotel/seal.svg",
   creatv: "/projects/avatars/creatv.webp",
   "mm-admin": "/media-manipulator/mm-icon-192.webp",
   "finance-flow": "/projects/avatars/finance-flow.webp",
@@ -50,7 +51,7 @@ export const metadata = createMetadata({
 export default function ProjectsPage() {
   const hero = projectsByTier("hero")[0];
   const flagships = projectsByTier("flagship");
-  const more = [...projectsByTier("standard"), ...projectsByTier("archive")];
+  const more = [...projectsByTier("standard"), ...projectsByTier("archive")].filter((p) => p.slug !== "sumrak-hotel");
   const mm = showcases[hero.slug];
   return (
     <Layout>
@@ -94,6 +95,8 @@ export default function ProjectsPage() {
               )}
             </div>
           </section>
+
+          <HotelFeature />
 
           <section data-section="flagships" aria-labelledby="projects-flagships" className="space-y-6">
             <HomeHeading id="projects-flagships">{home.flagshipHeading}</HomeHeading>

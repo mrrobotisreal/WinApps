@@ -1,7 +1,7 @@
 import Layout from "@/components/layout";
 import { HomeHero } from "@/components/home/home-hero";
 import { GlowFilm } from "@/components/home/home-film";
-import { HomeBuilding, HomeFlagships, HomeMoreProjects, HomeSkills, HomeWork, HomeWriting } from "@/components/home/home-sections";
+import { HomeBuilding, HomeFlagships, HomeMoreProjects, HomeSkills, HomeWork, HomeWriting, HotelFeature } from "@/components/home/home-sections";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { AnalyticsPageView, JsonLd, PromoSlot } from "@/components/site";
 import { blog } from "@/content/blog";
@@ -28,7 +28,7 @@ export const metadata = createMetadata({
 export default function Home() {
   const hero = projectsByTier("hero")[0];
   const flagships = projectsByTier("flagship");
-  const more = projects.filter((p) => p.tier === "standard" || p.tier === "archive");
+  const more = projects.filter((p) => (p.tier === "standard" || p.tier === "archive") && p.slug !== "sumrak-hotel");
 
   return (
     <Layout>
@@ -47,6 +47,7 @@ export default function Home() {
               <GlowFilm film={home.promoFilm} name="WinApps" glow="/winapps-promo-glow.webp" priority beamFrom="var(--show-accent-2)" beamTo="var(--show-lamp)" duration={13} />
             </div>
           </div>
+          <HotelFeature />
           <HomeBuilding project={hero} />
           <HomeFlagships projects={flagships} />
           <HomeWork entries={experience} />

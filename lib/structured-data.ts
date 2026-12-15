@@ -3,6 +3,7 @@
  */
 import type { Experience, InternalBlogPost, Profile, Project } from "@/content/schema";
 import { site } from "@/content/site";
+import { hotel } from "@/content/sumrak-hotel";
 
 const abs = (path: string) => (path === "/" ? site.baseUrl : `${site.baseUrl}${path}`);
 
@@ -32,6 +33,34 @@ export function softwareApplicationLd(project: Project, author: Profile) {
     operatingSystem: project.slug === "sumrak" ? "Android" : project.slug === "mm-admin" ? "Web, Android" : "Web, Android, iOS",
     url: live?.href ?? abs(`/projects/${project.slug}`),
     author: { "@type": "Person", name: author.name, url: site.baseUrl },
+  };
+}
+
+export function hotelGameLd(project: Project, author: Profile) {
+  const { film } = hotel;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: hotel.name,
+    alternateName: project.name,
+    description: project.seo.description,
+    url: abs(`/projects/${project.slug}`),
+    image: abs(film.poster),
+    author: { "@type": "Person", name: author.name, url: site.baseUrl },
+    gamePlatform: "Desktop web browser",
+    playMode: "https://schema.org/SinglePlayer",
+    genre: ["Horror", "First-person shooter"],
+    inLanguage: ["ru", "en"],
+    trailer: {
+      "@type": "VideoObject",
+      name: `${project.name} — ${film.title}`,
+      description: film.alt,
+      duration: `PT${film.seconds}S`,
+      dateCreated: "2026-12-14",
+      contentUrl: abs(film.src),
+      thumbnailUrl: abs(film.poster),
+      inLanguage: ["en", "ru"],
+    },
   };
 }
 

@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { ImageResponse } from "next/og";
 import { projects } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
@@ -13,6 +16,21 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug)!;
+  if (slug === "sumrak-hotel" && project.media.film?.poster) {
+    const poster = await readFile(join(process.cwd(), "public/sumrak-hotel/poster.jpg"));
+    return new ImageResponse(
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          backgroundImage: `url(data:image/jpeg;base64,${poster.toString("base64")})`,
+          backgroundSize: `${ogSize.width}px ${(ogSize.width * 9) / 16}px`,
+          backgroundPosition: "center",
+        }}
+      />,
+      ogSize
+    );
+  }
   return ogCard({
     eyebrow: site.copy.pages.projects.title.toUpperCase(),
     title: project.displayName ?? project.name,

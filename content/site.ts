@@ -26,6 +26,7 @@ export const site = SiteConfig.parse({
       children: [
         { label: "Media Manipulator", href: "/projects/media-manipulator" },
         { label: "Сумрак", href: "/projects/sumrak" },
+        { label: "Сумрак Hotel", href: "/projects/sumrak-hotel" },
         { label: "CreaTV", href: "/projects/creatv" },
         { label: "All projects", href: "/projects" },
       ],

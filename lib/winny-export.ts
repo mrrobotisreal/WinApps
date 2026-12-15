@@ -19,6 +19,7 @@ const abs = (route: string) => (route === "/" ? site.baseUrl : `${site.baseUrl}$
 
 /** Extra search terms per slug, beyond names, slugs and tech. */
 const ALIASES: Record<string, string[]> = {
+  "sumrak-hotel": ["Sumrak Hotel", "Сумрак Hotel", "Отель Сумрак", "horror FPS", "browser game", "cryptids", "Russian practice", "gameplay trailer", "The Night Register", "Obsidian", "Mr. Wintrow"],
   sumrak: ["Sumrak", "Сумрак", "Russian learning", "language learning", "ТРКИ", "TORFL", "FSRS", "creepypasta", "Alina", "ElevenLabs", "voice clone", "Mr. Wintrow", "Obsidian"],
   "media-manipulator": ["Darkroom", "Content Studio", "video editor", "media converter", "AI restoration", "document scan", "MCP", "AI app connector", "Claude connector", "ChatGPT connector"],
   creatv: ["CreaTV Studio", "creator platform", "video platform", "streaming", "creatv.io"],
@@ -99,6 +100,7 @@ function blogPostOutline(post: InternalBlogPost): string {
 }
 
 const projectNotes = (p: Project) => [
+  p.slug === "sumrak-hotel" ? "The browser game is coming soon. Visitors can watch the trailer and try Russian voice samples on the project page. Сумрак is the separate language app." : "",
   `Status: ${p.status}; ${p.role}; ${formatDateRange(p.start, p.end, present)}.`,
   p.slug === "sumrak" ? "Сумрак is private today: there is no public repo or download yet. A Google Play release is coming, with the App Store after that; there is no release date." : "",
   p.slug === "creatv" ? "CreaTV is on hold (paused) while Mitch focuses on Media Manipulator. Never describe it as his current focus." : "",

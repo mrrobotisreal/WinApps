@@ -8,6 +8,7 @@ import { mmAdmin } from "./mm-admin";
 import { mp3DrivePlayer } from "./mp3-drive-player";
 import { quantumRiver } from "./quantum-river";
 import { sumrak } from "./sumrak";
+import { sumrakHotel } from "./sumrak-hotel";
 import { textFormatter } from "./text-formatter";
 import { voizy } from "./voizy";
 
@@ -15,6 +16,7 @@ import { voizy } from "./voizy";
 export const projects: Project[] = [
   mediaManipulator,
   sumrak,
+  sumrakHotel,
   creatv,
   mmAdmin,
   financeFlow,

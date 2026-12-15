@@ -53,7 +53,7 @@ export default function TopNav() {
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Link href="/" data-track="nav.logo" className="flex items-center space-x-2 transition-opacity hover:opacity-80">
           <Image src="/WinApps_Icon.webp" alt={site.siteName} width={56} height={56} priority />
-          <span className="hidden text-xl font-semibold text-white md:block">{site.footer.copyrightHolder}</span>
+          <span className="hidden text-xl font-semibold text-white lg:block">{site.footer.copyrightHolder}</span>
         </Link>
 
         <NavigationMenu className="hidden md:block" viewport={false}>

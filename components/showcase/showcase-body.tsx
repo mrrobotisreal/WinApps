@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MagicCard } from "@/components/magicui/magic-card";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { ArticleCallout, EmbedOnClick, PageHeader, Prose } from "@/components/site";
@@ -55,6 +56,11 @@ export function ShowcaseBody({
                 <Prose text={p} />
               </p>
             ))}
+            {sumrak && (
+              <Link href="/projects/sumrak-hotel" data-track="card.project:sumrak-hotel" className="inline-block font-medium underline underline-offset-4">
+                Explore Сумрак Hotel, my companion horror game
+              </Link>
+            )}
             {project.links.length > 0 && <ShowcaseLinks links={project.links} place="summary" className="flex flex-wrap gap-3 pt-2" />}
           </div>
           {hero && (

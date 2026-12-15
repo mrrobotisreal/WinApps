@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Mail } from "lucide-react";
+import { ArrowDown, Mail, Play } from "lucide-react";
 import { LightRays } from "@/components/magicui/light-rays";
 import { OrbitingCircles } from "@/components/magicui/orbiting-circles";
 import { WordRotate } from "@/components/magicui/word-rotate";
@@ -82,19 +82,24 @@ export function HomeHero({ buildingHref }: { buildingHref: string }) {
           </div>
         </div>
 
-        <div aria-hidden="true" className="wa-orbit-stage relative order-1 mx-auto grid h-[300px] w-full max-w-[460px] place-items-center sm:h-[440px] lg:order-2">
-          <span className="absolute size-40 rounded-full bg-[radial-gradient(circle,rgb(251_146_60/0.35),rgb(167_139_250/0.18)_45%,transparent_70%)] blur-2xl" />
-          <Image src="/winapps-icon-320.webp" alt="" width={160} height={160} priority className="relative size-28 sm:size-40" />
-          <OrbitingCircles radius={120} duration={28} iconSize={42}>
-            {inner.map((s) => (
-              <Logo key={s.name} src={s.icon} />
-            ))}
-          </OrbitingCircles>
-          <OrbitingCircles radius={200} duration={46} iconSize={38} reverse>
-            {outer.map((s) => (
-              <Logo key={s.name} src={s.icon} />
-            ))}
-          </OrbitingCircles>
+        <div className="order-1 flex flex-col items-center gap-5 lg:order-2">
+          <a href="#sumrak-hotel" data-track="cta.hero:sumrak-hotel" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#edbf7d] underline-offset-4 hover:underline">
+            <Play aria-hidden className="size-4 fill-current" /> Sumrak Hotel trailer <ArrowDown aria-hidden className="size-4" />
+          </a>
+          <div aria-hidden="true" className="wa-orbit-stage relative mx-auto grid h-[300px] w-full max-w-[460px] place-items-center sm:h-[440px]">
+            <span className="absolute size-40 rounded-full bg-[radial-gradient(circle,rgb(251_146_60/0.35),rgb(167_139_250/0.18)_45%,transparent_70%)] blur-2xl" />
+            <Image src="/winapps-icon-320.webp" alt="" width={160} height={160} priority className="relative size-28 sm:size-40" />
+            <OrbitingCircles radius={120} duration={28} iconSize={42}>
+              {inner.map((s) => (
+                <Logo key={s.name} src={s.icon} />
+              ))}
+            </OrbitingCircles>
+            <OrbitingCircles radius={200} duration={46} iconSize={38} reverse>
+              {outer.map((s) => (
+                <Logo key={s.name} src={s.icon} />
+              ))}
+            </OrbitingCircles>
+          </div>
         </div>
       </div>
     </section>

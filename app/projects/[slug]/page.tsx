@@ -18,6 +18,7 @@ import {
 } from "@/components/site";
 import { MmJobsCounter } from "@/components/site/mm-jobs-counter";
 import { ShowcaseBody } from "@/components/showcase/showcase-body";
+import { HotelShowcase } from "@/components/showcase/sumrak-hotel";
 import { showcaseFor } from "@/content/showcase";
 import { Card, CardContent } from "@/components/ui/card";
 import { internalPosts } from "@/content/blog";
@@ -25,7 +26,7 @@ import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { profile } from "@/content/profile";
 import { generateMetadata as createMetadata } from "@/lib/metadata";
-import { breadcrumbLd, organizationLd, softwareApplicationLd } from "@/lib/structured-data";
+import { breadcrumbLd, hotelGameLd, organizationLd, softwareApplicationLd } from "@/lib/structured-data";
 
 
 const { labels, pages } = site.copy;
@@ -90,10 +91,13 @@ export default async function ProjectPage({ params }: Params) {
             { name: title, path: `/projects/${project.slug}` },
           ]),
           ...(project.tier === "hero" || project.tier === "flagship" ? [softwareApplicationLd(project, profile)] : []),
+          ...(project.slug === "sumrak-hotel" ? [hotelGameLd(project, profile)] : []),
           ...(project.slug === "creatv" ? [organizationLd("CreaTV Ltd", "https://www.creatv.io", profile)] : []),
         ]}
       />
-      {showcase ? (
+      {project.slug === "sumrak-hotel" ? (
+        <HotelShowcase />
+      ) : showcase ? (
         <ShowcaseBody project={project} showcase={showcase} title={title} article={article} belowTagline={jobsLine} />
       ) : (
       <div className="container mx-auto space-y-8 px-4 py-8">
