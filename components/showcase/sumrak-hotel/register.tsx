@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight, Languages } from "lucide-react";
 import { hotelStops, type HotelStop } from "@/content/sumrak-hotel-guide";
-import { Sample, useHotelMedia, Watch } from "./player";
+import { Sample, Watch } from "./player";
+import { useGameMedia } from "../game-cinema";
 import styles from "./hotel.module.css";
 
 function number(index: number) {
@@ -86,7 +87,7 @@ export function Register() {
   const [index, setIndex] = useState(0);
   const [translate, setTranslate] = useState(true);
   const list = useRef<HTMLDivElement>(null);
-  const { focusMedia } = useHotelMedia();
+  const { focusMedia } = useGameMedia();
   const stop = hotelStops[index];
   const { floor } = stop;
 

@@ -15,7 +15,7 @@ export const sumrakHotel = Project.parse({
   start: "2026-12",
   end: null,
   tagline: "A horror FPS for practicing Russian. Climb 15 floors of a haunted hotel and escape by helicopter.",
-  summary: [...hotel.intro, `Coming soon to ${hotel.host}. Watch the gameplay trailer on the project page.`],
+  summary: [...hotel.intro, `Play in your desktop browser at ${hotel.host}. Watch ${film.title} or visit the public archive for films and screenshots.`],
   numbers: [
     { label: "Hotel floors", value: "15" },
     { label: "Guest-room doors", value: "256" },
@@ -42,17 +42,22 @@ export const sumrakHotel = Project.parse({
     },
     {
       id: "graphics",
-      heading: "Graphics in progress",
-      paragraphs: ["Compare the original 0.8.0 hotel with the lobby in 0.8.6 and the corridors in 0.8.7. Watch Stone and Brass for a moving tour. The game runs in a desktop browser with WebGL2, a keyboard and a mouse."],
+      heading: "How the hotel changed",
+      paragraphs: ["The Fourteenth Bell uses only gameplay and in-engine camera work from build 0.12.9. The public archive follows changes to the hotel, the guests and the flight. Stone and Brass compares the early 0.8.0 and 0.8.6 lobbies."],
     },
   ],
   tech: ["TypeScript", "Three.js", "WebGL2", "Rapier", "Blender", "Vite", "ElevenLabs"],
-  links: [{ label: "Сумрак, my Russian learning app", href: "/projects/sumrak" }],
+  links: [
+    { label: "Play Sumrak Hotel", href: hotel.url, external: true },
+    { label: "Hotel films and screenshots", href: hotel.archive, external: true },
+    { label: "Watch The Fourteenth Bell", href: film.src },
+    { label: "Сумрак, my Russian learning app", href: "/projects/sumrak" },
+  ],
   media: {
     banner: {
       kind: "image",
       src: "/sumrak-hotel/banner.jpg",
-      alt: "The red eclipse and Сумрак Hotel wordmark beside the hotel on its rocky shore.",
+      alt: "The red eclipse and Сумрак Hotel wordmark beside the antlered Keeper in the Crown Suite.",
       width: 1500,
       height: 300,
     },
@@ -60,6 +65,6 @@ export const sumrakHotel = Project.parse({
   },
   seo: {
     title: "Sumrak Hotel (Сумрак Hotel) · Russian horror FPS",
-    description: "Watch the gameplay trailer for Mitch Wintrow’s Russian-language horror FPS. Explore 15 floors, hear the cryptids and fly from the roof to Lichtenau.",
+    description: "Play Mitch Wintrow’s Russian-language horror FPS or watch The Fourteenth Bell. Explore 15 floors, hear the cryptids and fly from the roof to Kalinobrod.",
   },
 });

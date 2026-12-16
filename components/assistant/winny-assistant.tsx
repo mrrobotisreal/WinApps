@@ -39,7 +39,7 @@ const WINNY_API_BASE =
   process.env.NEXT_PUBLIC_WINNY_API_URL || "https://winny-ai.winapps.dev";
 
 const WINNY_WELCOME =
-  "Hi! I'm Winny. Ask me about Mitch, Сумрак, Media Manipulator, CreaTV, his work history, or anything on this site. I can answer in several languages.";
+  "Hi! I'm Winny. Ask me about Mitch, Sicilia, Sumrak Hotel, his apps or his work history. I can answer in several languages.";
 
 function createMessage(role: ChatRole, content: string): ChatMessage {
   return {
@@ -501,20 +501,22 @@ export function WinnyAssistant() {
         </div>
       </div>
 
-      <Button
-        type="button"
-        onClick={toggleOpen}
-        data-track="winny"
-        data-track-auto="off"
-        aria-label={isOpen ? "Hide Winny assistant" : "Open Winny assistant"}
-        aria-expanded={isOpen}
-        className="fixed right-3 bottom-6 z-[75] h-14 rounded-full px-4 shadow-2xl sm:right-6"
-      >
-        <BsRobot className="h-5 w-5" />
-        <span className="ml-1 hidden sm:inline">
-          {isOpen ? "Hide Winny" : "Ask Winny"}
-        </span>
-      </Button>
+      <div className="winny-launcher container mx-auto contents">
+        <Button
+          type="button"
+          onClick={toggleOpen}
+          data-track="winny"
+          data-track-auto="off"
+          aria-label={isOpen ? "Hide Winny assistant" : "Open Winny assistant"}
+          aria-expanded={isOpen}
+          className="fixed right-3 bottom-6 z-[75] h-14 rounded-full px-4 shadow-2xl sm:right-6"
+        >
+          <BsRobot className="h-5 w-5" />
+          <span className="ml-1 hidden sm:inline">
+            {isOpen ? "Hide Winny" : "Ask Winny"}
+          </span>
+        </Button>
+      </div>
     </>
   );
 }

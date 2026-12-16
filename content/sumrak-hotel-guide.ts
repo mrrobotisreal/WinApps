@@ -23,8 +23,8 @@ export const hotelStops: HotelStop[] = [
     id: "floor-01",
     name: "The Grand Lobby",
     ru: "Главный вестибюль",
-    time: 10.567,
-    imageAlt: "Twin staircases and a chandelier over the lobby’s red carpet.",
+    time: 10.5,
+    imageAlt: "Twin staircases beneath the chandelier in the lobby.",
     story: "Ring the bell at reception. The lights dip and another bell answers behind you. Take the wide stairs to the gallery, or turn back for a silent restaurant and a working kitchen.",
     floor: {
       rooms: 18, threats: 11, guests: 7, koalas: ["108", "111"], mourner: "105",
@@ -51,7 +51,7 @@ export const hotelStops: HotelStop[] = [
     name: "The Banquet Rooms",
     ru: "Банкетные залы",
     time: 36.5,
-    imageAlt: "A place setting lit by candles in the dark dining hall.",
+    imageAlt: "An apple and a candelabrum on the white cloth of the banquet table.",
     story: "Listen for silverware in the banquet hall. In the south wing, guests are still eating and two chefs tend the stoves. Somewhere behind a bookcase, a detective is watching.",
     floor: {
       rooms: 14, threats: 12, guests: 5, koalas: ["204"],
@@ -78,7 +78,7 @@ export const hotelStops: HotelStop[] = [
     name: "The East Wing",
     ru: "Восточное крыло",
     time: 44.5,
-    imageAlt: "A wooden telephone on a table beside a candle.",
+    imageAlt: "A dark wooden telephone beside a candle and an alarm clock.",
     story: "A clock ticks beside the telephone. If the numbers on the doors look familiar, read the unsent postcard. South of the lobby, a lighthouse cuts through the dark in the cinema.",
     floor: {
       rooms: 16, threats: 14, guests: 6, koalas: ["308"],
@@ -104,8 +104,8 @@ export const hotelStops: HotelStop[] = [
     id: "floor-04",
     name: "Winter Garden",
     ru: "Зимний сад",
-    time: 48.267,
-    imageAlt: "Palms fill a high glass conservatory around a bronze figure.",
+    time: 48.25,
+    imageAlt: "A glass roof shelters palms and sculptures in the Winter Garden.",
     story: "The palms have taken root all the way into the guest rooms. Look at the bed in 401. The south doors lead to a pool with a sloping floor, lockers and working showers.",
     floor: {
       rooms: 14, threats: 15, guests: 4, koalas: ["411"], mourner: "408",
@@ -132,7 +132,7 @@ export const hotelStops: HotelStop[] = [
     name: "The Red Ballroom",
     ru: "Красный зал",
     time: 52.5,
-    imageAlt: "An upright piano among velvet curtains and red walls.",
+    imageAlt: "A clockwork couple turns on a music box in the ballroom.",
     story: "Play the piano and listen for a whisper in the last waltz. The first Keeper patrols the ballroom and gallery. In the restaurant and kitchen, the diners have changed.",
     floor: {
       rooms: 20, threats: 17, guests: 7, koalas: ["505", "573"],
@@ -159,7 +159,7 @@ export const hotelStops: HotelStop[] = [
     name: "The Infirmary",
     ru: "Лазарет",
     time: 57.5,
-    imageAlt: "An iron hospital bed under green lamps.",
+    imageAlt: "A pair of lungs glows inside a glass display at the infirmary.",
     story: "Water drips between the iron beds. One patient in the ward log wants to get away from the window. Beyond the double doors the pool drops to nearly four meters.",
     floor: {
       rooms: 14, threats: 18, guests: 5, koalas: ["604"], mourner: "610",
@@ -186,7 +186,7 @@ export const hotelStops: HotelStop[] = [
     name: "The Portrait Gallery",
     ru: "Портретная галерея",
     time: 60.5,
-    imageAlt: "A white bust between two candles against dark wood panelling.",
+    imageAlt: "A painted woman in a gold frame beside the gallery’s bookshelves.",
     story: "A whisper comes from the display when the lights fail. Count the portraits, find the invoice for the frames and visit the cinema. The film keeps running when you leave your seat.",
     floor: {
       rooms: 14, threats: 20, guests: 5, koalas: ["705"],
@@ -213,7 +213,7 @@ export const hotelStops: HotelStop[] = [
     name: "The Laundry",
     ru: "Прачечная",
     time: 63.5,
-    imageAlt: "Folded sheets in a basket under a wall lamp.",
+    imageAlt: "A white hotel towel passes through a red mangle.",
     story: "Among the dripping sheets, one word has replaced every name. The restaurant is quiet again. Search the fridges, try the burners and step into the walk-in freezer.",
     floor: {
       rooms: 16, threats: 21, guests: 6, koalas: ["809"],
@@ -240,7 +240,7 @@ export const hotelStops: HotelStop[] = [
     name: "The Salt Archive",
     ru: "Соляной архив",
     time: 66.5,
-    imageAlt: "An old radio lit by a single candle at the head of a long passage.",
+    imageAlt: "A radio waits beside a candle on a table in the Salt Archive.",
     story: "Switch on the radio. Wait for a reply, then listen to the voice a second time. The foundation deed explains the keys. This is the only floor without a south wing.",
     floor: {
       rooms: 16, threats: 23, guests: 5, koalas: ["912"], mourner: "909",
@@ -267,7 +267,7 @@ export const hotelStops: HotelStop[] = [
     name: "Chapel of the Tide",
     ru: "Часовня прилива",
     time: 78.5,
-    imageAlt: "A red whale sculpture opposite the doors of the chapel.",
+    imageAlt: "An old bell hangs in the vaulted chapel.",
     story: "Follow the sound of a submerged bell past the altar and the fire. The second Keeper has the run of the floor and its gallery. The south wing opens onto the swimming pool.",
     floor: {
       rooms: 20, threats: 24, guests: 7, koalas: ["1008", "1074"],
@@ -294,7 +294,7 @@ export const hotelStops: HotelStop[] = [
     name: "Servants’ Quarters",
     ru: "Комнаты прислуги",
     time: 82,
-    imageAlt: "A wooden rocking chair in the staff corridor.",
+    imageAlt: "A wooden rocking chair stands in the empty staff corridor.",
     story: "A chair creaks beside a letter of resignation. Another dinner service is underway behind the south doors, with guests at the tables and two chefs working in the kitchen.",
     floor: {
       rooms: 18, threats: 26, guests: 7, koalas: ["1109"], mourner: "1113",
@@ -375,7 +375,7 @@ export const hotelStops: HotelStop[] = [
     name: "The Glass Corridor",
     ru: "Зеркальный коридор",
     time: 92.5,
-    imageAlt: "A tall gilded mirror framed by a red ceiling and wall lamps.",
+    imageAlt: "Pale blue glass surrounds a gilded mirror with a figure inside.",
     story: "Watch the glass as you pass. Your reflection has company. The warning is written on the back of a mirror. This is your last chance to catch the film in the south wing.",
     floor: {
       rooms: 18, threats: 30, guests: 4, koalas: ["1416"], mourner: "1404",
@@ -402,7 +402,7 @@ export const hotelStops: HotelStop[] = [
     name: "The Crown Suite",
     ru: "Королевский номер",
     time: 102,
-    imageAlt: "A horned bust and candle guard the entrance to the top gallery.",
+    imageAlt: "A chandelier lights the red carpet between gilded columns in the Crown Suite.",
     story: "The last Keeper guards a two-story hall. Creatures feed in the restaurant. Find the final page of the register and look for Крыша, the sign that leads to the roof.",
     floor: {
       rooms: 22, threats: 32, guests: 9, koalas: ["1508", "1574"], mourner: "1509",
@@ -429,7 +429,7 @@ export const hotelStops: HotelStop[] = [
     name: "The Rooftop",
     ru: "Крыша",
     time: 108,
-    imageAlt: "A helicopter on a rain-slick pad in front of the red eclipse.",
+    imageAlt: "A helicopter on the rain-slick pad in front of the red eclipse.",
     story: "The sea is below you and the eclipse is at eye level. Walk out to the edge of the roof, then board the helicopter. Two different takeoff films lead straight into playable flight.",
     voice: {
       clip: "roof",
@@ -443,7 +443,7 @@ export const hotelStops: HotelStop[] = [
     name: "The Narrows",
     ru: "Ущелье",
     time: 114,
-    imageAlt: "A helicopter follows the river into a gap in the mountains.",
+    imageAlt: "The helicopter approaches a viaduct below the eclipse.",
     story: "Follow the river between the pines, bridges and ice. Watch the ridge warning. Switch between the cockpit instruments and a chase view as the first creatures dive out of the clouds.",
     voice: {
       clip: "air-siege",
@@ -457,7 +457,7 @@ export const hotelStops: HotelStop[] = [
     name: "Blackwater Tarn",
     ru: "Чёрное озеро",
     time: 119.5,
-    imageAlt: "A winged creature dives toward the helicopter over the lake.",
+    imageAlt: "A winged creature with branching antlers dives through the clouds.",
     story: "Seven flocks cross the route to the tarn. The last brings the Harrow, a creature bigger than the helicopter. The storm closes the way out until it falls.",
     voice: {
       clip: "air-giant",
@@ -468,10 +468,10 @@ export const hotelStops: HotelStop[] = [
   },
   {
     id: "town",
-    name: "Lichtenau",
-    ru: "Лихтенау",
+    name: "Kalinobrod",
+    ru: "Калиноброд",
     time: 124,
-    imageAlt: "The helicopter reaches a riverside town at first light.",
+    imageAlt: "A helicopter crosses the river above the red roofs of Kalinobrod.",
     story: "Listen for a call over the radio at dawn. Match the lights to the voice guiding you in, hover above the marked roof and set down. There are two possible landing sites.",
     voice: {
       clip: "air-base",
@@ -485,20 +485,15 @@ export const hotelStops: HotelStop[] = [
 // Russian lines printed into the film, in seconds on its final timeline.
 // Portrait players repeat these at reading size beneath the controls.
 export const filmDialogue = [
-  { start: 0.25, end: 4.21, voice: hotelStops[0].voice },
-  {
-    start: 18.41, end: 21.99,
-    voice: { ru: "Заперто. Значит, только наверх.", en: "The exit’s locked. I’ll have to go up." },
-  },
-  {
-    start: 40.76, end: 44.32,
-    voice: { ru: "Весь отель… Они за мной следили.", en: "The whole hotel… They’ve been watching me." },
-  },
-  { start: 66.63, end: 69.6, voice: hotelStops[8].voice },
-  {
-    start: 70.03, end: 71.975,
-    voice: { ru: "Это... мой голос.", en: "That’s… my voice." },
-  },
-  { start: 90.34, end: 92.5, voice: hotelStops[13].voice },
-  { start: 119.72, end: 123.6, voice: hotelStops[17].voice },
+  { start: 0.5, end: 3.46, voice: { ru: "Если внизу позвонят... Не отвечай.", en: "If the bell rings downstairs… Don’t answer." } },
+  { start: 18.46, end: 22.22, voice: { ru: "Заперто. Значит, только наверх.", en: "The exit’s locked. I’ll have to go up." } },
+  { start: 27.63, end: 31.483, voice: { ru: "Тише! Я только что слышала шаги под кроватью.", en: "Quiet! I just heard footsteps under the bed." } },
+  { start: 40.73, end: 44.17, voice: { ru: "Весь отель… Они за мной следили.", en: "The whole hotel… They’ve been watching me." } },
+  { start: 52.538, end: 56.858, voice: { ru: "Ой! Потише, пожалуйста. Он опять начнёт играть.", en: "Oh! Keep your voice down, please. He’ll start playing again." } },
+  { start: 66.55, end: 69.54, voice: hotelStops[8].voice },
+  { start: 69.91, end: 72.23, voice: { ru: "Это... мой голос.", en: "That’s… my voice." } },
+  { start: 72.32, end: 76.88, voice: { ru: "Одну душу за ключ. Я не знала, что так будет!", en: "One soul for a key. I didn’t know this would happen!" } },
+  { start: 90.307, end: 92.307, voice: hotelStops[13].voice },
+  { start: 92.714, end: 95.114, voice: { ru: "В зеркале он ещё дышит.", en: "He’s still breathing in the mirror." } },
+  { start: 119.709, end: 123.549, voice: hotelStops[17].voice },
 ];

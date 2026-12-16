@@ -25,6 +25,7 @@ export const site = SiteConfig.parse({
       href: "/projects",
       children: [
         { label: "Media Manipulator", href: "/projects/media-manipulator" },
+        { label: "Sicilia", href: "/projects/sicilia" },
         { label: "Сумрак", href: "/projects/sumrak" },
         { label: "Сумрак Hotel", href: "/projects/sumrak-hotel" },
         { label: "CreaTV", href: "/projects/creatv" },
@@ -69,7 +70,7 @@ export const site = SiteConfig.parse({
       ctaEmail: "Email",
       ctaResume: "Resume",
       ctaBuilding: "See what I'm building",
-      buildingHeading: "What I'm building now",
+      buildingHeading: "My media toolkit",
       readCaseStudy: "Read the case study",
       flagshipHeading: "Flagship projects",
       workHeading: "Work history",
@@ -102,9 +103,9 @@ export const site = SiteConfig.parse({
       },
       projects: {
         title: "Projects",
-        intro: "What I'm building now, my flagship products, and earlier work.",
+        intro: "Play my games, watch the trailers and explore my software projects.",
         description:
-          "Projects by Mitchell Wintrow: Media Manipulator, Сумрак, CreaTV, and earlier mobile and web apps.",
+          "Play Sicilia and Sumrak Hotel or watch their trailers. Explore Media Manipulator, Сумрак and other projects by Mitchell Wintrow.",
       },
       privacy: {
         title: "Privacy",
@@ -116,7 +117,7 @@ export const site = SiteConfig.parse({
         title: "Mitch Wintrow — Senior Software Engineer",
         intro: "",
         description:
-          "Mitchell Wintrow builds mobile ad tech at People Inc. and ships Media Manipulator and Сумрак. Projects, work history, writing and contact.",
+          "Explore Mitch Wintrow’s projects, from Sicilia and Sumrak Hotel to Media Manipulator and Сумрак. Watch the game trailers and try both games online.",
       },
     },
     labels: {

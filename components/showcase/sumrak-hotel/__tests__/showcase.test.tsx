@@ -9,6 +9,8 @@ import { HotelShowcase } from "..";
 // Layout is covered in the browser. Avoid invoking Next's Tailwind pipeline from jsdom.
 vi.mock("../hotel.module.css", () => ({ default: {} }));
 
+vi.mock("@/components/showcase/game-cinema.module.css", () => ({ default: {} }));
+
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 let container: HTMLDivElement;
@@ -37,11 +39,14 @@ afterEach(() => {
 });
 
 describe("the Сумрак Hotel showcase", () => {
-  it("keeps media idle, endings hidden and the future play address unlinked", () => {
+  it("offers live play and the public archive while keeping media idle and endings hidden", () => {
     expect(find("audio[src], video[src], video source[src]")).toBeNull();
     expect(find("#rooms details[open]")).toBeNull();
     expect(find("h1").textContent).toContain("Sumrak Hotel");
-    expect(find(`a[href*="${hotel.host}"]`)).toBeNull();
+    expect(find(`header a[href="${hotel.url}"]`)).toBeTruthy();
+    expect(find(`header a[href="${hotel.archive}"]`)).toBeTruthy();
+    expect(find(`footer a[href="${hotel.url}"]`)).toBeTruthy();
+    expect(container.textContent).not.toMatch(/coming soon|lichtenau/i);
     expect(find('[data-track="hotel.trailer"]').getAttribute("href")).toBe(hotel.film.src);
   });
 
@@ -86,7 +91,7 @@ describe("the Сумрак Hotel showcase", () => {
     seek(67);
     expect(find("dialog p[lang=ru]").textContent).toBe(hotelStops[8].voice.ru);
     expect(find("dialog p[lang=ru] + p").textContent).toBe(hotelStops[8].voice.en);
-    seek(72);
+    seek(72.25);
     expect(find("dialog p[lang=ru]")).toBeNull();
     click('button[aria-label="Close trailer"]');
     expect(find<HTMLDialogElement>("dialog").open).toBe(false);

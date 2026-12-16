@@ -19,7 +19,8 @@ const abs = (route: string) => (route === "/" ? site.baseUrl : `${site.baseUrl}$
 
 /** Extra search terms per slug, beyond names, slugs and tech. */
 const ALIASES: Record<string, string[]> = {
-  "sumrak-hotel": ["Sumrak Hotel", "Сумрак Hotel", "Отель Сумрак", "horror FPS", "browser game", "cryptids", "Russian practice", "gameplay trailer", "The Night Register", "Obsidian", "Mr. Wintrow"],
+  sicilia: ["Sicily", "Sicilia", "Mitch", "Alina", "open-world game", "Nazaré", "Nazare", "Portugal", "Balestrate", "Palermo", "Etna", "The Long Way Home", "gameplay trailer"],
+  "sumrak-hotel": ["The Fourteenth Bell", "Kalinobrod", "Sumrak Hotel", "Сумрак Hotel", "Отель Сумрак", "horror FPS", "browser game", "cryptids", "Russian practice", "gameplay trailer", "The Night Register", "Obsidian", "Mr. Wintrow"],
   sumrak: ["Sumrak", "Сумрак", "Russian learning", "language learning", "ТРКИ", "TORFL", "FSRS", "creepypasta", "Alina", "ElevenLabs", "voice clone", "Mr. Wintrow", "Obsidian"],
   "media-manipulator": ["Darkroom", "Content Studio", "video editor", "media converter", "AI restoration", "document scan", "MCP", "AI app connector", "Claude connector", "ChatGPT connector"],
   creatv: ["CreaTV Studio", "creator platform", "video platform", "streaming", "creatv.io"],
@@ -100,7 +101,8 @@ function blogPostOutline(post: InternalBlogPost): string {
 }
 
 const projectNotes = (p: Project) => [
-  p.slug === "sumrak-hotel" ? "The browser game is coming soon. Visitors can watch the trailer and try Russian voice samples on the project page. Сумрак is the separate language app." : "",
+  p.slug === "sicilia" ? "Mitch’s current game focus. Play at https://sicilia.winapps.io/ or browse /watch/ for films and photos. Salzburg and western Colorado are planned." : "",
+  p.slug === "sumrak-hotel" ? "The game is live at https://sumrak-hotel.winapps.io/. The public /watch/ archive has films and screenshots. The project page has the new gameplay trailer and Russian voice clips. Сумрак is the separate language app." : "",
   `Status: ${p.status}; ${p.role}; ${formatDateRange(p.start, p.end, present)}.`,
   p.slug === "sumrak" ? "Сумрак is private today: there is no public repo or download yet. A Google Play release is coming, with the App Store after that; there is no release date." : "",
   p.slug === "creatv" ? "CreaTV is on hold (paused) while Mitch focuses on Media Manipulator. Never describe it as his current focus." : "",
@@ -173,7 +175,7 @@ export function factsMarkdown(): string {
     "- Mirror Inc.: the contract ended in Aug 2025. Mirror is a past role only.",
     `- Education: ${profile.education.map((e) => `${e.school}, ${e.credential}`).join("; ")}. Mitch does not hold a college degree; never say or imply that he does.`,
     "- Double Raven Solutions: Mitch is the founding engineer and sole engineer, part-time alongside People Inc. He is not a co-founder; the founder runs the business side.",
-    "- Main product focus: Media Manipulator, alongside Сумрак. CreaTV is on hold.",
+    "- Mitch’s current focus is Sicilia. He also builds Media Manipulator, Сумрак and Сумрак Hotel. CreaTV is on hold.",
     "- Mitch's ElevenLabs voices (public, anyone can use them): \"Mr. Wintrow\" for narration https://elevenlabs.io/app/voice-lab/share/437b6c647ef328e2535d05d610a2cc1f1813a37ba51d58b502d655f8e1ed97f7/HQ4Xi3gPf8Q6bJUlao6z and \"Obsidian\" for characters https://elevenlabs.io/app/voice-lab/share/98f56dc987320f0d940cd99d45980b44a5b07a67a621c0f0cc4f091d2087b97a/QjEdRoRdZC2i3ncmFpNy",
     "- Never give dollar figures or percentages for People Inc revenue impact; describe it qualitatively.",
     "",
@@ -199,10 +201,10 @@ export function buildWinnyDocs(previous: (file: string) => string | undefined): 
       category: "home",
       notes: [
         "Home page: hero, the Media Manipulator feature with its launch film, flagship projects, work history, more projects, writing, skills.",
-        "What Mitch is building now: Media Manipulator. Flagships: Сумрак, MM Admin (Media Manipulator's web dashboards, Android app and monitor), and CreaTV (on hold).",
+        "Mitch is focused on Sicilia and also builds Сумрак Hotel and Media Manipulator. Flagships: Сумрак, MM Admin (Media Manipulator's web dashboards, Android app and monitor), and CreaTV (on hold).",
       ],
       keywords: [profile.name, profile.shortName, "WinApps", "home", ...withPages.map((p) => p.name)],
-      links: [abs("/projects/media-manipulator"), abs("/projects"), abs("/portfolio"), abs("/contact")],
+      links: [abs("/projects/sicilia"), abs("/projects/sumrak-hotel"), abs("/projects/media-manipulator"), abs("/projects"), abs("/portfolio"), abs("/contact")],
       snapshot: [profile.positioning, ...profile.bio].join("\n\n"),
     })
   );

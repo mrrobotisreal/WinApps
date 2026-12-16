@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
-import { ChevronsLeftRight } from "lucide-react";
-import { cryptids, discoveries, studies } from "@/content/sumrak-hotel";
+import { ArrowUpRight, ChevronsLeftRight } from "lucide-react";
+import { cryptids, discoveries, hotel, studies } from "@/content/sumrak-hotel";
 import { Sample, Watch } from "./player";
 import styles from "./hotel.module.css";
 
@@ -44,12 +44,17 @@ export function Comparison() {
     <section id="graphics" data-section="graphics" aria-labelledby="graphics-title" className={styles.graphics}>
       <div className={styles.shell}>
         <div className={styles.reelTitle}>
-          <h2 id="graphics-title">Stone and brass</h2>
-          <Watch reel label="Watch the graphics reel" />
+          <h2 id="graphics-title">How the hotel changed</h2>
+          <Watch reel label="Watch Stone and Brass" />
         </div>
         <p className={styles.deck}>
-          I’m still working on the hotel’s graphics. Drag the handle to compare two builds, or watch the same camera move through both lobbies.
+          These early studies compare the original 0.8.0 hotel with builds 0.8.6 and 0.8.7.
+          Drag the handle over the picture. For newer work, visit the archive to see the guests’ expressions,
+          their hand gestures and the trams in Kalinobrod.
         </p>
+        <a href={hotel.archive} className={styles.backlink} data-track="game.archive:sumrak-hotel">
+          Browse all films and screenshots <ArrowUpRight size={17} aria-hidden />
+        </a>
         <div className={styles.scenes} role="group" aria-label="Compare a scene">
           {studies.map((item) => (
             <button

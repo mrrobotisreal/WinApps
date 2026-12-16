@@ -1,14 +1,19 @@
 /** Shared by the game showcase, structured metadata, and portfolio exports. */
+const url = "https://sumrak-hotel.winapps.io/";
+
 export const hotel = {
-  slug: "sumrak-hotel",
-  host: "sumrak-hotel.winapps.io",
+  url,
+  archive: url + "watch/",
+  score: "The Night Register",
+  slug: "sumrak-hotel" as const,
+  host: new URL(url).host,
   name: "Сумрак Hotel",
   film: {
-    title: "The Night Register",
+    title: "The Fourteenth Bell",
     seconds: 138,
     src: "/sumrak-hotel/trailer.mp4",
     poster: "/sumrak-hotel/poster.jpg",
-    alt: "From a midnight check-in to a helicopter escape at dawn. A gameplay trailer narrated in English and Russian.",
+    alt: "Sumrak Hotel gameplay trailer. A clerk counts the tolls of a submerged bell as you climb fifteen floors and fly to Kalinobrod.",
   },
   reel: {
     title: "Stone and Brass",
@@ -39,8 +44,13 @@ export const cryptids = [
 export const discoveries = [
   {
     title: "A knock at the door",
-    image: "guests", alt: "Two guests speak from their bed in room 107, with Russian and English captions.",
+    image: "guests", alt: "A guest sits up in room 514, asking you to keep your voice down.",
     body: "You can open a numbered door or sprint through it. Guests occupy 88 rooms, including 16 with two speakers. Some guests lunge into the hall. Others are pinned to their beds by roots. Eight more rooms hold a Weeping Woman. Hurting a guest won’t help you clear a floor.",
+  },
+  {
+    title: "A second listen",
+    image: "replay", alt: "An older guest raises a hand to her chest as the man in the next bed listens in room 212.",
+    body: "Watch a guest’s hands and eyes as you move around the room. When they finish speaking, hold B to look closer. Y replays the line with the same gestures and U slows it to three-quarter speed.",
   },
   {
     title: "Koala Power and supplies",
@@ -49,13 +59,18 @@ export const discoveries = [
   },
   {
     title: "Dinner service",
-    image: "service", alt: "Two chefs at a gas range in the restaurant kitchen.",
+    image: "service", alt: "A pan of red sauce simmers over a gas flame in the restaurant kitchen.",
     body: "The kitchens on 1 and 8 are quiet. Chefs cook for guests on 2 and 11. Creatures feed on 5 and 15. Switch on the burners, open a fridge or check the walk-in freezer on every kitchen floor except 5. A serving restores up to five health. The menu changes with each new run.",
   },
   {
-    title: "The cinema and pool",
-    image: "cinema", alt: "A lighthouse beam crosses the cinema screen during The Last Light.",
-    body: "On 3, 7, 12 and 14 you can watch The Last Light, a 40-second film that loops while the hotel stays active. On 4, 6, 10 and 13 you can open lockers, turn on the showers and dive from the shallows to a depth of 3.95 meters. Surface within 30 seconds to keep your health.",
+    title: "A film inside the game",
+    image: "cinema", alt: "A lighthouse and the red eclipse light the screen of the hotel cinema.",
+    body: "On 3, 7, 12 and 14 you can watch The Last Light, a 40-second film that loops while the hotel stays active. Press E in the center aisle for a clear view. Press it again to get up.",
+  },
+  {
+    title: "Below the pool",
+    image: "water", alt: "Light falls through the glass roof onto the Winter Garden pool.",
+    body: "On 4, 6, 10 and 13, follow the Russian word above the water down to the mosaic. Each pool hides a different encounter. Look for lilies, a pulse, three notes and a suitcase. You have thirty seconds of air.",
   },
 ];
 
@@ -69,7 +84,7 @@ export const secrets = [
     body: "Listen for tapping behind the bookcase. Twelve operators watch the hotel on nine recorded channels and one live camera. If the staff are unharmed, Detective Gromov hands you his calling card. You can read both sides in Russian or English.",
   },
   {
-    title: "Two roofs in Lichtenau",
+    title: "Two roofs in Kalinobrod",
     body: "Base calls you to the amber lights on the west bank. Carry Gromov’s card and he directs you to the blue lights by the clock tower on the east bank. Land there to archive the card on the title screen. Your passenger can come with you to either roof.",
   },
 ];
@@ -86,7 +101,7 @@ export const studies = [
     id: "postcard",
     name: "Postcard",
     version: "0.8.7",
-    change: "A postcard lies on the carpet outside the door. You can catch it just after the mirror breaks in the trailer.",
+    change: "A postcard lies on the carpet outside the door.",
     quotation: { ru: "Буду ждать тебя у лестницы. Родная моя…", en: "I’ll wait for you by the stairs. My darling…" },
   },
 ];
@@ -99,6 +114,8 @@ export const controls = [
       ["Shift / Space / C", "Sprint, jump or crouch. In the pool, rise with Space and dive with C."],
       ["E", "Open doors, interact with objects, hug a koala or board the helicopter"],
       ["F / Q / Z", "Toggle the flashlight, drink a draught or take a serving"],
+      ["Hold B", "Look closer. Use the wheel or + and − to zoom."],
+      ["Y / U", "Replay a guest’s words or slow their delivery while looking closer."],
       ["M or Tab / G", "Open the map, then cycle its levels with G"],
       ["J / T", "Open the register, then toggle the translation with T"],
       ["← / →", "Turn the pages of the register"],

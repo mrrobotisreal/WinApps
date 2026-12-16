@@ -1,12 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronDown, Images } from "lucide-react";
 import { sumrakHotel } from "@/content/projects/sumrak-hotel";
 import { controls, hotel, secrets } from "@/content/sumrak-hotel";
 import { Comparison, Cryptids, Rooms } from "./gallery";
 import { HotelPlayer, Sample, Watch } from "./player";
 import { Register } from "./register";
 import styles from "./hotel.module.css";
+
+function EnterGame() {
+  return (
+    <a href={hotel.url} className={styles.enter} data-track="game.play:sumrak-hotel">
+      Play now <ArrowUpRight size={18} aria-hidden />
+    </a>
+  );
+}
 
 function Arrival() {
   return (
@@ -25,9 +33,14 @@ function Arrival() {
         <p className={styles.genre}>A single-player horror FPS in Russian</p>
         <div className={styles.actions}>
           <Watch />
-          <a href="#register">Explore the hotel <ArrowDown size={17} aria-hidden /></a>
+          <EnterGame />
         </div>
-        <p className={styles.release}>Coming soon <span>·</span> {hotel.host}</p>
+        <div className={styles.release}>
+          <a href="#register">Explore the hotel <ArrowDown size={16} aria-hidden /></a>
+          <a href={hotel.archive} data-track="game.archive:sumrak-hotel">
+            <Images size={17} aria-hidden /> Films &amp; screenshots
+          </a>
+        </div>
         <p className={styles.warning}>The trailer contains sudden scares, flashing lights and loud sounds.</p>
       </div>
     </header>
@@ -92,13 +105,14 @@ function Notes() {
           in the trailer, drawing on pages you can collect as you climb.
         </p>
         <Sample className={styles.theme} src="/sumrak-hotel/theme.m4a" label="Listen to the score The Night Register">
-          <span>Listen to the score <strong>{hotel.film.title}</strong></span>
+          <span>Listen to the score <strong>{hotel.score}</strong></span>
         </Sample>
       </div>
       <div className={styles.reference}>
         <h3>Playing on desktop</h3>
         <p>
-          The game uses a keyboard and mouse. Continue from a floor, the roof or one of three flight checkpoints.
+          Sign in at <a href={hotel.url}>{hotel.host}</a> with a desktop browser, keyboard and mouse.
+          Continue from a floor, the roof or one of three flight checkpoints.
           For listening practice, turn on “Show Russian above English” in Settings.
         </p>
         <details className={styles.disclosure}>
@@ -115,10 +129,10 @@ function Notes() {
         <details className={styles.disclosure}>
           <summary>Film, audio and credits <ChevronDown aria-hidden size={20} /></summary>
           <p>
-            {sumrakHotel.role} · Mitch Wintrow. The trailer combines gameplay, in-engine camera work and cinematics from builds in development.
+            {sumrakHotel.role} · Mitch Wintrow. {hotel.film.title} was captured entirely in build 0.12.9, with gameplay and camera moves inside the game.
           </p>
           <p>
-            <a href={hotel.film.src} download="Sumrak-Hotel.mp4">Download the trailer (MP4, 49 MB)</a><br />
+            <a href={hotel.film.src} download="Sumrak-Hotel-The-Fourteenth-Bell.mp4">Download the trailer (MP4, 49 MB)</a><br />
             Transcripts in <a href="/sumrak-hotel/transcript.en.vtt" download>English</a> and <a href="/sumrak-hotel/transcript.ru.vtt" lang="ru" download>русский</a> (WebVTT)
           </p>
           <p>
@@ -142,7 +156,7 @@ function Notes() {
 
 export function HotelShowcase() {
   return (
-    <article className={styles.hotel}>
+    <article data-game-films="" className={styles.hotel}>
       <HotelPlayer>
         <Arrival />
         <CheckIn />
@@ -154,9 +168,11 @@ export function HotelShowcase() {
         <footer className={styles.roof} data-section="release">
           <Image src="/sumrak-hotel/landing.jpg" alt="" fill unoptimized />
           <div className={styles.shell}>
-            <h2>Coming soon</h2>
-            <p>{hotel.host}</p>
-            <Watch />
+            <h2>Check in after dark</h2>
+            <p>Play in a desktop browser at {hotel.host}.</p>
+            <a className={styles.watch} href={hotel.url} data-track="game.play:sumrak-hotel">
+              Play Sumrak Hotel <ArrowUpRight size={19} aria-hidden />
+            </a>
           </div>
         </footer>
       </HotelPlayer>

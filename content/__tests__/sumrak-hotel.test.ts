@@ -6,20 +6,20 @@ import { getProject } from "@/content/projects";
 import { site } from "@/content/site";
 import { cryptids, discoveries, hotel, studies } from "@/content/sumrak-hotel";
 import { hotelStops } from "@/content/sumrak-hotel-guide";
-import { hotelGameLd } from "@/lib/structured-data";
+import { gameLd } from "@/lib/structured-data";
 
 const project = getProject(hotel.slug)!;
 const files = join(process.cwd(), "public", hotel.slug);
 
 describe("Сумрак Hotel", () => {
-  it("lists the game independently of the app and advertises only the trailer", () => {
+  it("keeps public play and the film archive separate from the language app", () => {
     const path = `/projects/${hotel.slug}`;
     const menu = site.nav.find((item) => item.href === "/projects")!.children!;
     expect(menu.map((item) => item.href)).toEqual(expect.arrayContaining([path, "/projects/sumrak"]));
     expect(project.links.map((link) => link.href)).toContain("/projects/sumrak");
-    expect(project.summary.join(" ")).toContain(`Coming soon to ${hotel.host}`);
-    expect(JSON.stringify(project)).not.toMatch(/https?:\/\/(?:localhost|127\.0\.0\.1|sumrak-hotel\.winapps\.io)/);
-    const game = hotelGameLd(project, profile);
+    expect(project.links.map((link) => link.href)).toEqual(expect.arrayContaining([hotel.url, hotel.archive]));
+    expect(JSON.stringify(project)).not.toMatch(/coming soon|lichtenau|localhost|127\.0\.0\.1/i);
+    const game = gameLd(project, profile);
     expect(game.url).toBe(site.baseUrl + path);
     expect(game.trailer.contentUrl).toBe(site.baseUrl + project.media.film!.src);
   });

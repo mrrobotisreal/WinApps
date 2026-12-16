@@ -421,8 +421,10 @@ describe("experience", () => {
 });
 
 describe("profile and site", () => {
-  it("mentions Alina exactly once, as Ukrainian, on the Сумрак project", () => {
-    const hits = strings(everything).filter(([, s]) => s.includes("Alina"));
+  it("keeps Alina’s mentions within Sicilia and the original Сумрак introduction", () => {
+    const sicilia = projects.find((p) => p.slug === "sicilia")!;
+    expect(sicilia.summary.join(" ")).toContain("Alina");
+    const hits = strings({ ...modules, projects: projects.filter((p) => p !== sicilia) }).filter(([, s]) => s.includes("Alina"));
     expect(hits).toHaveLength(1);
     expect(hits[0][1]).toContain("Ukrainian");
     expect(projects.find((p) => p.slug === "sumrak")?.summary.join(" ")).toContain("Alina");

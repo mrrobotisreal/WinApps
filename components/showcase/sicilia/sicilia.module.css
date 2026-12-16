@@ -1,0 +1,366 @@
+/* The island and hotel use the same OFL fonts. Reuse the files already served by WinApps. */
+@font-face {
+  font-family: Coast;
+  src: url("/sumrak-hotel/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Reel;
+  src: url("/sumrak-hotel/fonts/barlow-condensed-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:global(.bg-background):has(> main > .island) { background-color: #06191e; }
+.island {
+  --sea: #071c21;
+  --deep: #041419;
+  --ivory: #fff7e8;
+  --sand: #ffdf9e;
+  --gold: #8de4d0;
+  --mist: #c8dedb;
+  --edge: #34585a;
+  --brass: #75aba3;
+  --serif: Coast, Georgia, serif;
+  --narrow: Reel, var(--font-geist-sans), sans-serif;
+  --gap: clamp(4.8rem, 8vw, 8.5rem);
+  --gutter: clamp(1.35rem, 5.75vw, 6rem);
+  color-scheme: dark;
+  isolation: isolate;
+  margin-top: -5rem;
+  color: var(--mist);
+  background: var(--sea);
+  font: 400 1.03rem/1.72 var(--font-geist-sans), sans-serif;
+  accent-color: var(--gold);
+  scrollbar-color: var(--brass) var(--sea);
+}
+.island ::selection { background: var(--gold); color: var(--sea); }
+.island :where(h1, h2, h3, p, figure) { margin: 0; }
+.island :is(h1,h2,h3) { font: 600 1em/1.01 var(--serif); color: var(--ivory); text-wrap: balance; }
+.island h2 { font-size: clamp(2.65rem, 4.85vw, 4.7rem); letter-spacing: -.025em; }
+.island h3 { font-size: clamp(2.35rem, 3.36vw, 3.35rem); letter-spacing: -.018em; }
+.island p { max-width: 66ch; text-wrap: pretty; }
+.island :is(button, a, select, summary) { cursor: pointer; transition: background-color .18s, border-color .18s, color .18s; }
+.island :is(button, a, select, summary, audio):focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+.island :is(button, a) svg { flex: none; }
+.island :is(a, button, summary, select, section, h3) { scroll-margin-block: 6.5rem; }
+.island a { text-underline-offset: .23em; }
+.shell { width: min(calc(100% - 2 * var(--gutter)), 76rem); margin-inline: auto; }
+
+/* The Riva tracks along the right half of the frame. Keep its wheels and the horizon in view. */
+.opening {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(39rem, calc(100svh - 5rem), 60rem);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background: var(--sea);
+}
+.coast { position: absolute; inset: 0; z-index: -2; }
+.coast video, .coast img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 82% 55%;
+}
+.coast video[hidden] { display: none; }
+.opening::before, .proposal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, var(--sea), #071c2100 21%),
+    linear-gradient(90deg, #04181ff0 0%, #051c23ce 22%, #061b206b 42%, #061b2000 63%);
+}
+.lead {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 3rem 0 4.1rem;
+  width: clamp(26rem, 42%, 41rem);
+  margin-left: max(1%, (100% - 104rem) / 2);
+  color: var(--ivory);
+  text-align: center;
+}
+.lead > img { width: clamp(4.45rem, 6vw, 6.6rem); }
+.lead h1 { font-size: 6rem; line-height: 1; letter-spacing: -.025em; margin: .16em 0 .22em; }
+.lead p { max-width: 31ch; color: #fffaec; font: 600 clamp(1.58rem, 2.04vw, 2rem)/1.23 var(--serif); text-wrap: balance; }
+.lead h1, .lead p { text-shadow: 0 3px 12px #03161c80; }
+.actions, .watch, .play, .archive, .motion, .explore, .link { display: inline-flex; align-items: center; justify-content: center; }
+.actions { flex-wrap: wrap; gap: .85rem; margin-top: 2.12rem; }
+.play, .watch {
+  min-height: 3.52rem;
+  padding: .83rem 1.48rem;
+  font: 500 1.24rem/1.3 var(--narrow);
+  letter-spacing: .044em;
+  text-transform: uppercase;
+  gap: .6em;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+.play { color: #061a1b; background: var(--gold); }
+.play:hover { background: #bdf9e9; }
+.watch { color: var(--ivory); background: #031c24b5; border-color: #f7f1d5bd; }
+.watch:hover { color: var(--sand); background: #061d22; border-color: var(--sand); }
+.watch span, .link span { font: 500 1rem/1.2 var(--narrow); font-variant-numeric: tabular-nums; color: var(--sand); }
+.archive, .explore, .link { min-height: 44px; gap: .57em; }
+.archive, .explore { font: 500 1.12rem/1.3 var(--narrow); letter-spacing: .037em; }
+.archive { margin-top: 1.2rem; color: var(--ivory); }
+.explore { position: absolute; inset: auto auto 1.5rem 4.5%; color: var(--ivory); }
+.archive:hover, .explore:hover, .link:hover { text-decoration: underline; color: var(--sand); }
+.motion {
+  position: absolute;
+  right: 1.6rem;
+  top: 1.4rem;
+  color: var(--ivory);
+  background: #05181dd6;
+  border: 1px solid #d0e5dc94;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 50%;
+}
+.motion:hover { color: var(--gold); background: var(--sea); }
+.link { font-weight: 600; font-size: .96rem; margin-top: 1.25rem; color: var(--gold); }
+
+/* Two travellers, their route and a scene from the film. */
+.story, .travel, .credits > .shell, .scene {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: clamp(2rem, 6.5vw, 6rem);
+}
+.story, .travel, .credits { padding-block: var(--gap); }
+.story p, .scene p, .proposal p, .travel p, .credits p { margin-top: 1.17rem; }
+.story figcaption { margin-top: .83rem; color: #afc9c6; font-size: .91rem; text-wrap: pretty; }
+.story img, .scene img, .travel img { display: block; width: 100%; height: auto; }
+.atlas { background: #0b292e; padding-block: var(--gap); }
+.mapHeading { display: flex; justify-content: space-between; align-items: end; gap: 1.17rem 3rem; margin-bottom: 2.1rem; }
+.mapHeading p { max-width: 40ch; }
+.map { position: relative; isolation: isolate; width: 100%; background: #08333e; }
+.map img { display: block; width: 100%; height: auto; }
+.pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  color: var(--ivory);
+}
+.pin::before {
+  content: "";
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  background: #123c40;
+  border: 3px solid var(--ivory);
+  border-radius: 50%;
+  box-shadow: 0 3px 6px #041d25a8;
+}
+.pin > span {
+  position: absolute;
+  top: calc(50% + .9rem);
+  display: grid;
+  align-content: center;
+  height: 2.13rem;
+  background: #06232a;
+  border-radius: 3px;
+  padding: 0 .72rem;
+  font: 500 1.12rem/1.12 var(--narrow);
+  white-space: nowrap;
+  letter-spacing: .035em;
+}
+.pin:nth-of-type(4) span, .pin:nth-of-type(5) span { top: auto; bottom: calc(50% + .9rem); }
+.pin:is(:hover,:focus-visible,[aria-pressed="true"]) span { background: var(--sand); color: var(--sea); }
+.pin[aria-pressed="true"] { z-index: 1; }
+.pin[aria-pressed="true"]::before { background: var(--sand); border-color: var(--deep); width: 1.46rem; height: 1.46rem; }
+.map button:focus-visible { outline-color: var(--deep); outline-offset: 0; }
+.navigator { display: flex; align-items: center; padding: .8rem 0; gap: .85rem; border-bottom: 1px solid var(--edge); scroll-margin-top: 5.5rem; }
+.navigator button { display: grid; place-items: center; min-width: 44px; height: 44px; color: var(--gold); }
+.navigator button:hover { background: var(--sea); }
+.navigator select {
+  padding: .57rem 1.23rem .57rem .87rem;
+  background: var(--sea);
+  color: var(--ivory);
+  min-height: 44px;
+  min-width: 0;
+  border: 1px solid var(--brass);
+  font: 500 1.15rem/1.2 var(--narrow);
+  letter-spacing: .02em;
+}
+.navigator > span { margin-left: auto; font: 500 1.12rem/1.4 var(--narrow); font-variant-numeric: tabular-nums; color: var(--mist); white-space: nowrap; }
+.scene { grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 4.4vw, 4.2rem); margin-top: clamp(2rem, 4.4vw, 4.2rem); }
+.frame { background: var(--sea); }
+.scene .region { color: var(--sand); font: 500 1.12rem/1.4 var(--narrow); letter-spacing: .075em; text-transform: uppercase; margin-top: .5rem; }
+.scene .hint { font-size: .935rem; color: var(--mist); }
+.scene .link { margin-top: .91rem; }
+.scene .link span, .proposal .link span { letter-spacing: .03em; }
+
+/* The full beach is visible beside the story. */
+.proposal {
+  position: relative;
+  isolation: isolate;
+  background: var(--sea);
+  padding-block: clamp(6rem, 10.5vw, 12rem);
+}
+.beach { position: absolute; z-index: -2; inset: 0 0 0 25%; }
+.beach img { object-fit: cover; object-position: 50% 45%; }
+.proposal::before {
+  background: linear-gradient(90deg, var(--sea) 25%, #071c21d9 35%, transparent 53%),
+    linear-gradient(to top, #071c21ab, transparent 23%);
+}
+.proposal .shell > div { max-width: min(39%, 27rem); }
+.proposal p { color: var(--ivory); }
+.rings { display: block; position: relative; width: 6.5rem; margin-right: .42rem; }
+.rings img { width: 100%; height: auto; }
+.rings svg { position: absolute; inset: 0; margin: auto; padding: .48rem; background: #04191ecf; border-radius: 50%; color: var(--ivory); }
+.link:hover .rings svg { background: var(--sea); color: var(--gold); }
+.travel, .credits > .shell { align-items: start; }
+.travel .play { margin-top: 1.65rem; }
+.travel .advisory { font-size: .9rem; }
+.travel h3 { margin-top: 1.7rem; }
+.island details { margin-top: 1.85rem; border-block: 1px solid var(--edge); }
+.island summary { color: var(--ivory); display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; min-height: 56px; font-weight: 600; }
+.island summary:hover { color: var(--gold); }
+.island summary::-webkit-details-marker { display: none; }
+.island details[open] summary svg { rotate: 180deg; }
+.island details[open] { padding-bottom: 1.5rem; }
+.island dl > div { display: grid; grid-template-columns: 26% 1fr; gap: .8rem; font-size: .94rem; padding-block: .5rem; }
+.island dt { font-weight: 600; color: var(--sand); }
+.island details a { color: var(--gold); text-decoration: underline; }
+.credits { background: var(--deep); }
+.credits audio { max-width: 100%; width: 100%; margin-top: 1.38rem; }
+
+@media (max-aspect-ratio: 7/5) and (min-width: 57.01rem) {
+  .opening { min-height: min(60vw, 54rem); }
+  .coast video, .coast img { object-position: 62% center; }
+}
+@media (max-width: 70rem) {
+  .lead { width: min(45%, 29rem); margin-left: 1.8%; }
+  .lead p { max-width: 27ch; }
+  .play, .watch { padding-inline: 1.06rem; font-size: 1.12rem; }
+  .actions { gap: .65rem; }
+  .story, .travel, .credits > .shell { gap: 4vw; }
+  .pin span { font-size: 1rem; padding: 0 .55rem; }
+  .mapHeading { align-items: center; }
+  .mapHeading p { max-width: 32ch; }
+}
+@media (max-width: 57rem) {
+  .island { --gap: 4.75rem; font-size: 1rem; }
+  .opening { min-height: 32rem; }
+  .coast video, .coast img { object-position: 73% center; }
+  .lead { padding: 2.8rem 0 4rem; width: 48%; }
+  .lead > img { width: 3.85rem; }
+  .lead h1 { font-size: 5.3rem; }
+  .lead p { font-size: 1.45rem; }
+  .play, .watch { padding-inline: .79rem; min-height: 3.2rem; font-size: 1rem; }
+  .actions { gap: .5rem; margin-top: 1.56rem; }
+  .archive { margin-top: .81rem; }
+  .explore { bottom: .88rem; }
+  .travel, .story, .credits > .shell { grid-template-columns: 1fr; gap: 2.4rem; }
+  .scene { grid-template-columns: 1fr; gap: 1.74rem; }
+  .mapHeading { display: block; }
+  .mapHeading p { margin-top: 1.15rem; max-width: 60ch; }
+  .pin:nth-of-type(5) span { top: calc(50% + .9rem); bottom: auto; }
+  .proposal .shell > div { max-width: 42%; }
+  .proposal { padding-block: 4.8rem; }
+}
+@media (max-width: 47.999rem), (max-width: 64rem) and (max-aspect-ratio: 5/6) {
+  .opening {
+    --vista: clamp(58vw, 50svh - 2.5rem, 96vw);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: min(100svh - 5rem, 64rem);
+  }
+  .coast { bottom: auto; height: var(--vista); }
+  .coast img, .coast video { object-position: 91.5% 58%; }
+  .opening::before { background: linear-gradient(#071c2100 calc(.74 * var(--vista)), var(--sea) var(--vista)); }
+  .lead { margin: auto auto 0; padding: calc(.91 * var(--vista)) 1rem 4.6rem; width: 100%; }
+  .lead > img { width: 3.72rem; }
+  .lead h1 { margin: .05em 0 .17em; font-size: clamp(4.72rem, 21vw, 5.8rem); }
+  .lead p { font-size: clamp(1.41rem, 5.96vw, 1.67rem); max-width: 30ch; }
+  .actions { margin-top: 1.35rem; }
+  .archive { font-size: 1.045rem; margin-top: .62rem; }
+  .explore { font-size: 1rem; inset: auto auto 1rem 50%; transform: translateX(-50%); white-space: nowrap; }
+  .motion { right: .98rem; top: 1rem; bottom: auto; }
+}
+@media (max-width: 47.999rem) {
+  .island { --gutter: clamp(1.25rem, 5.7vw, 2.52rem); --gap: 4rem; }
+  .island h2 { font-size: clamp(2.5rem, 9.45vw, 3.85rem); }
+  .island h3 { font-size: 2.2rem; }
+  .proposal { padding: max(57vw, 16rem) 0 2.2rem; }
+  .beach { inset: 0 0 auto; height: max(65vw, 18rem); }
+  .beach img { object-position: 52% 53%; }
+  .proposal::before { background: linear-gradient(transparent 0%, #071c2100 max(38vw, 10rem), var(--sea) max(65vw, 18rem)); }
+  .proposal .shell > div { max-width: none; }
+  .map { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
+  .navigator { gap: .62rem; }
+  .navigator select { flex: 1; }
+  .mapHeading { margin-bottom: 1.66rem; }
+  .scene { margin-top: 1.72rem; gap: 1.5rem; }
+  .credits summary { gap: .61rem; }
+}
+@media (max-width: 43rem) {
+  .pin { min-width: 2rem; width: 2rem; height: 2rem; }
+  .pin::before { width: .91rem; height: .91rem; border-width: 2px; }
+  .pin[aria-pressed="true"]::before { width: 1.12rem; height: 1.12rem; }
+  .pin span {
+    opacity: 0;
+    pointer-events: none;
+    height: 1.77rem;
+    font-size: .94rem;
+    top: auto;
+    bottom: calc(50% + .85rem);
+    color: var(--sea);
+  }
+  .pin[aria-pressed="true"] span, .pin:focus-visible span { opacity: 1; }
+  .pin:nth-of-type(3) span { top: calc(50% + .75rem); bottom: auto; }
+  .pin:nth-of-type(4) span { bottom: calc(50% + .75rem); }
+  .pin:first-of-type span { left: -.35rem; }
+  .pin:last-of-type span { right: -.35rem; }
+  .pin:nth-of-type(3) { transform: translate(-50%, -12%); }
+  .pin:nth-of-type(4) { transform: translate(-50%, -88%); }
+  .pin:nth-of-type(3)::before { transform: translateY(-.76rem); }
+  .pin:nth-of-type(4)::before { transform: translateY(.76rem); }
+}
+@media (max-width: 24.5rem) {
+  .lead { padding-inline: .65rem; }
+  .actions { gap: .45rem; }
+  .play, .watch { padding: .72rem .65rem; min-height: 3rem; }
+  .watch span { font-size: .926rem; }
+  .navigator { gap: .32rem; }
+  .navigator select { padding-inline: .43rem; }
+}
+@media (max-width: 21rem) {
+  .actions .watch span { display: none; }
+  .rings { width: 4.8rem; }
+  .lead p { font-size: 1.3rem; }
+  .island summary { font-size: .94rem; }
+}
+@media (max-width: 32rem) and (max-height: 42rem) {
+  .lead > img { width: 2.85rem; }
+  .lead h1 { font-size: 3.86rem; }
+  .lead p { font-size: 1.24rem; }
+  .actions { margin-top: .86rem; }
+}
+@media (min-width: 25rem) and (max-height: 34rem) and (orientation: landscape) {
+  .opening { display: block; min-height: 0; }
+  .coast { height: 100%; }
+  .opening::before { background: linear-gradient(90deg,#061b21fa 0%,#071c21ae 36%, transparent 82%); }
+  .lead { width: min(62%, 23rem); margin: 0; padding: 1rem .4rem; }
+  .lead h1 { font-size: 3.35rem; margin: .05em 0 .12em; }
+  .lead > img { width: 2.45rem; }
+  .lead p { font-size: 1.26rem; }
+  .explore { display: none; }
+  .actions { margin-top: .72rem; }
+  .actions .play, .actions .watch { min-height: 44px; padding: .57rem .69rem; font-size: 1rem; }
+  .archive { margin-top: .32rem; }
+}

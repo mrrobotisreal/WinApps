@@ -1,7 +1,9 @@
+import { GameFilms } from "@/components/home/game-films";
+import { isGame } from "@/content/games";
 import Layout from "@/components/layout";
 import { HomeHero } from "@/components/home/home-hero";
 import { GlowFilm } from "@/components/home/home-film";
-import { HomeBuilding, HomeFlagships, HomeMoreProjects, HomeSkills, HomeWork, HomeWriting, HotelFeature } from "@/components/home/home-sections";
+import { HomeBuilding, HomeFlagships, HomeMoreProjects, HomeSkills, HomeWork, HomeWriting } from "@/components/home/home-sections";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { AnalyticsPageView, JsonLd, PromoSlot } from "@/components/site";
 import { blog } from "@/content/blog";
@@ -28,7 +30,7 @@ export const metadata = createMetadata({
 export default function Home() {
   const hero = projectsByTier("hero")[0];
   const flagships = projectsByTier("flagship");
-  const more = projects.filter((p) => (p.tier === "standard" || p.tier === "archive") && p.slug !== "sumrak-hotel");
+  const more = projects.filter((p) => (p.tier === "standard" || p.tier === "archive") && !isGame(p.slug));
 
   return (
     <Layout>
@@ -37,17 +39,17 @@ export default function Home() {
       <div className="wa-show-winapps wa-motion-always">
         <ScrollProgress />
         <div className="container mx-auto space-y-16 px-4 py-8 sm:space-y-20">
-          <div data-section="promo-top">
-            <PromoSlot id="home-top" page="home" />
-          </div>
           <div className="space-y-8">
-            <HomeHero buildingHref={`#${hero.slug}`} />
+            <HomeHero buildingHref="#sicilia" />
             {/* The WinApps promo leads; Media Manipulator's own film plays once, in its section below. */}
             <div data-section="film" className="mx-auto max-w-4xl">
               <GlowFilm film={home.promoFilm} name="WinApps" glow="/winapps-promo-glow.webp" priority beamFrom="var(--show-accent-2)" beamTo="var(--show-lamp)" duration={13} />
             </div>
           </div>
-          <HotelFeature />
+          <GameFilms />
+          <div data-section="promo-top">
+            <PromoSlot id="home-top" page="home" />
+          </div>
           <HomeBuilding project={hero} />
           <HomeFlagships projects={flagships} />
           <HomeWork entries={experience} />

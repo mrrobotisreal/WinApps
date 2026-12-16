@@ -5,13 +5,11 @@ import { MagicCard } from "@/components/magicui/magic-card";
 import { Marquee } from "@/components/magicui/marquee";
 import { InteractiveHoverContent, interactiveHoverClass } from "@/components/magicui/interactive-hover-button";
 import { DateRange, linkClass, Prose, TrackedLink, TrackedNavLink } from "@/components/site";
-import { ArticleVideo } from "@/components/site/article-video";
 import { ShowcaseNumbers } from "@/components/showcase/showcase-numbers";
 import { ShowcaseShot } from "@/components/showcase/showcase-media";
 import { MmJobsCounter } from "@/components/site/mm-jobs-counter";
 import type { BlogPost, Experience, Profile, Project } from "@/content/schema";
 import { showcases } from "@/content/showcase";
-import { sumrakHotel } from "@/content/projects/sumrak-hotel";
 import { site } from "@/content/site";
 import { formatYearMonth } from "@/lib/prose";
 import { slug } from "@/lib/analytics/first-party/shared";
@@ -76,41 +74,6 @@ export function HomeBuilding({ project }: { project: Project }) {
         <div data-section="numbers">
           <ShowcaseNumbers numbers={project.numbers.slice(0, 8)} />
         </div>
-      </div>
-    </section>
-  );
-}
-
-/** Keep the horror trailer on demand. The other portfolio films autoplay muted. */
-export function HotelFeature() {
-  const { slug, name, media } = sumrakHotel;
-  const film = media.film!;
-  return (
-    <section
-      id={slug}
-      data-section="sumrak-hotel"
-      aria-labelledby="hotel-feature-title"
-      className="dark wa-stage grid scroll-mt-24 items-center gap-6 p-4 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
-    >
-      <div className="min-w-0">
-        <ArticleVideo item={film} name={name} className="aspect-video border-[#735437]">
-          <track kind="captions" src="/sumrak-hotel/trailer.en.vtt" srcLang="en" label="English" />
-          <track kind="captions" src="/sumrak-hotel/trailer.ru.vtt" srcLang="ru" label="Русский" />
-          <track kind="chapters" src="/sumrak-hotel/chapters.vtt" srcLang="en" label="Floors" />
-        </ArticleVideo>
-      </div>
-      <div className="space-y-4">
-        <p className="text-sm font-semibold tracking-wide text-[#edbf7d]">Gameplay trailer · 2:18</p>
-        <h2 id="hotel-feature-title" className="text-3xl font-bold tracking-tight text-[#fff3dc] sm:text-4xl">
-          <Link href={`/projects/${slug}`} data-track="card.project:sumrak-hotel" className="hover:underline">{name}</Link>
-        </h2>
-        <p className="max-w-lg text-pretty leading-relaxed text-(--show-text)/85">
-          I turned my Russian practice into a horror FPS. The lift hasn’t worked in thirty years. Listen to the guests, find the keys and climb 15 floors to the helicopter.
-        </p>
-        <Link href={`/projects/${slug}`} data-track="cta.game:sumrak-hotel" className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#edbf7d] underline-offset-4 hover:underline">
-          Explore the hotel <ArrowUpRight aria-hidden className="size-5" />
-        </Link>
-        <p className="text-sm text-(--show-text)/70">Game coming soon. The trailer contains sudden scares, flashing lights and loud sounds.</p>
       </div>
     </section>
   );

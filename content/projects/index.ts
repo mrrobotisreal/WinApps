@@ -7,6 +7,7 @@ import { mediaManipulator } from "./media-manipulator";
 import { mmAdmin } from "./mm-admin";
 import { mp3DrivePlayer } from "./mp3-drive-player";
 import { quantumRiver } from "./quantum-river";
+import { sicilia } from "./sicilia";
 import { sumrak } from "./sumrak";
 import { sumrakHotel } from "./sumrak-hotel";
 import { textFormatter } from "./text-formatter";
@@ -15,6 +16,7 @@ import { voizy } from "./voizy";
 /** Every project, validated at import and sorted by `order`. */
 export const projects: Project[] = [
   mediaManipulator,
+  sicilia,
   sumrak,
   sumrakHotel,
   creatv,

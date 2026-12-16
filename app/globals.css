@@ -885,3 +885,40 @@ html[data-magicui-theme-vt="active"]::view-transition-group(root) {
   --wa-consent-on-fill: #0A0A0A;
   --wa-consent-ink: #FB923C;
 }
+
+/* Leave the edges of game films clear for playback, fullscreen and scene navigation.
+   The launcher uses the same .container as the sticky navigation. */
+body:has(main [data-game-films]) {
+  & .winny-launcher {
+    display: flex;
+    position: fixed;
+    inset: 1.125rem 0 auto;
+    z-index: 75;
+    justify-content: flex-end;
+    padding-right: 6.5rem;
+    pointer-events: none;
+  }
+  & button[data-track="winny"] {
+    position: static;
+    pointer-events: auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: #fdba74;
+    background: transparent;
+    box-shadow: none;
+  }
+  & button[data-track="winny"]:hover { color: #fff3dc; background: #ffffff17; }
+  & button[data-track="winny"] span,
+  &:has([data-slot="sheet-content"]) .winny-launcher { display: none; }
+  & [data-section="winny"] {
+    top: 5.25rem;
+    bottom: auto;
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+  }
+  @media (min-width: 48rem) {
+    & [data-section="nav"] > .container { padding-right: 4.25rem; }
+    & .winny-launcher { padding-right: 1rem; }
+  }
+}

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { GameFilms } from "@/components/home/game-films";
+import { isGame } from "@/content/games";
 import Layout from "@/components/layout";
-import { FlagshipCard, HomeHeading, HotelFeature, MoreProjectsGrid } from "@/components/home/home-sections";
+import { FlagshipCard, HomeHeading, MoreProjectsGrid } from "@/components/home/home-sections";
 import { GlowFilm } from "@/components/home/home-film";
 import { LightRays } from "@/components/magicui/light-rays";
 import { InteractiveHoverContent, interactiveHoverClass } from "@/components/magicui/interactive-hover-button";
@@ -23,6 +25,7 @@ const { home, labels, pages } = site.copy;
  */
 const AVATARS: Record<string, string> = {
   "media-manipulator": "/media-manipulator/mm-icon-192.webp",
+  sicilia: "/sicilia/cala.svg",
   sumrak: "/sumrak/icon-256.webp",
   "sumrak-hotel": "/sumrak-hotel/seal.svg",
   creatv: "/projects/avatars/creatv.webp",
@@ -51,7 +54,7 @@ export const metadata = createMetadata({
 export default function ProjectsPage() {
   const hero = projectsByTier("hero")[0];
   const flagships = projectsByTier("flagship");
-  const more = [...projectsByTier("standard"), ...projectsByTier("archive")].filter((p) => p.slug !== "sumrak-hotel");
+  const more = [...projectsByTier("standard"), ...projectsByTier("archive")].filter((p) => !isGame(p.slug));
   const mm = showcases[hero.slug];
   return (
     <Layout>
@@ -76,6 +79,8 @@ export default function ProjectsPage() {
             </Marquee>
           </section>
 
+          <GameFilms />
+
           <section data-section="building" aria-labelledby="projects-building" className="space-y-6">
             <HomeHeading id="projects-building">{home.buildingHeading}</HomeHeading>
             <div className="wa-show-mm dark wa-stage wa-stage-hero grid items-center gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
@@ -95,8 +100,6 @@ export default function ProjectsPage() {
               )}
             </div>
           </section>
-
-          <HotelFeature />
 
           <section data-section="flagships" aria-labelledby="projects-flagships" className="space-y-6">
             <HomeHeading id="projects-flagships">{home.flagshipHeading}</HomeHeading>

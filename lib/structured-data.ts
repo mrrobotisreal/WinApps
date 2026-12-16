@@ -3,6 +3,8 @@
  */
 import type { Experience, InternalBlogPost, Profile, Project } from "@/content/schema";
 import { site } from "@/content/site";
+import { isGame } from "@/content/games";
+import { island } from "@/content/sicilia";
 import { hotel } from "@/content/sumrak-hotel";
 
 const abs = (path: string) => (path === "/" ? site.baseUrl : `${site.baseUrl}${path}`);
@@ -36,30 +38,37 @@ export function softwareApplicationLd(project: Project, author: Profile) {
   };
 }
 
-export function hotelGameLd(project: Project, author: Profile) {
-  const { film } = hotel;
+export function gameLd(project: Project, author: Profile) {
+  const isHotel = project.slug === hotel.slug;
+  if (!isGame(project.slug)) throw new Error("Expected a game project");
+  const game = { sicilia: island, "sumrak-hotel": hotel }[project.slug];
+  const { film } = game;
   return {
     "@context": "https://schema.org",
     "@type": "VideoGame",
-    name: hotel.name,
-    alternateName: project.name,
+    name: game.name,
+    ...(isHotel ? { alternateName: project.name } : {}),
+    sameAs: game.url,
+    potentialAction: { "@type": "PlayAction", target: game.url },
+    subjectOf: game.archive,
     description: project.seo.description,
     url: abs(`/projects/${project.slug}`),
     image: abs(film.poster),
     author: { "@type": "Person", name: author.name, url: site.baseUrl },
     gamePlatform: "Desktop web browser",
     playMode: "https://schema.org/SinglePlayer",
-    genre: ["Horror", "First-person shooter"],
-    inLanguage: ["ru", "en"],
+    genre: isHotel ? ["Horror", "First-person shooter"] : ["Open world", "Driving", "Adventure"],
+    inLanguage: isHotel ? ["ru", "en"] : ["en"],
     trailer: {
       "@type": "VideoObject",
       name: `${project.name} — ${film.title}`,
       description: film.alt,
       duration: `PT${film.seconds}S`,
-      dateCreated: "2026-12-14",
+      dateCreated: "2026-12-16",
+      uploadDate: "2026-12-16",
       contentUrl: abs(film.src),
       thumbnailUrl: abs(film.poster),
-      inLanguage: ["en", "ru"],
+      inLanguage: isHotel ? ["en", "ru"] : ["en"],
     },
   };
 }

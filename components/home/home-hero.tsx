@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, Mail, Play } from "lucide-react";
+import { Mail, Play } from "lucide-react";
 import { LightRays } from "@/components/magicui/light-rays";
 import { OrbitingCircles } from "@/components/magicui/orbiting-circles";
 import { WordRotate } from "@/components/magicui/word-rotate";
@@ -42,7 +42,7 @@ export function HomeHero({ buildingHref }: { buildingHref: string }) {
     <section data-section="hero" aria-labelledby="home-name" className="dark wa-stage wa-stage-hero px-5 py-10 sm:px-10 sm:py-14 lg:px-14">
       <LightRays count={6} color="rgb(167 139 250 / 0.16)" speed={18} blur={44} length="80%" seed={3} />
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
-        <div className="order-2 space-y-6 text-center lg:order-1 lg:text-left">
+        <div className="space-y-6 text-center lg:text-left">
           <div className="space-y-3">
             <p className="text-xl text-(--show-muted)">{home.greeting}</p>
             <div id="home-name">
@@ -82,10 +82,15 @@ export function HomeHero({ buildingHref }: { buildingHref: string }) {
           </div>
         </div>
 
-        <div className="order-1 flex flex-col items-center gap-5 lg:order-2">
-          <a href="#sumrak-hotel" data-track="cta.hero:sumrak-hotel" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#edbf7d] underline-offset-4 hover:underline">
-            <Play aria-hidden className="size-4 fill-current" /> Sumrak Hotel trailer <ArrowDown aria-hidden className="size-4" />
-          </a>
+        <div className="flex min-w-0 flex-col items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 text-[13px] font-semibold sm:gap-x-5 sm:text-sm underline-offset-4">
+            <a href="#sicilia" data-track="cta.hero:sicilia" className="inline-flex min-h-11 items-center gap-1.5 text-[#89e3d2] hover:underline">
+              <Play aria-hidden className="size-3.5 fill-current" /> Sicilia trailer
+            </a>
+            <a href="#sumrak-hotel" data-track="cta.hero:sumrak-hotel" className="inline-flex min-h-11 items-center gap-1.5 text-[#edbf7d] hover:underline">
+              <Play aria-hidden className="size-3.5 fill-current" /> Sumrak Hotel trailer
+            </a>
+          </div>
           <div aria-hidden="true" className="wa-orbit-stage relative mx-auto grid h-[300px] w-full max-w-[460px] place-items-center sm:h-[440px]">
             <span className="absolute size-40 rounded-full bg-[radial-gradient(circle,rgb(251_146_60/0.35),rgb(167_139_250/0.18)_45%,transparent_70%)] blur-2xl" />
             <Image src="/winapps-icon-320.webp" alt="" width={160} height={160} priority className="relative size-28 sm:size-40" />

@@ -18,6 +18,8 @@ import {
 } from "@/components/site";
 import { MmJobsCounter } from "@/components/site/mm-jobs-counter";
 import { ShowcaseBody } from "@/components/showcase/showcase-body";
+import { SiciliaShowcase } from "@/components/showcase/sicilia";
+import { isGame } from "@/content/games";
 import { HotelShowcase } from "@/components/showcase/sumrak-hotel";
 import { showcaseFor } from "@/content/showcase";
 import { Card, CardContent } from "@/components/ui/card";
@@ -26,7 +28,7 @@ import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { profile } from "@/content/profile";
 import { generateMetadata as createMetadata } from "@/lib/metadata";
-import { breadcrumbLd, hotelGameLd, organizationLd, softwareApplicationLd } from "@/lib/structured-data";
+import { breadcrumbLd, gameLd, organizationLd, softwareApplicationLd } from "@/lib/structured-data";
 
 
 const { labels, pages } = site.copy;
@@ -91,11 +93,13 @@ export default async function ProjectPage({ params }: Params) {
             { name: title, path: `/projects/${project.slug}` },
           ]),
           ...(project.tier === "hero" || project.tier === "flagship" ? [softwareApplicationLd(project, profile)] : []),
-          ...(project.slug === "sumrak-hotel" ? [hotelGameLd(project, profile)] : []),
+          ...(isGame(project.slug) ? [gameLd(project, profile)] : []),
           ...(project.slug === "creatv" ? [organizationLd("CreaTV Ltd", "https://www.creatv.io", profile)] : []),
         ]}
       />
-      {project.slug === "sumrak-hotel" ? (
+      {project.slug === "sicilia" ? (
+        <SiciliaShowcase />
+      ) : project.slug === "sumrak-hotel" ? (
         <HotelShowcase />
       ) : showcase ? (
         <ShowcaseBody project={project} showcase={showcase} title={title} article={article} belowTagline={jobsLine} />

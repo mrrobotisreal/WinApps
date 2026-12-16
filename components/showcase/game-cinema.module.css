@@ -1,0 +1,78 @@
+/* Shared screening room */
+:global(body):has(.screen[open]) { overflow: hidden; }
+.screen {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(76rem, 96vw, calc((100dvh - 9rem) * 16 / 9));
+  max-height: 99dvh;
+  color: var(--ivory);
+  background: transparent;
+  padding: 0;
+}
+.screen::backdrop { background: #010304f2; }
+.cinema { background: #080d0f; }
+.radioCaption { display: none; }
+.cinema header, .cinema footer {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  justify-content: space-between;
+  padding: .6rem 1.1rem;
+}
+.screen .cinema h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+.cinema video { display: block; width: 100%; max-height: 80dvh; aspect-ratio: 16/9; background: black; }
+.cinema :is(a, button) {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  color: var(--ivory);
+}
+.cinema :is(a, button):hover { color: var(--gold); background: var(--edge); }
+.cinema select {
+  background-color: var(--sea);
+  color: var(--ivory);
+  border: 1px solid var(--brass);
+  min-height: 44px;
+  padding: .42rem .74rem;
+  font-size: 1rem;
+  min-width: 0;
+}
+.cinema select { margin-right: auto; }
+.cinema p { font-size: .96rem; padding: .7rem 1rem; color: var(--gold); }
+
+@media (max-width: 47.999rem) {
+  .screen { width: 100%; max-width: 100%; }
+  .cinema header, .cinema footer { padding: .5rem .83rem; gap: .15rem; }
+  .screen .cinema h2 { font-size: 1.55rem; }
+  .cinema select { flex: 1; padding-inline: .44rem; }
+}
+/* Keep native playback controls clear of the bilingual text in the picture. */
+@media (max-width: 47.999rem) and (orientation: portrait) {
+  .cinema video:not(:fullscreen) {
+    height: min(calc(56.25vw + 5rem), calc(100dvh - 9rem));
+    object-fit: contain;
+  }
+  /* Reserve room for two lines in each language so the video never moves. */
+  .radioCaption {
+    display: block;
+    min-height: 7.75rem;
+    padding: .82rem 1rem 0;
+    font-size: 1rem;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--ivory);
+  }
+  .radioCaption:empty { pointer-events: none; }
+  .radioCaption p { text-wrap: balance; }
+  .radioCaption [lang="ru"] { color: var(--gold); font-size: 1.125rem; margin-bottom: .32rem; }
+}
+@media (max-height: 33rem) and (orientation: landscape) {
+  .screen { width: min(98vw, calc((100dvh - 3.1rem) * 16 / 9)); }
+  .cinema video { max-height: calc(100dvh - 3.1rem); }
+  .cinema header { position: absolute; z-index: 1; right: .2rem; top: .1rem; padding: 0; }
+  .cinema header button { background: #050b0dbd; }
+  .cinema footer { padding: .1rem .4rem; }
+  .cinema h2 { position: absolute; overflow: hidden; width: 1px; height: 1px; }
+}

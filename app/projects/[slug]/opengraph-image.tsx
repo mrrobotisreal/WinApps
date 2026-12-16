@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { isGame } from "@/content/games";
 import { projects } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
@@ -16,8 +17,8 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug)!;
-  if (slug === "sumrak-hotel" && project.media.film?.poster) {
-    const poster = await readFile(join(process.cwd(), "public/sumrak-hotel/poster.jpg"));
+  if (isGame(slug) && project.media.film?.poster) {
+    const poster = await readFile(join(process.cwd(), "public", project.media.film.poster));
     return new ImageResponse(
       <div
         style={{
