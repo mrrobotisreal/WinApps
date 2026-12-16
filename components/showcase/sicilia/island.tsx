@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { LightRays } from "@/components/magicui/light-rays";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { filmTime } from "@/content/games";
 import { island, places } from "@/content/sicilia";
 import { FilmLink, useGameMedia } from "../game-cinema";
+import { GameStill } from "../game-still";
 import styles from "./sicilia.module.css";
 
 /** Keep the first frame visible until the drive really starts, even if autoplay is blocked. */
@@ -73,6 +75,9 @@ export function Coast() {
           onError={() => setFailed(true)}
           hidden={!started || failed}
         />
+        {playing && (
+          <LightRays count={4} color="rgb(255 215 141 / 0.19)" speed={17} blur={36} length="64%" seed={7} className="z-0 motion-reduce:hidden" />
+        )}
       </div>
       {!failed && (
         <button type="button" className={styles.motion} onClick={toggle} aria-label={playing ? "Pause coastal drive" : "Play coastal drive"}>
@@ -146,9 +151,14 @@ export function Atlas() {
           </button>
         </div>
         <div className={styles.scene} id="island-scene">
-          <div className={styles.frame}>
-            <Image key={place.id} src={`/sicilia/places/${place.id}.jpg`} width={1536} height={864} alt={place.alt} unoptimized />
-          </div>
+          <GameStill
+            key={place.id}
+            className={styles.frame}
+            src={`/sicilia/places/${place.id}.jpg`}
+            width={1536}
+            height={864}
+            alt={place.alt}
+          />
           <div>
             <div aria-live="polite" aria-atomic="true">
               <h3>{place.name}</h3>

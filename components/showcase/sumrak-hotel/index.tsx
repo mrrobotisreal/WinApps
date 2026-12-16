@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LightRays } from "@/components/magicui/light-rays";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, ChevronDown, Images } from "lucide-react";
 import { sumrakHotel } from "@/content/projects/sumrak-hotel";
@@ -20,6 +21,7 @@ function Arrival() {
   return (
     <header className={styles.arrival} data-section="hero" aria-labelledby="hotel-title">
       <Image className={styles.shore} src="/sumrak-hotel/arrival.webp" alt="" fill unoptimized priority />
+      <LightRays count={5} color="rgb(173 213 232 / 0.14)" speed={19} blur={52} length="69%" seed={15} className="-z-2 motion-reduce:hidden" />
       <div className={styles.marquee}>
         <div className={styles.mark}>
           <Image src="/sumrak-hotel/eclipse.webp" alt="" width={880} height={495} priority unoptimized />

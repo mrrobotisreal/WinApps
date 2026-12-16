@@ -50,6 +50,23 @@ describe("the Сумрак Hotel showcase", () => {
     expect(find('[data-track="hotel.trailer"]').getAttribute("href")).toBe(hotel.film.src);
   });
 
+  it("hides the opening frame when the first play is a jump to a floor", () => {
+    const video = find<HTMLVideoElement>("dialog video");
+    let onFrame: VideoFrameRequestCallback;
+    video.requestVideoFrameCallback = (callback) => {
+      onFrame = callback;
+      return 1;
+    };
+    video.cancelVideoFrameCallback = vi.fn();
+    const present = (mediaTime: number) => onFrame(0, { mediaTime } as VideoFrameCallbackMetadata);
+    click('[data-track="hotel.chapter"]');
+    expect(video.play).toHaveBeenCalledOnce();
+    present(0.067);
+    expect(video.hasAttribute("data-cue-pending")).toBe(true);
+    present(hotelStops[0].time);
+    expect(video.hasAttribute("data-cue-pending")).toBe(false);
+  });
+
   it("keeps the mobile picker, keyboard selection, translation and scene links in sync", () => {
     const picker = find<HTMLSelectElement>("#register select");
     act(() => {

@@ -28,6 +28,7 @@
   --ivory: #fff3dc;
   --mist: #c4cfd0;
   --gold: #edbf7d;
+  --show-accent-rgb: 237 191 125;
   --brass: #bd8548;
   --edge: #423c30;
   --rule: 1px solid var(--edge);
@@ -250,7 +251,7 @@
 .mobilePicker { display: none; }
 .entry { min-width: 0; }
 .photograph img { aspect-ratio: 16/9; object-fit: cover; }
-.photograph .cue { min-height: 42px; }
+.photograph .cue { z-index: 7; min-height: 44px; }
 .cue .clock { font-size: .96rem; color: var(--gold); opacity: 1; }
 .entry header { display: flex; gap: .65rem 1.38rem; align-items: baseline; flex-wrap: wrap; margin-top: 1.7rem; }
 .entry header span { color: var(--gold); font: 600 1.4rem/1.2 var(--serif); }
@@ -592,7 +593,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .desk:has(.soundIcon svg[class*="pause"]) img { animation: dip 2.6s ease-out; }
-  .photograph img { animation: develop .45s cubic-bezier(.18,.72,.28,1); }
+  .photograph :global(.wa-lens) > img { animation: develop .45s cubic-bezier(.18,.72,.28,1); }
   @keyframes dip {
     0%, 46%, 100% { filter: brightness(1); }
     56% { filter: brightness(.34); }

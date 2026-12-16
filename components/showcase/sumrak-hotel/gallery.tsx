@@ -5,6 +5,7 @@ import { useState, type CSSProperties } from "react";
 import { ArrowUpRight, ChevronsLeftRight } from "lucide-react";
 import { cryptids, discoveries, hotel, studies } from "@/content/sumrak-hotel";
 import { Sample, Watch } from "./player";
+import { GameStill } from "../game-still";
 import styles from "./hotel.module.css";
 
 export function Cryptids() {
@@ -133,7 +134,7 @@ export function Rooms() {
           </div>
         ))}
       </div>
-      <Image src={`/sumrak-hotel/rooms/${scene.image}.jpg`} width={1360} height={765} alt={scene.alt} unoptimized />
+      <GameStill key={scene.image} src={`/sumrak-hotel/rooms/${scene.image}.jpg`} width={1360} height={765} alt={scene.alt} />
     </div>
   );
 }

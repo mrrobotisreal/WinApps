@@ -28,6 +28,8 @@ describe("Game trailers", () => {
       const feature = trailers.querySelector(`#${slug}`)!;
       expect(feature.querySelector(`a[href="/projects/${slug}"]`)).toBeTruthy();
       expect(feature.querySelector(`a[href="${url}"]`)).toBeTruthy();
+      expect(feature.querySelector(`img[src="/${slug}/glow.webp"]`)).toBeTruthy();
+      expect(feature.querySelector(".wa-beam-dot")).toBeTruthy();
       const player = feature.querySelector("video")!;
       expect(player.getAttribute("poster")).toBe(film.poster);
       expect(player.hasAttribute("controls")).toBe(true);
@@ -60,7 +62,9 @@ describe("Game trailers", () => {
     expect(drive.hasAttribute("src")).toBe(false);
     const links = [...hero.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(links.slice(0, 3)).toEqual([island.url, island.film.src, island.archive]);
-    expect(page.querySelectorAll('main #island select option')).toHaveLength(10);
+    expect(page.querySelectorAll("main #island select option")).toHaveLength(10);
+    expect(page.querySelector("main .wa-scroll-progress")).toBeTruthy();
+    expect(page.querySelector("#island-scene .wa-lens img")).toBeTruthy();
     expect(page.querySelector('main #nazare a')?.getAttribute("href")).toBe(island.film.src + "#t=88");
   });
 
@@ -71,7 +75,10 @@ describe("Game trailers", () => {
     expect(page.querySelector("main h1")?.textContent).toContain("Sumrak Hotel");
     expect(page.querySelector(`main a[href="${hotel.url}"]`)).toBeTruthy();
     expect(page.querySelector(`main a[href="${hotel.archive}"]`)).toBeTruthy();
-    expect(page.querySelector("main #register")).toBeTruthy();
+    expect(page.querySelector("main .wa-scroll-progress")).toBeTruthy();
+    expect(page.querySelector("main header .wa-ray")).toBeTruthy();
+    expect(page.querySelector("main #register .wa-lens img")).toBeTruthy();
+    expect(page.querySelector("#rooms .wa-lens img")).toBeTruthy();
     expect(page.querySelector('main a[data-track="hotel.trailer"]')?.getAttribute("href")).toBe(hotel.film.src);
   });
 });

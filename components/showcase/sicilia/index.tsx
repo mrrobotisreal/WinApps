@@ -4,6 +4,7 @@ import { filmTime } from "@/content/games";
 import { island, islandChapters, islandKeys } from "@/content/sicilia";
 import { FilmLink, GameCinema } from "../game-cinema";
 import { Atlas, Coast, Soundtrack } from "./island";
+import { GameStill } from "../game-still";
 import styles from "./sicilia.module.css";
 
 const trailer = {
@@ -53,7 +54,7 @@ function Story() {
         <a className={styles.link} href="#island">Open the island guide <ArrowDown size={17} aria-hidden /></a>
       </div>
       <figure>
-        <Image src="/sicilia/friends.jpg" alt="Mitch and Alina pose on the hillside above the temple at Segesta." width={1512} height={851} unoptimized />
+        <GameStill src="/sicilia/friends.jpg" alt="Mitch and Alina pose on the hillside above the temple at Segesta." width={1512} height={851} />
         <figcaption>Alina and me above Segesta. You can play as either of us.</figcaption>
       </figure>
     </section>
@@ -101,7 +102,7 @@ function Travel() {
         </details>
       </div>
       <div>
-        <Image src="/sicilia/ride.jpg" width={1512} height={851} alt="Alina at the wheel of the red convertible with Mitch riding alongside." unoptimized />
+        <GameStill src="/sicilia/ride.jpg" width={1512} height={851} alt="Alina at the wheel of the red convertible with Mitch riding alongside." />
         <h3 id="plans">Where we’re headed</h3>
         <p>{island.next}</p>
       </div>

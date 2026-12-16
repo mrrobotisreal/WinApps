@@ -38,6 +38,7 @@ describe.each([island, hotel])("$slug film", (game) => {
     // A Git LFS pointer or an incomplete upload must not pass as a trailer.
     expect(statSync(file(film.src)).size).toBeGreaterThan(1_000_000);
     expect(statSync(file(film.poster)).size).toBeGreaterThan(1_000);
+    expect(statSync(file(`/${slug}/glow.webp`)).size).toBeGreaterThan(0);
     expect(statSync(file(`/${slug}/theme.m4a`)).size).toBeGreaterThan(1_000);
     for (const language of Object.keys(captionLanguages[slug])) {
       for (const kind of ["trailer", "transcript"]) {

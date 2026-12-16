@@ -22,6 +22,7 @@
 }
 .screen .cinema h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
 .cinema video { display: block; width: 100%; max-height: 80dvh; aspect-ratio: 16/9; background: black; }
+.cinema video[data-cue-pending] { opacity: 0; }
 .cinema :is(a, button) {
   display: grid;
   min-width: 44px;

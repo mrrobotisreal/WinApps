@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight, Languages } from "lucide-react";
 import { hotelStops, type HotelStop } from "@/content/sumrak-hotel-guide";
 import { Sample, Watch } from "./player";
 import { useGameMedia } from "../game-cinema";
+import { GameStill } from "../game-still";
 import styles from "./hotel.module.css";
 
 function number(index: number) {
@@ -168,13 +168,12 @@ export function Register() {
           </div>
           <div id="register-entry" role="tabpanel" tabIndex={0} aria-label={stop.name} className={styles.entry}>
             <div className={styles.photograph}>
-              <Image
+              <GameStill
                 key={stop.id}
                 alt={stop.imageAlt}
                 src={`/sumrak-hotel/floors/${stop.id}.jpg`}
-                width={1232}
-                height={693}
-                unoptimized
+                width={1280}
+                height={720}
               />
               <Watch at={stop.time} label="Watch from" />
             </div>

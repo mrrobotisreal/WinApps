@@ -39,11 +39,31 @@ export function useGameMedia() {
   return media;
 }
 
+// On an initial chapter jump WebKit can present a frame from the opening before
+// the requested scene. Keep the screen dark until that scene reaches the display.
+function revealAtCue(video: HTMLVideoElement, seconds: number) {
+  if (!seconds || !video.requestVideoFrameCallback) return;
+  video.dataset.cuePending = "";
+  let frame = video.requestVideoFrameCallback(check);
+  const timeout = window.setTimeout(reveal, 1800);
+  function check(_: number, { mediaTime }: VideoFrameCallbackMetadata) {
+    if (mediaTime >= seconds - 0.08) reveal();
+    else frame = video.requestVideoFrameCallback(check);
+  }
+  function reveal() {
+    window.clearTimeout(timeout);
+    video.cancelVideoFrameCallback(frame);
+    delete video.dataset.cuePending;
+  }
+  return reveal;
+}
+
 /** A single screen and audio channel for each game’s films and samples. */
 export function GameCinema({ game, trailer, graphics, dialogue, children }: CinemaProps) {
   const playing = useRef<HTMLMediaElement | undefined>(undefined);
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const releaseCue = useRef<(() => void) | undefined>(undefined);
   const captionLanguage = useRef<string | undefined>(undefined);
   const [screenOpen, setScreenOpen] = useState(false);
   const [kind, setKind] = useState<Movie>("trailer");
@@ -58,7 +78,10 @@ export function GameCinema({ game, trailer, graphics, dialogue, children }: Cine
     playing.current = media;
   }
 
-  useEffect(() => () => focusMedia(), []);
+  useEffect(() => () => {
+    releaseCue.current?.();
+    focusMedia();
+  }, []);
 
   // Some browsers select a default track after the new sources are mounted.
   function restoreCaptions({ currentTarget }: SyntheticEvent<HTMLVideoElement>) {
@@ -85,9 +108,11 @@ export function GameCinema({ game, trailer, graphics, dialogue, children }: Cine
     }
     // Start from the user gesture, including on iOS. Neither film loads on page arrival.
     const movie = target === "graphics" && graphics ? graphics : trailer;
+    releaseCue.current?.();
     if (player.getAttribute("src") !== movie.src || player.error) {
       player.poster = movie.poster;
       player.src = movie.src;
+      releaseCue.current = revealAtCue(player, seconds);
     }
     setKind(target);
     setFailed(false);
@@ -96,6 +121,7 @@ export function GameCinema({ game, trailer, graphics, dialogue, children }: Cine
     player.currentTime = seconds;
     void player.play().catch(() => {
       // Native controls remain usable if the browser requires a second gesture.
+      if (player.paused) releaseCue.current?.();
       if (player.error) setFailed(true);
     });
   }
@@ -150,7 +176,8 @@ export function GameCinema({ game, trailer, graphics, dialogue, children }: Cine
             onLoadedMetadata={restoreCaptions}
             onTimeUpdate={updateChapter}
             onSeeked={updateChapter}
-            onError={() => setFailed(true)}
+            onPause={() => releaseCue.current?.()}
+            onError={() => { releaseCue.current?.(); setFailed(true); }}
           >
             <FilmTracks game={game} reel={kind === "graphics"} />
           </video>

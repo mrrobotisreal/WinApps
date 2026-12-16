@@ -18,6 +18,7 @@ import {
 } from "@/components/site";
 import { MmJobsCounter } from "@/components/site/mm-jobs-counter";
 import { ShowcaseBody } from "@/components/showcase/showcase-body";
+import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { SiciliaShowcase } from "@/components/showcase/sicilia";
 import { isGame } from "@/content/games";
 import { HotelShowcase } from "@/components/showcase/sumrak-hotel";
@@ -97,6 +98,9 @@ export default async function ProjectPage({ params }: Params) {
           ...(project.slug === "creatv" ? [organizationLd("CreaTV Ltd", "https://www.creatv.io", profile)] : []),
         ]}
       />
+      {isGame(project.slug) && (
+        <ScrollProgress className={project.slug === "sicilia" ? "bg-[#8de4d0]" : "bg-[#edbf7d]"} />
+      )}
       {project.slug === "sicilia" ? (
         <SiciliaShowcase />
       ) : project.slug === "sumrak-hotel" ? (
